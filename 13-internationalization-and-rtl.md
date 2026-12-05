@@ -3,7 +3,7 @@ type: practice-area
 title: Internationalization and RTL
 description: i18n, l10n, and RTL as DS architecture. Logical properties, text expansion, multi-script typography, locale-aware tokens, RTL component mirroring.
 tags: [extension, i18n, l10n, rtl, multi-script]
-timestamp: 2026-11-18
+timestamp: 2026-12-05
 ---
 
 # 13 — Internationalization, Localization, and RTL
@@ -125,15 +125,15 @@ What Figma does handle is text. Direction is set automatically by language detec
 
 The structural problems:
 
-- **Bidi text rendering** in Figma can diverge from browser rendering for mixed-direction strings (Latin within Arabic, numbers and punctuation at run boundaries). This is a practitioner observation, not something Figma documents either way; we have no primary source confirming or ruling it out. Cross-validate in browser.
+- **Bidi text rendering** in Figma can diverge from browser rendering for mixed-direction strings (Latin within Arabic). This is a practitioner observation, not something Figma documents either way; we have no primary source confirming or ruling it out. Cross-validate in browser.
 - **No layout direction at all.** Auto layout flows left-to-right or top-to-bottom; there is no direction, mirror, or reverse-order control, wrap fills from the left, and the newer grid layout and slots carry no direction either (Figma help center, "Use the horizontal and vertical flows in auto layout", accessed Nov 2026; `@figma/plugin-typings` 1.142.0, Oct 2026). Community requests for direction-aware auto layout are open with no Figma staff response (Figma forum, Jul 2025 thread, last reply Sep 2026).
-- **No logical properties.** Padding is `paddingLeft`/`paddingRight` in the node model, the plugin API and the REST API alike (`@figma/plugin-typings` 1.142.0; `@figma/rest-api-spec` 0.47.0, Oct 2026). Designers swap left and right by hand, or route the values through a Direction mode (see §Figma workflow below).
+- **No logical properties.** Padding is `paddingLeft`/`paddingRight` in the node model and the plugin API, and the REST spec has no direction field (`@figma/plugin-typings` 1.142.0; `@figma/rest-api-spec` 0.47.0, Oct 2026). Designers swap left and right by hand, or route the values through a Direction mode (see §Figma workflow below).
 - **Nested instances can't be re-ordered by a plugin.** The plugin typings state that children of an instance "cannot be reparented", so an automated mirror stops at the first instance boundary (`@figma/plugin-typings` 1.142.0). The only clean flip inside an instance is a variant swap.
 - **No vertical text flow** — traditional Japanese and Chinese vertical text is unsupported.
 
-**Plugins can't fully close the gap.** The plugin API exposes no text direction on text nodes or styled segments — a December 2025 forum request to expose it has no staff reply — and no layout direction on frames (`@figma/plugin-typings` 1.142.0; Figma forum, Dec 2025). A plugin can re-order children of plain frames, swap left and right padding, flip `LEFT`/`RIGHT` alignment, swap variants and instance-swap icons; it cannot set paragraph direction, cannot re-order inside instances, and cannot know which icons are directional unless the library declares it. The community "mirror to RTL" plugins work inside those limits.
+**Plugins can't fully close the gap.** The plugin API exposes no text direction on text nodes or styled segments — a December 2025 forum request to expose it has no staff reply — and no layout direction on frames (`@figma/plugin-typings` 1.142.0; Figma forum, Dec 2025). A plugin can re-order children of plain frames, swap left and right padding, flip `LEFT`/`RIGHT` alignment, swap variants and instance-swap icons; it cannot set paragraph direction, cannot re-order inside instances, and cannot know which icons are directional unless the library declares it. The community "mirror to RTL" plugins advertise mirroring within those limits; we have not tested them.
 
-The pragmatic stance is unchanged: design the LTR component, validate the RTL behavior in code, and document the expected RTL state. **Don't try to make Figma the authoritative RTL preview.** The field does the same. None of Material 3, Fluent 2, Atlassian, Polaris or Carbon publishes Figma-specific RTL guidance, and the RTL-first UAE Design System treats Figma RTL as a review checklist ("Check every screen in Arabic (right to left) and English"), not a mode (UAE Design System 4.0 docs; vendor Figma kit pages, accessed Nov 2026).
+The pragmatic stance is unchanged: design the LTR component, validate the RTL behavior in code, and document the expected RTL state. **Don't try to make Figma the authoritative RTL preview.** The field does the same. We found no Figma-specific RTL guidance from Material 3, Fluent 2, Atlassian, Polaris or Carbon (two of those docs sites are client-rendered and were read only in part), and the RTL-first UAE Design System treats Figma RTL as a review checklist ("Check every screen in Arabic (right to left) and English"), not a mode (UAE Design System 4.0 docs; vendor Figma kit pages, accessed Nov 2026).
 
 ### Testing RTL
 
@@ -336,14 +336,14 @@ What it can't drive, contrary to our earlier pattern:
 - **Bidi text rendering.** Text direction follows the content's language detection or a manual per-paragraph override, not a mode.
 - **Vertical writing modes.** Traditional Japanese and Chinese vertical text — Figma has no native support. Designers either skip it or use rotated frames as approximations.
 
-The honest cost: structural mirroring through modes means authoring an RTL variant for every directional component, so the variant count roughly doubles for that subset. That is cheaper than parallel LTR/RTL libraries and dearer than the "flip a mode and you're done" story this file used to tell. Modes are a real partial solution and worth implementing, but they don't make Figma the authoritative RTL preview.
+The honest cost: structural mirroring through modes means authoring an RTL variant for every directional component, so, by simple arithmetic, the variant count doubles for that subset. That is cheaper than parallel LTR/RTL libraries and dearer than the "flip a mode and you're done" story this file used to tell. Modes are a real partial solution and worth implementing, but they don't make Figma the authoritative RTL preview.
 
 ### A workable pattern
 
 For most engagements, the right Figma pattern is:
 
 1. **Design components in LTR with logical-property-style variable bindings** (inline-start and inline-end padding through a Direction mode). Give the directional subset — anything with a leading/trailing asymmetry, a chevron, or a progress vector — a `dir` variant bound to the Direction collection. Treat LTR as the source.
-2. **Provide a small set of RTL exemplar pages** showing key components and patterns in RTL via mode switch, so designers and reviewers can validate. Fill them with real translated strings, not mirrored English: Figma sets text direction from the content, so placeholder Latin copy in an RTL frame still renders LTR.
+2. **Provide a small set of RTL exemplar pages** showing key components and patterns in RTL via mode switch, so designers and reviewers can validate. Fill them with real translated strings, not mirrored English: Figma sets text direction from the content, so placeholder Latin copy in an RTL frame still renders LTR (Figma help center, "Add right-to-left text"; see `_research/_inbound/2026-11-18-figma-rtl-refresh/` §Feasibility).
 3. **Document RTL behavior in component descriptions** — what mirrors, what doesn't, what edge cases the engineer needs to know about.
 4. **Don't try to maintain full RTL parity in Figma.** Validate critical RTL behavior in the live product.
 
