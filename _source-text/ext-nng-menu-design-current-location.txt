@@ -1,0 +1,19 @@
+Source: https://www.nngroup.com/articles/menu-design/
+Title: Menu-Design Checklist: 17 UX Guidelines
+Publisher: Nielsen Norman Group (NN/g)
+Published: 2024-06-07 (datePublished in page metadata; dateModified same day)
+Captured: 2026-12-05 via curl (HTTP 200), text extracted; excerpt only
+
+Scope of this capture: guideline 5 only, the claim the Nav item brief cites. The rest of the checklist (visible vs hidden menus, expected locations, local navigation, link-label design) is not captured here.
+
+Guideline 5, verbatim (section "Communicate the Current Location"):
+
+"5. Indicate the User's Current Location in the Menu
+'Where am I?' is one of the fundamental questions users need to answer to navigate successfully. Users rely on visual cues from menus (and other navigation elements such as breadcrumbs) to answer this critical question.
+One of the top jobs that navigation menus have is to orient users, since visitors often don't enter from the homepage. Failing to indicate the current location is probably the single most common mistake we see on website menus."
+
+The guideline's good example uses breadcrumbs to orient incoming visitors. The guideline does not prescribe a visual form (bar, fill, weight) for the indicator; it states the requirement and its frequency as an observed mistake.
+
+Related, guideline 4 (same article): a full-screen hamburger menu that obscures the page "goes against one of navigation's main purposes — to help users localize their current location relative to the rest of the site." The article notes this guideline "will probably need to be broken on mobile devices out of necessity."
+
+Use in the vault: components/nav-item.md (§5, §13) cites this as the reason the current-page state is non-optional.
