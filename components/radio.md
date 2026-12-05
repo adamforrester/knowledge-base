@@ -241,6 +241,7 @@ notes:
   unverified:
     - "Polaris/Material Web-Components migration (<s-choice-list>/<md-radio>) — shared cross-brief claim; needs _source-text"
     - "external-supplied 2026 version numbers; aria-activedescendant-vs-roving perf in Shadow DOM"
+    - "Atlassian size-prop removal (v15) — field scan, single-sourced, not re-fetched"
   evolution: "group mandatory first-class; demise of the options-array; styled native input + shared name; role=radiogroup over fieldset; segmented control split out"
 ```
 
