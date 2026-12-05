@@ -119,21 +119,21 @@ Common directional icons that need attention: arrows, chevrons, send/forward, ba
 
 ### Figma for RTL
 
-Figma's RTL support is a text feature, not a layout feature, and that split has not moved since it shipped in March 2022. A November 2026 re-check against Figma's release notes, help center, plugin changelog and published API typings found no RTL, bidi or direction change in 2025–2026 (see `_research/_inbound/2026-11-18-figma-rtl-refresh/`). Mode-based workarounds (covered below) are real partial solves, but residual issues bite in production, so we land cautious.
+Figma's RTL support is a text feature, not a layout feature, and that split has not moved since RTL text support shipped in March 2022 (unofficial Figma Releases mirror, Mar 2022; we found no official launch post). A November 2026 re-check against Figma's release notes, help center, plugin changelog and published API typings found no RTL, bidi or direction change in 2025–2026 (see `_research/_inbound/2026-11-18-figma-rtl-refresh/`). Release notes before November 2026 were keyword-searched rather than read, and Config 2026 only through secondhand recaps, so a quiet change is possible; we re-check on a trigger rather than assume. Mode-based workarounds (covered below) are real partial solves, but residual issues bite in production, so we land cautious.
 
-What Figma does handle is text. Direction is set automatically by language detection and can be overridden per paragraph from the sidebar, quick actions, or Text › Text direction; bidi strings mixing RTL and LTR scripts are supported in one paragraph; RTL fonts are available by default, with Noto as the fallback for missing glyphs (Figma help center, "Add right-to-left text", accessed Nov 2026). The help article says nothing about shaping quality, and **one text layer carries one alignment**, and that alignment is physical — `LEFT`, `CENTER`, `RIGHT`, `JUSTIFIED` — not `start`/`end`.
+What Figma does handle is text. Direction is set automatically by language detection and can be overridden per paragraph from the sidebar, quick actions, or Text › Text direction; bidi strings mixing RTL and LTR scripts are supported in one paragraph; RTL fonts are available by default, with Noto as the fallback for missing glyphs (Figma help center, "Add right-to-left text", accessed Nov 2026). The help article says nothing about shaping quality. And **one text layer carries one alignment**, which is physical — `LEFT`, `CENTER`, `RIGHT`, `JUSTIFIED` — not `start`/`end`.
 
 The structural problems:
 
 - **Bidi text rendering** in Figma can diverge from browser rendering for mixed-direction strings (Latin within Arabic, numbers and punctuation at run boundaries). This is a practitioner observation, not something Figma documents either way; we have no primary source confirming or ruling it out. Cross-validate in browser.
 - **No layout direction at all.** Auto layout flows left-to-right or top-to-bottom; there is no direction, mirror, or reverse-order control, wrap fills from the left, and the newer grid layout and slots carry no direction either (Figma help center, "Use the horizontal and vertical flows in auto layout", accessed Nov 2026; `@figma/plugin-typings` 1.142.0, Oct 2026). Community requests for direction-aware auto layout are open with no Figma staff response (Figma forum, Jul 2025 thread, last reply Sep 2026).
 - **No logical properties.** Padding is `paddingLeft`/`paddingRight` in the node model, the plugin API and the REST API alike (`@figma/plugin-typings` 1.142.0; `@figma/rest-api-spec` 0.47.0, Oct 2026). Designers swap left and right by hand, or route the values through a Direction mode (see §Figma workflow below).
-- **Nested instances can't be re-ordered.** Children of an instance cannot be reparented or re-ordered — by a designer or by a plugin — so mirroring a frame stops at the first instance boundary. The only clean flip inside an instance is a variant swap.
-- **No vertical text flow** — traditional Japanese and Chinese vertical text is unsupported; the plugin typings expose no writing-mode or text-orientation property.
+- **Nested instances can't be re-ordered by a plugin.** The plugin typings state that children of an instance "cannot be reparented", so an automated mirror stops at the first instance boundary (`@figma/plugin-typings` 1.142.0). The only clean flip inside an instance is a variant swap.
+- **No vertical text flow** — traditional Japanese and Chinese vertical text is unsupported.
 
 **Plugins can't fully close the gap.** The plugin API exposes no text direction on text nodes or styled segments — a December 2025 forum request to expose it has no staff reply — and no layout direction on frames (`@figma/plugin-typings` 1.142.0; Figma forum, Dec 2025). A plugin can re-order children of plain frames, swap left and right padding, flip `LEFT`/`RIGHT` alignment, swap variants and instance-swap icons; it cannot set paragraph direction, cannot re-order inside instances, and cannot know which icons are directional unless the library declares it. The community "mirror to RTL" plugins work inside those limits.
 
-The pragmatic stance is unchanged: design the LTR component, validate the RTL behavior in code, and document the expected RTL state. **Don't try to make Figma the authoritative RTL preview.**
+The pragmatic stance is unchanged: design the LTR component, validate the RTL behavior in code, and document the expected RTL state. **Don't try to make Figma the authoritative RTL preview.** The field does the same. None of Material 3, Fluent 2, Atlassian, Polaris or Carbon publishes Figma-specific RTL guidance, and the RTL-first UAE Design System treats Figma RTL as a review checklist ("Check every screen in Arabic (right to left) and English"), not a mode (UAE Design System 4.0 docs; vendor Figma kit pages, accessed Nov 2026).
 
 ### Testing RTL
 
@@ -320,23 +320,23 @@ Without intervention, multi-locale Figma libraries double in maintenance burden 
 
 ### Variable-driven locale modes
 
-Figma Variables with mode dimensions partially solve the problem. Define a `Direction` collection with `LTR` and `RTL` modes and bind what Figma lets you bind. Switching the frame's mode then flips the bound parts of the component without duplicating the file. **The set of bindable properties is narrower than this file previously claimed** — the November 2026 re-check corrected two of the three items below.
+Figma Variables with mode dimensions partially solve the problem. Define a `Direction` collection with `LTR` and `RTL` modes and bind what Figma lets you bind. Switching the frame's mode then flips the bound parts of the component without duplicating the file. The set of bindable properties is narrower than the direction-mode story suggests.
 
 What a Direction mode can drive directly:
 
 - **Padding direction.** `space/inline-start` and `space/inline-end` number variables, bound to `paddingLeft` and `paddingRight`, resolve to swapped values per mode. Padding, gap, sizes and radii are bindable; on-canvas padding edits detach the binding (Figma help center, "Apply variables to designs", accessed Nov 2026; `@figma/plugin-typings` 1.142.0).
 - **Variant selection.** Boolean, number and string variables can be bound to an instance's variant property, and the variant follows the parent frame's mode (Figma help center, "Apply variables to designs"). A `dir` variant property bound to a string variable that resolves to `ltr` or `rtl` is therefore the one mechanism that flips *structure* on a mode switch.
-- **Layer visibility.** Boolean variables drive visibility, so a component can carry a leading and a trailing icon slot and show one per mode.
+- **Layer visibility.** Boolean variables drive visibility, so a component can carry a leading and a trailing icon slot and show one per mode (Figma help center, "Apply variables to designs").
 
 What it can't drive, contrary to our earlier pattern:
 
 - **Text alignment.** Alignment is not a bindable property — it is absent from the help center's list and from the plugin API's bindable fields (`@figma/plugin-typings` 1.142.0). A `text-align/start` variable resolving to left or right does not exist in Figma. Alignment flips only by riding inside a `dir` variant.
 - **Instance-swap targets.** We found no documented way to bind an instance-swap property to a variable. Mirrored icons flip via a `dir` variant on the icon component, or via the visibility pattern above. (Unverified beyond the help center's silence; re-check before teaching it.)
-- **Auto layout order and direction.** Not bindable, and not a property at all. An icon-then-label structure stays icon-then-label until a variant swaps it.
+- **Auto layout order and direction.** Not bindable, and not a property at all (`@figma/plugin-typings` 1.142.0). An icon-then-label structure stays icon-then-label until a variant swaps it.
 - **Bidi text rendering.** Text direction follows the content's language detection or a manual per-paragraph override, not a mode.
 - **Vertical writing modes.** Traditional Japanese and Chinese vertical text — Figma has no native support. Designers either skip it or use rotated frames as approximations.
 
-The honest cost: structural mirroring through modes means authoring an RTL variant for every directional component, so the variant count roughly doubles for that subset. That is cheaper than parallel LTR/RTL libraries and dearer than the "flip a mode and you're done" story clients have often been sold. Modes are a real partial solution and worth implementing, but they don't make Figma the authoritative RTL preview.
+The honest cost: structural mirroring through modes means authoring an RTL variant for every directional component, so the variant count roughly doubles for that subset. That is cheaper than parallel LTR/RTL libraries and dearer than the "flip a mode and you're done" story this file used to tell. Modes are a real partial solution and worth implementing, but they don't make Figma the authoritative RTL preview.
 
 ### A workable pattern
 
@@ -367,7 +367,7 @@ The DS should ship i18n requirements as an **explicit contract**, not as implici
 - **Component contract.** Date/number/currency components take formatted strings; consuming applications produce them via `Intl.*`. This boundary is documented explicitly so neither side reinvents.
 - **Pseudo-localization tooling.** The DS recommends and ideally provides a pseudo-locale build (a fake locale with bracketed, accented, expanded strings) for design and engineering validation.
 
-**Direction does not travel from Figma to code by itself.** Because the node model holds only `paddingLeft`/`paddingRight` and physical alignment, there is no logical-property signal for Dev Mode to read, and nothing in Figma's documentation says its generated CSS emits `padding-inline-*` or `text-align: start`. Treat Dev Mode's CSS as physical and the logical-property convention as the DS's job, enforced in code. (We have not inspected Dev Mode output against an RTL fixture; that is unverified.) Code Connect maps Figma component properties to code props, so a `dir` variant, where the library has one, can map to a `dir` prop or simply be dropped because the code component reads direction from context — which is the better answer. A custom codegen plugin is the one place a team can make Figma's handoff speak logical properties, by translating left/right on the way out. (See 12-figma-practice for Code Connect generally.)
+**Direction does not travel from Figma to code by itself.** Because the node model holds only `paddingLeft`/`paddingRight` and physical alignment, there is no logical-property signal for Dev Mode to read, and nothing in Figma's documentation says its generated CSS emits `padding-inline-*` or `text-align: start`. Treat Dev Mode's CSS as physical and the logical-property convention as the DS's job, enforced in code. (We have not inspected Dev Mode output against an RTL fixture; that is unverified.) Code Connect maps Figma component properties, variants included, to code props, and its docs say nothing about direction (Figma, Code Connect docs, developers.figma.com, accessed Nov 2026), so a `dir` variant, where the library has one, can map to a `dir` prop or simply be dropped because the code component reads direction from context — which is the better answer. A custom codegen plugin is the one place a team can make Figma's handoff speak logical properties, by translating left/right on the way out. (See 12-figma-practice for Code Connect generally.)
 
 (See 04-documentation on the broader docs strategy and 05-development-support on the dev pipeline.)
 
