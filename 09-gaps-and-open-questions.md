@@ -162,8 +162,6 @@ Both agents converged on every load-bearing claim — the structural difference 
 
 ### 1.27 Source-text backing for claims surfaced in 2026-06-15 dual-agent runs — CLOSED
 
-### 1.27 Source-text backing for claims surfaced in 2026-06-15 dual-agent runs — CLOSED
-
 **Closed by the 2026-06-15 source-text pass.** All seven primary-source flags landed; both watch items produced their first quarterly check. The §1.27a residual on CSS Color 4 §14.2 (which had remained open after the late-evening pass because WebFetch truncated the spec) closed on a follow-up firecrawl_scrape pass that returned the full document — the body-text capture is now complete and the inline 31 §1 line is corrected. New `_source-text/` files captured: `ext-css-color-4-gamut-mapping.txt`, `ext-apca-thresholds.txt`, `ext-dtcg-format-module.txt`, `ext-munich-google-fonts-ruling.txt`, `ext-web-almanac-fonts.txt`, `ext-variable-font-axis-byte-costs.txt`, `ext-style-dictionary-changelog.txt`. Inline corrections landed in 31 §1 (DTCG colorSpace enumeration confirmed and de-hedged), 31 §1 gamut-mapping (no single normative CSS default; three §14.2 sibling algorithms with implementation choice), 31 §3 (APCA Lc table tightened against the canonical font-size × weight matrix), 31 §3 (APCA verification path expanded with `readtech.org/ARC/`), 23 §DTCG composite typography tokens (property-level-aliasing-via-`$ref` rule named explicitly), and 23 §Self-hosted vs. third-party hosting (Munich ruling specifics tightened with case number, court chamber, legal basis, narrowness caveat).
 
 **What landed:**
