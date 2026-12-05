@@ -92,7 +92,7 @@ Runtime states: rest, hover, focus-visible, pressed, **checked / unchecked**, **
 
 **The description sits one type step smaller and muted** — Carbon's helper-text-01 at 12px in `$text-secondary` under a 14px label, Primer's `FormControl.Caption` at body-small in `fgColor-muted` — and **indents to the label's start**, not the control's, so the text column stays a single column (Polaris indents by the control size plus gap, GOV.UK by the touch target plus padding). GOV.UK's same-size hint in a secondary colour is the exception, and a deliberate one for a service-design audience; we don't default to it (field scan, Oct 2026).
 
-Group **orientation** (vertical default; horizontal only for few short options) and density — though no surveyed system documents a density lever that changes row spacing without changing type, so our density variant is a stated intent rather than a field-validated default (see 09-gaps-and-open-questions §1.38). No tone/emphasis axis — a checkbox is neutral.
+Group **orientation** (vertical default; horizontal only for few short options) and density — though no surveyed system documents a density lever that changes row spacing without changing type, so our density variant is a stated intent rather than a field-validated default (see 09-gaps-and-open-questions §1.40). No tone/emphasis axis — a checkbox is neutral.
 
 ## 5. Usage guidance
 
