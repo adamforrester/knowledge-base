@@ -3,7 +3,7 @@ type: practice-area
 title: Motion Spec and Handoff
 description: The designer-to-developer micro-interaction spec gap. Figma Motion as of late 2026 — adequate for timed motion, inadequate for behaviour — the eight-field sufficient spec, the layered handoff contract, the pattern spec as source with Figma generated from it.
 tags: [extension, motion, handoff, figma, spec, patterns]
-timestamp: 2026-11-04
+timestamp: 2026-11-19
 ---
 
 # 21 — Motion Spec and Designer–Developer Handoff
@@ -31,7 +31,7 @@ The motion of any single interaction is a function of six values. A spec that om
 | **Trigger** | What user or system action initiates the motion? | `onClick`, `onHover`, `onMount`, `onRouteChange`, `onIntersect` |
 | **Properties** | Which CSS / view properties change? | `opacity`, `transform-x`, `scale`, `background-color` |
 | **From → To values** | The start and end state of each property. | `opacity: 0 → 1`, `translateX: -16px → 0` |
-| **Duration or spring** | How long, or under what physics? | `duration/medium` (300ms) **or** `spring/snappy` |
+| **Duration or spring** | How long, or under what physics? | `duration/medium` (300ms) **or** `spring/default-spatial` |
 | **Easing** (if duration) | Which curve? | `easing/enter` — or the literal Bezier if non-tokenised |
 | **Reduce-motion behaviour** | What does this animation become for users with `prefers-reduced-motion: reduce`? | Cross-fade only, or no motion, or shortened duration |
 
@@ -158,17 +158,17 @@ tracks:
       duration: duration/short, easing: easing/enter }
   - { target: panel, property: opacity, from: 0, to: 1,
       spring: spring/default-effects, delay: 50ms }
-  - { target: panel, property: translateY, from: distance/sm, to: 0,
+  - { target: panel, property: scale, from: 0.95, to: 1,
       spring: spring/default-spatial, delay: 50ms }
 interruptible: true
 skipOnRapidRepeat: true
 reducedMotion:
-  substitute: drop-spatial   # panel translateY removed; opacity tracks kept, reduced duration
+  substitute: drop-spatial   # panel scale removed; opacity tracks kept, reduced duration
 lowPower: same-as-reduced
 iterations: 1
 ```
 
-A component's own file then holds only the reference — `motion: { enter: dialog/enter, exit: dialog/exit }` — plus any Layer 2 spec for motion no pattern covers, in the same track shape.
+The panel scales from 0.95 rather than sliding, which is the dialog brief's entry (see components/dialog); the mobile sheet, which slides from the edge, is a separate pattern (sheet / drawer in 18's minimum viable set). A component's own file then holds only the reference — `motion: { enter: dialog/enter, exit: dialog/exit }` — plus any Layer 2 spec for motion no pattern covers, in the same track shape.
 
 **The practice's recommendation: Pattern B, with the same rationale as 17.** A motion spec file alongside the component is the artefact MCP servers can surface to AI coding agents, the artefact CI can validate, and the artefact engineers can reference without leaving the codebase.
 
@@ -257,4 +257,4 @@ The 2026 shift the field is undercounting: **AI coding agents will produce motio
 
 ---
 
-*Provenance: The original (May 2026) Figma inadequacy diagnosis, the eight-field sufficient spec, the layered handoff contract, and Pattern A / Pattern B as the format choice are synthesised from the dual-agent research outputs in `_research/_inbound/2026-05-14-motion-foundations-and-spec/` (May 2026), Uber's uSpec AI agent reporting (2025), Token Studio's composite-token treatment (2024–2025), and the Figma MCP server's motion-variables surface (2025–2026). The "spec problem is partially a token problem" argument is internal POV building on 18 and 15. The Rive vs. Lottie 2026 boundary is from the web (`_research/_inbound/2026-05-14-motion-implementation-web/`) and mobile (`_research/_inbound/2026-05-14-motion-implementation-mobile/`) research outputs. The architectural parallel to 17 (annotation contract) is internal POV from the prior mobile-accessibility synthesis. The AI-agent argument that motion-token-aware agents produce better motion is from the foundations and web research outputs. The November 2026 revision — the narrowed Figma position (adequate for timed motion, inadequate for behaviour), the dated Figma Motion capabilities and limits, the pattern reference replacing the composite-token reference, the reversed Pattern B → Figma bridge, the `get_motion_context` update, and the new failure modes — is promoted from `_research/_synthesis/2026-10-14-motion-tokens-and-figma-motion.md` (its section "What this run supersedes in 21"), which reconciles `_research/_inbound/2026-10-14-motion-tokens-and-figma-motion/` and carries the verification ledger. Figma capabilities are from the Figma blog (*Introducing Figma Motion*, 2026-06-24), Plugin API Updates 133 (2026-08-05) and 140 (2026-09-30), the `figma.motion`, Motion types and `CustomAnimationStyle` reference pages, `@figma/plugin-typings` 1.141.0, the Figma variables help article, and a live plugin API test, all checked 2026-10-14. External-agent claims that failed the ledger — modes binding reduced-motion styles, styles as keyframe containers, `physicalSpringToNormalized` as a native physics input, Bezier-only springs, a Dev Mode motion export tab — are excluded.*
+*Provenance: The original (May 2026) Figma inadequacy diagnosis, the eight-field sufficient spec, the layered handoff contract, and Pattern A / Pattern B as the format choice are synthesised from the dual-agent research outputs in `_research/_inbound/2026-05-14-motion-foundations-and-spec/` (May 2026), Uber's uSpec AI agent reporting (2025), Token Studio's composite-token treatment (2024–2025), and the Figma MCP server's motion-variables surface (2025–2026). The "spec problem is partially a token problem" argument is internal POV building on 18 and 15. The Rive vs. Lottie 2026 boundary is from the web (`_research/_inbound/2026-05-14-motion-implementation-web/`) and mobile (`_research/_inbound/2026-05-14-motion-implementation-mobile/`) research outputs. The architectural parallel to 17 (annotation contract) is internal POV from the prior mobile-accessibility synthesis. The AI-agent argument that motion-token-aware agents produce better motion is from the foundations and web research outputs. The November 2026 revision — the narrowed Figma position (adequate for timed motion, inadequate for behaviour), the dated Figma Motion capabilities and limits, the pattern reference replacing the composite-token reference, the reversed Pattern B → Figma bridge, the `get_motion_context` update, and the new failure modes — is promoted from `_research/_archive/2026-10-14-motion-tokens-and-figma-motion.md` (its section "What this run supersedes in 21"), which reconciles `_research/_inbound/2026-10-14-motion-tokens-and-figma-motion/` and carries the verification ledger. Figma capabilities are from the Figma blog (*Introducing Figma Motion*, 2026-06-24), Plugin API Updates 133 (2026-08-05) and 140 (2026-09-30), the `figma.motion`, Motion types and `CustomAnimationStyle` reference pages, `@figma/plugin-typings` 1.141.0, the Figma variables help article, and a live plugin API test, all checked 2026-10-14. External-agent claims that failed the ledger — modes binding reduced-motion styles, styles as keyframe containers, `physicalSpringToNormalized` as a native physics input, Bezier-only springs, a Dev Mode motion export tab — are excluded.*
