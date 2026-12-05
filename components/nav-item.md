@@ -70,7 +70,7 @@ What it deliberately does **not** have: **no `tone`** (neutral at rest is the co
 
 ### The current-location indicator
 
-The field's range and the practice's default. Rows marked **open** are visual values the owner decides on a board; the practice records the range and a lean, not a ruling.
+The field's range and the practice's default. Rows marked **open** are visual values the owner decides on a board (KB issue #90); the practice records the range and a lean, not a ruling.
 
 | Property | Field range (source: field run §3.3) | Practice default | Status |
 |---|---|---|---|
