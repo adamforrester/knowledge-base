@@ -8,7 +8,7 @@ category: Form
 status: stable
 aliases: [radio-button, radio-group, option, choice-list]
 last-audited: 2026-06-15
-timestamp: 2026-10-29
+timestamp: 2026-12-05
 ---
 
 # Radio
