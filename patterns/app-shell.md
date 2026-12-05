@@ -9,7 +9,7 @@ goal: navigate
 status: stable
 aliases: [App shell, application frame, global header, UI shell, page frame, navigation chrome, masthead]
 last-audited: 2026-06-18
-timestamp: 2026-06-18
+timestamp: 2026-12-05
 ---
 
 # App shell
@@ -31,6 +31,7 @@ The pattern applies to any **application** with persistent navigation across mul
 This brief defines a structural archetype, not a composition recipe. The shell assembles briefed components into fixed regions and dictates *where* they reside, *how* they scale, and *when* they hide/reveal — never their internal anatomy.
 
 - **Side Navigation** (see side-navigation) — the primary nav control when nav is vertical; its items, sections, rail behaviour, and `aria-current` are the component's. The shell decides *whether* nav is a side nav and *where it sits in the frame*.
+- **Nav item** (see nav-item) — the row of every navigation the shell places: horizontal in a top nav, vertical in the side nav and the mobile drawer, one item model across the responsive transform. Its current-location indicator, states and hit target are the component's.
 - **Menu** (see menu) — the account/avatar menu, the overflow, the workspace/product switcher dropdowns.
 - **Link / Button** (see link, see button) — the logo/home anchor (route-to-home), header actions, the skip link, the global create/“+”.
 - **Avatar** (see avatar) — the account entry point in the header.
@@ -133,7 +134,7 @@ A hamburger menu on desktop where nav fits (hides the IA, raises interaction cos
 - **vs Search orchestration (pattern)** (see patterns/search-orchestration) — the header's search field *invokes* that pattern; the shell owns the slot and its placement, not the search experience.
 - **vs Breadcrumb / Tabs (components)** — secondary, in-content navigation that lives inside the page template within `main`, not part of the frame.
 - **vs the navigation IA / information architecture** — *what* the destinations are and how they're grouped is a discovery/IA strategy concern (see 01-discovery-and-strategy); the shell is the structural vehicle, not the IA.
-- **`composes`:** side-navigation, menu, link, button, avatar, badge.
+- **`composes`:** side-navigation, nav-item, menu, link, button, avatar, badge.
 
 ## Field POV evolution
 
@@ -175,7 +176,7 @@ problem: >
   navigation; not to marketing sites or single documents. The page that fills
   the content region is a separate template brief.
 composition:
-  requires: [side-navigation, menu, link, button, avatar, badge]
+  requires: [side-navigation, nav-item, menu, link, button, avatar, badge]
   search_slot: search-orchestration
   delta: region model, header zone model, responsive transformation, landmark/skip-link skeleton, SPA route-change contract
 decision_rules:
@@ -251,7 +252,7 @@ reference_instantiations:
   - { system: "Shopify Polaris", look_at: "Frame / TopBar / Navigation" }
   - { system: "WAI-ARIA", look_at: "landmark regions + skip-link pattern" }
 relations:
-  composes: [side-navigation, menu, link, button, avatar, badge]
+  composes: [side-navigation, nav-item, menu, link, button, avatar, badge]
   relates-to: [search-orchestration, master-detail, dashboard, settings, breadcrumb, tabs]
   boundary: >
     The Side Navigation component is the nav control; this pattern is the frame
