@@ -45,7 +45,7 @@ Inside the host's `<nav aria-label>` and `<ul>`:
 - **Leading icon** — optional. Expected in the vertical form (it persists in a collapsed rail — see side-navigation), uncommon in the horizontal.
 - **Label** — short, neutral at rest. When the current state adds weight, the label reserves its bold width so neighbours don't move (§11).
 - **Trailing content** — optional: a count Badge (its meaning in the item's accessible name — see badge), an external-link glyph, or, on an expandable parent, the disclosure chevron.
-- **Current-location indicator** — drawn on the container, never under the text line. Horizontal: a bar on the **block-end edge** (bottom) of the item box. Vertical: a bar on the **inline-start edge**, a fill, or both (§4).
+- **Current-location indicator** — drawn on the container, never under the text line. Horizontal: a bar on the **block-end edge** (bottom) of the item box. Vertical: a bar on the **inline-start edge** plus a subtle fill (owner, 2026-12-06, #90; §4).
 - **Disclosure (vertical only)** — on a has-children item: a `button[aria-expanded]` and the nested `<ul>` of level-2 Nav items it controls (§3, §6).
 
 **The gap is part of the anatomy, not a styling detail.** The indicator sits **8 to 16px from the label's text box** across the field: GOV.UK's service navigation about 10px (a 5px border, with bottom padding of 15px less the border), Primer's UnderlineNav about 14px (a 2px bar 8px below a 32px pill), Carbon's UI shell header about 15px (a 3px bar at the foot of a 48px item). No system read places a bar at the foot of the text's own line box (field run §3.3). The gap comes from the item's own padding, so it exists at rest as well as when current — the row's footprint never changes with state.
@@ -134,7 +134,7 @@ Labels are **one to three words, noun-led, matching the destination's page title
 
 - **Page-to-page navigation doesn't slide.** The page reloads, so there is nothing to slide from; the indicator simply appears on the new page. SLDS bounces its context-bar indicator in (`navBounceIn`, 0.15s) and Fluent's Nav fades its pill in (field run §3.3); a short fade is the most a full-reload nav needs.
 - **A client-routed horizontal row may slide its indicator**, the way Tabs do (Material and Fluent tabs animate the indicator between items; see tabs §8). No source read settles whether a routed top nav should — it is allowed, not required, and it uses `transform`, not `left`/`width`, at Tabs' ~150–200ms.
-- **Hover and press** are short colour or fill transitions (see link §8). **Expand/collapse** of a has-children row inherits Accordion's height animation (see accordion §8).
+- **Hover and press** are short colour transitions, a text colour step with no fill (owner, 2026-12-06, #90; see link §8). **Expand/collapse** of a has-children row inherits Accordion's height animation (see accordion §8).
 - Under `prefers-reduced-motion: reduce`, snap the indicator and the disclosure. (See 18-motion-foundations, 19-motion-implementation-web.)
 
 ## 9. Internationalization
