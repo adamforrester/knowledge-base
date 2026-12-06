@@ -1,0 +1,49 @@
+Source: https://baymard.com/research-articles/ecommerce-navigation-best-practice
+Title: Homepage and Category Navigation UX 2026: 10 Pitfalls and Best Practices (64% of Sites Have Mediocre-to-Poor Performance)
+Author: Edward Scott, Research Lead
+Publisher: Baymard Institute (e-commerce usability research)
+Published: 2024-08-06 (datePublished in page metadata); updated 2026-10-13 (dateModified in page metadata, also shown on the page as "Last updated")
+Captured: 2026-12-06 via curl (HTTP 200), text extracted from the page HTML; PARTIAL. Only section 4 of the ten pitfalls is captured below, verbatim, with images replaced by their alt text. The other nine sections and the article's introduction were not captured.
+
+The figure, verbatim (last sentence of section 4):
+"Despite the importance of orientation cues to the ecommerce shopping experience, a staggering 96% of sites don’t highlight the user’s current scope in the main navigation (even worse than the 95% in 2025)."
+
+About the figure over time: Baymard's 2020 article on the same guideline (_source-text/ext-baymard-highlight-current-scope.txt, 19 May 2020) gives 66%. This page gives 96% (benchmark as of the Oct 2026 update) and 95% for 2025. The page does not say whether the benchmark sample or method changed between 2020 and 2025, so the jump from 66% is not explained here; read it as Baymard's current figure, not as a like-for-like trend.
+
+Use in the vault: components/nav-item.md (§5, §13, §14).
+
+--- Section 4, verbatim ---
+
+4) 96% of Sites Don’t Highlight the User’s Current Scope in the Main Navigation
+
+[Image alt: Microsoft desktop page for OneDrive with sign in and sign up buttons left of mobile and desktop OneDrive screenshots.]
+
+[Image alt: Microsoft desktop page for OneDrive with button to see plans and pricing left of mobile and desktop OneDrive screenshots.]
+
+“I guess I didn’t realize that this OneDrive was the ‘Personal’ one (first image), and this is the ‘Business’ one (second image). I guess that was a little confusing. The ‘Business’ one is obviously what I’d be looking for.” This test participant at Microsoft was slow to recognize that the information he was viewing wasn’t relevant to his research on “business cloud storage and sharing services” because his current location wasn’t highlighted in the main navigation.
+
+[Image alt: Anine Bing desktop product page page for a sweater and main navigation visible above.]
+
+At Anine Bing, the location of this page in the hierarchy is hard to work out because the user’s current scope isn’t clear (also note the nonstandard placement of the hierarchical breadcrumbs, “Classics Clothing”, just above the product title). As such, users arriving directly on this page hoping to see similar products will have to guess which main navigation category to click on to broaden their scope.
+
+During testing, when the current top-level scope wasn’t highlighted in the main navigation, it made it unnecessarily difficult for participants to determine where they were in the site hierarchy.
+
+Additionally, failing to highlight the current scope in the main navigation also makes it more difficult for users to begin to learn and internalize the site’s structure.
+
+Even when breadcrumbs are implemented perfectly, some users still rely on the main navigation to help them quickly understand where they are, or to reassure themselves that they are where they thought they were.
+
+[Image alt: Keurig mobile main navigation with “Coffee” and “Specialty Shop” categories with subcategory paths below each.]
+
+At Keurig, the mobile main navigation doesn’t give users any indication of where they currently are, which will lead some users to lose their overview.
+
+On mobile, even though it isn’t permanently displayed, users also rely on the main navigation to give them a sense of where they are on a site, especially if they arrive directly to a product details page from off-site.
+
+Indeed, during mobile testing, when the current scope wasn’t highlighted in the main navigation, users had more difficulty figuring out where they were within the site hierarchy — putting more strain on breadcrumbs (which were often absent, inconsistently implemented, or truncated) and terminology to perform perfectly to help them learn the site hierarchy.
+
+[Image alt: Marks & Spencer desktop product page with “Home” category path highlighted in the main navigation bar.]
+
+At Marks & Spencer, the top-level “Home” category is highlighted in bright green in the main navigation, clarifying to users that this product is placed within “Home” and not “Furniture”. Highlighting the current scope in the main navigation can be as simple as a change in the font color: the key is to make sure the “current scope” styling in the main navigation is sufficiently distinct from the other main navigation options.
+
+Fortunately, providing information on where users are in the main navigation has a somewhat “low-cost” solution: simply highlight their current scope in the main navigation by styling it differently than the other top-level main navigation options in the permanently visible main navigation (on desktop), or within the main navigation viewport (on mobile).
+
+Despite the importance of orientation cues to the ecommerce shopping experience, a staggering 96% of sites don’t highlight the user’s current scope in the main navigation (even worse than the 95% in 2025).
