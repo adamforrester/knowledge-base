@@ -2,7 +2,7 @@
 okf_version: "0.1"
 type: component-brief
 title: Nav Item
-description: The row of a navigation — the container that holds an anchor and carries the current-location mark — split out of Link, which had been doing double duty as the body-copy link and the nav row. One Nav item serves header, side, drawer and page navigation in a horizontal and a vertical orientation, with an expandable has-children form in the vertical. A field-truth study of the indicator on the container (placement, gap, thickness, length, colour, paired cues), the neutral-at-rest item, aria-current="page" and the VoiceOver quirk, the tabbed keyboard model, the hit target, the Nav item / Link / Tabs / Menu boundaries, the responsive transform and motion — with the practice's defaults and the visual values left open for the owner.
+description: The row of a navigation — the container that holds an anchor and carries the current-location mark — split out of Link, which had been doing double duty as the body-copy link and the nav row. One Nav item serves header, side, drawer and page navigation in a horizontal and a vertical orientation, with an expandable has-children form in the vertical. A field-truth study of the indicator on the container (placement, gap, thickness, length, colour, paired cues), the neutral-at-rest item, aria-current="page" and the VoiceOver quirk, the tabbed keyboard model, the hit target, the Nav item / Link / Tabs / Menu boundaries, the responsive transform and motion — with the practice's defaults and the owner's indicator values of 2026-12-06 (full-width bar on the Tabs indicator role, 2px with a bold label, a text-colour hover, a left bar plus fill in the vertical form).
 tags: [components, navigation]
 category: Navigation
 status: stable
@@ -32,7 +32,9 @@ What it *isn't*:
 
 **The owner's decisions (2026-12-05 and 2026-12-06).** Recorded on prism3 #4981 and taken here as the practice's position: navigation gets its own component, separate from Link, named Nav item; one Nav item to start, in horizontal and vertical orientations; the navigation component owns the current-page indicator, drawn on the item's container with a real gap from the label (about 10–14px, from the spacing scale); the item is neutral at rest; Breadcrumbs keep Link for their ancestors; Link loses its selected state and gains a tone (interactive by default, neutral per instance), and Link's quiet look is `tone: neutral` with `standalone`; it ships with prism3 #4344. Prism3 is the first worked example.
 
-**What stays open.** The indicator's visual values — colour, thickness, length, paired cues, hover, and the vertical bar-versus-fill form — are the owner's to decide on a board (KB issue #90); the table in §5 records the field's range and the practice's lean for each.
+**The indicator's visual values (2026-12-06).** The owner decided them from the indicator boards (KB #90, the same text on prism3 #4981), taking the recommendation on each: the indicator colour is the role shared with Tabs, so a tab row and a nav row read as one family; the bar runs the full item width, replacing the earlier Partial (50%) default; the current item pairs the bar with a bold label whose bold width is reserved, so the bar is 2px (3px only where a brand drops the bold and the bar is the sole resting cue); hover is a quiet text-colour step with no fill and no bar preview; the vertical form is an inline-start bar plus a subtle fill, with plain and expandable rows sharing a 44px height and a 16px inset. The table in §4 keeps the field's range beside each decided default.
+
+**What stays open.** Nothing in the indicator's design. The exact gap step is the engagement's spacing scale; whether a client-routed horizontal row slides its indicator is allowed, not settled (§8); and when one item should split into horizontal and vertical components is a rule, not yet tested on an engagement.
 
 ## 2. Anatomy and parts
 
@@ -43,7 +45,7 @@ Inside the host's `<nav aria-label>` and `<ul>`:
 - **Leading icon** — optional. Expected in the vertical form (it persists in a collapsed rail — see side-navigation), uncommon in the horizontal.
 - **Label** — short, neutral at rest. When the current state adds weight, the label reserves its bold width so neighbours don't move (§11).
 - **Trailing content** — optional: a count Badge (its meaning in the item's accessible name — see badge), an external-link glyph, or, on an expandable parent, the disclosure chevron.
-- **Current-location indicator** — drawn on the container, never under the text line. Horizontal: a bar on the **block-end edge** (bottom) of the item box. Vertical: a bar on the **inline-start edge**, a fill, or both (§4).
+- **Current-location indicator** — drawn on the container, never under the text line. Horizontal: a bar on the **block-end edge** (bottom) of the item box. Vertical: a bar on the **inline-start edge** plus a subtle fill (owner, 2026-12-06, #90; §4).
 - **Disclosure (vertical only)** — on a has-children item: a `button[aria-expanded]` and the nested `<ul>` of level-2 Nav items it controls (§3, §6).
 
 **The gap is part of the anatomy, not a styling detail.** The indicator sits **8 to 16px from the label's text box** across the field: GOV.UK's service navigation about 10px (a 5px border, with bottom padding of 15px less the border), Primer's UnderlineNav about 14px (a 2px bar 8px below a 32px pill), Carbon's UI shell header about 15px (a 3px bar at the foot of a 48px item). No system read places a bar at the foot of the text's own line box (field run §3.3). The gap comes from the item's own padding, so it exists at rest as well as when current — the row's footprint never changes with state.
@@ -72,18 +74,18 @@ What it deliberately does **not** have: **no `tone`** (neutral at rest is the co
 
 ### The current-location indicator
 
-The field's range and the practice's default. Rows marked **open** are visual values the owner decides on a board (KB issue #90); the practice records the range and a lean, not a ruling.
+The field's range and the practice's default. The visual values were left open for the owner's board when the brief merged and decided on 2026-12-06 (KB #90, prism3 #4981); the range column stays so the next engagement can see what the default was chosen from.
 
 | Property | Field range (source: field run §3.3) | Practice default | Status |
 |---|---|---|---|
 | **Placement** | On the container in every system read: bottom bar on horizontal items, left bar / pill and/or fill on vertical items. SLDS's context bar puts it at the **top** | On the container. Block-end edge horizontal; inline-start edge vertical | Settled |
 | **Gap from label** | 8–16px from the text box (GOV.UK ≈10, Primer ≈14, Carbon ≈15) | A real gap in that range, from the item's own padding, present at rest | Settled (the exact step is the engagement's spacing scale) |
-| **Thickness** | 2px (Primer, Radix, Material secondary) – 3px (Carbon, Material primary, SLDS) – 4–5px (USWDS, GOV.UK, Fluent pill, Primer NavList). Thicker where the bar is the only resting cue — GOV.UK and USWDS keep label weight and use 4–5px | Lean: 3–4px if the bar is the only cue; 2px only when paired with a weight or colour step | **Open for the owner** |
-| **Length** | Item width is the majority (Carbon, GOV.UK, USWDS, Primer UnderlineNav, Radix, Material secondary, SLDS); content width in Material primary tabs; a short fixed pill in Fluent Nav (4×20px). Nothing matches a 50%-of-label centred bar | Lean: item width — it reads as the row being current, not the word | **Open for the owner** — this reopens the owner's earlier Partial (50%) default (Q10 B on prism3 #3380, recorded on KB #45), now open again with the other visual values (#90) |
-| **Colour** | Brand/interactive in the majority (Carbon, GOV.UK, USWDS, Material, Fluent, SLDS, Primer NavList, Radix). Deliberately not the link colour: Primer UnderlineNav (coral), Spectrum tabs (neutral unless "emphasized") | Lean: a dedicated **indicator role shared with Tabs**, so a tab row and a nav row read as one family and the indicator can differ from link ink when a brand's action colour is near-black | **Open for the owner** |
-| **Paired cues** | Weight (Primer semibold with a width reserve; Carbon side nav 600; USWDS, Fluent, SLDS bold); text step (Carbon `text-secondary`→`text-primary`; Radix gray-a11→gray-12); fill (Carbon, Primer NavList, Polaris, Spectrum, SLDS side navs) | The bar's geometry is itself a non-colour cue, so a paired cue is optional. A weight change, if used, always reserves its width | Settled (the rule); **open** (which cue) |
-| **Hover form** | A colour step (Carbon), a fill (Primer, Radix), a preview of the bar (USWDS shows the bar on hover too) | Lean: a fill or colour step; a bar preview only if current is then distinguished by a second cue | **Open for the owner** |
-| **Vertical form** | Left bar (Carbon side nav, USWDS pill-ended, SLDS inset, Primer NavList rounded 4px); fill only (Polaris, Spectrum); bar + fill (Carbon, Primer NavList, SLDS). GOV.UK switches its 5px bottom border to a 5px **left** border on mobile | Lean: inline-start bar, with a fill optional | **Open for the owner** |
+| **Thickness** | 2px (Primer, Radix, Material secondary) – 3px (Carbon, Material primary, SLDS) – 4–5px (USWDS, GOV.UK, Fluent pill, Primer NavList). Thicker where the bar is the only resting cue — GOV.UK and USWDS keep label weight and use 4–5px | **3px** when the bar is the only resting cue; **2px** when paired with a weight change. With the bold label below, 2px is the default unless a brand drops the bold | Decided (owner, 2026-12-06 — KB #90 / prism3 #4981) |
+| **Length** | Item width is the majority (Carbon, GOV.UK, USWDS, Primer UnderlineNav, Radix, Material secondary, SLDS); content width in Material primary tabs; a short fixed pill in Fluent Nav (4×20px). Nothing matches a 50%-of-label centred bar | **Full item width** — it reads as the row being current, not the word | Decided (owner, 2026-12-06 — KB #90 / prism3 #4981); replaces the owner's earlier Partial (50%) default (Q10 B on prism3 #3380, recorded on KB #45) |
+| **Colour** | Brand/interactive in the majority (Carbon, GOV.UK, USWDS, Material, Fluent, SLDS, Primer NavList, Radix). Deliberately not the link colour: Primer UnderlineNav (coral), Spectrum tabs (neutral unless "emphasized") | The dedicated **indicator role shared with Tabs** (`color.interactive.primary.indicator.*`), so a tab row and a nav row read as one family and the indicator can differ from link ink when a brand's action colour is near-black | Decided (owner, 2026-12-06 — KB #90 / prism3 #4981) |
+| **Paired cues** | Weight (Primer semibold with a width reserve; Carbon side nav 600; USWDS, Fluent, SLDS bold); text step (Carbon `text-secondary`→`text-primary`; Radix gray-a11→gray-12); fill (Carbon, Primer NavList, Polaris, Spectrum, SLDS side navs) | The bar's geometry is itself a non-colour cue, so a paired cue is optional by rule. The default pairs the bar with a **bold label**, its bold width reserved at rest so neighbours don't move | Settled (the rule); decided (the cue: owner, 2026-12-06 — KB #90 / prism3 #4981) |
+| **Hover form** | A colour step (Carbon), a fill (Primer, Radix), a preview of the bar (USWDS shows the bar on hover too) | A quiet **text colour step**. No fill, no bar preview — hover never borrows the current state's marks | Decided (owner, 2026-12-06 — KB #90 / prism3 #4981) |
+| **Vertical form** | Left bar (Carbon side nav, USWDS pill-ended, SLDS inset, Primer NavList rounded 4px); fill only (Polaris, Spectrum); bar + fill (Carbon, Primer NavList, SLDS). GOV.UK switches its 5px bottom border to a 5px **left** border on mobile | An **inline-start bar plus a subtle fill**. Plain and expandable rows share one height (44px) and one inline inset (16px) | Decided (owner, 2026-12-06 — KB #90 / prism3 #4981) |
 
 **Variants:** `orientation` (horizontal / vertical); with icon; with badge; has-children (vertical only). No emphasis or tone axis.
 
@@ -95,7 +97,7 @@ The field's range and the practice's default. Rows marked **open** are visual va
 **Decision frameworks:**
 
 - **Nav item vs Link.** Does the item sit in a set of destinations where one is the current location? Nav item. Is it a link in running text, a standalone "View all", or a footer list with no current state? Link — neutral tone and standalone style for the footer list (see link §4). Breadcrumb ancestors stay Link.
-- **Nav item vs Tabs.** Does selecting it change the URL and load a destination? A row of Nav items, `aria-current`, tabbed keyboard. Does it swap a panel in place? Tabs, `aria-selected`, roving tabindex (see tabs §5). The two may look alike — our lean is that they share an indicator colour role (open, #90) — and must never share semantics.
+- **Nav item vs Tabs.** Does selecting it change the URL and load a destination? A row of Nav items, `aria-current`, tabbed keyboard. Does it swap a panel in place? Tabs, `aria-selected`, roving tabindex (see tabs §5). The two look alike by design — they share the indicator colour role (owner, 2026-12-06, KB #90) — and must never share semantics.
 - **Nav item vs Menu.** Destinations are Nav items, even in a dropdown; commands are a Menu (see menu). A header item that opens a panel of destinations is a disclosure button revealing Nav items, not `aria-haspopup="menu"`.
 - **Nav item vs Button.** A row that acts in place (sign out, open a dialog, create) is a Button; style it to sit with the rows, never give it `aria-current`.
 
@@ -132,7 +134,7 @@ Labels are **one to three words, noun-led, matching the destination's page title
 
 - **Page-to-page navigation doesn't slide.** The page reloads, so there is nothing to slide from; the indicator simply appears on the new page. SLDS bounces its context-bar indicator in (`navBounceIn`, 0.15s) and Fluent's Nav fades its pill in (field run §3.3); a short fade is the most a full-reload nav needs.
 - **A client-routed horizontal row may slide its indicator**, the way Tabs do (Material and Fluent tabs animate the indicator between items; see tabs §8). No source read settles whether a routed top nav should — it is allowed, not required, and it uses `transform`, not `left`/`width`, at Tabs' ~150–200ms.
-- **Hover and press** are short colour or fill transitions (see link §8). **Expand/collapse** of a has-children row inherits Accordion's height animation (see accordion §8).
+- **Hover** is a short text colour step with no fill (owner, 2026-12-06, #90); **press** is a short colour or fill transition (see link §8). **Expand/collapse** of a has-children row inherits Accordion's height animation (see accordion §8).
 - Under `prefers-reduced-motion: reduce`, snap the indicator and the disclosure. (See 18-motion-foundations, 19-motion-implementation-web.)
 
 ## 9. Internationalization
@@ -229,12 +231,12 @@ variants:
   indicator:
     placement: "container — SETTLED"
     gap: "8-16px from label, padding at rest — SETTLED (step is the engagement's scale)"
-    thickness: "field 2-5px; lean 3-4px when sole cue, 2px only when paired — OPEN for owner"
-    length: "field: item width (majority) / content width / short pill; lean item width — OPEN for owner"
-    colour: "field: brand/interactive majority, Primer coral + Spectrum neutral as deliberate exceptions; lean dedicated indicator role shared with Tabs — OPEN for owner"
-    paired-cues: "weight (with width reserve) / text step / fill — rule SETTLED, choice OPEN"
-    hover-form: "colour step / fill / bar preview — OPEN for owner"
-    vertical-form: "inline-start bar / fill / both — OPEN for owner"
+    thickness: "field 2-5px; 3px when sole resting cue, 2px when paired with weight (default 2px with bold label) — DECIDED owner 2026-12-06 (KB #90)"
+    length: "field: item width (majority) / content width / short pill; full item width, replaces Partial 50% — DECIDED owner 2026-12-06 (KB #90)"
+    colour: "field: brand/interactive majority, Primer coral + Spectrum neutral as deliberate exceptions; indicator role shared with Tabs (color.interactive.primary.indicator.*) — DECIDED owner 2026-12-06 (KB #90)"
+    paired-cues: "weight (with width reserve) / text step / fill — rule SETTLED; bar + bold label with bold width reserved — DECIDED owner 2026-12-06 (KB #90)"
+    hover-form: "text colour step; no fill, no bar preview — DECIDED owner 2026-12-06 (KB #90)"
+    vertical-form: "inline-start bar + subtle fill; plain and expandable rows share 44px height, 16px inset — DECIDED owner 2026-12-06 (KB #90)"
 accessibility:
   wcag-criteria: ["1.3.1", "1.4.1", "1.4.3", "1.4.11", "2.4.4", "2.4.7", "2.4.8", "2.4.11", "2.5.8", "4.1.2"]
   aria-attributes: "aria-current=page on the <a> (never the li, never a class alone); aria-current=true for section scope (GOV.UK parallel unverified); aria-expanded + aria-controls on the disclosure button"
@@ -273,8 +275,6 @@ composition:
 notes:
   contested:
     - "one item vs a horizontal/vertical split (Carbon, Primer split; GOV.UK one item) — practice: one to start"
-    - "indicator colour: brand/interactive vs a dedicated indicator role shared with Tabs (owner)"
-    - "indicator thickness, length, hover form, vertical bar vs fill (owner, on a visual board)"
     - "whether a client-routed horizontal row slides its indicator"
   trap:
     - "indicator under the text line (crowds descenders, reads as hover underline)"
@@ -293,4 +293,4 @@ notes:
 
 ---
 
-*Provenance: claude-only research run, `_research/_inbound/2026-12-05-link-and-nav-current-indicator/` (5 December 2026), raised by the prism3 Navigation pilot and filed as KB issues #85 (the indicator and nav-item-vs-Link gap) and #86 (link tone). The run read shipped CSS/SCSS from eleven systems' published packages (Atlassian's link package only, not its navigation) rather than docs pages, which were rate-limited; the hard numbers (gaps, thicknesses, lengths, colours) are package-source readings, and stated rationale is absent where docs weren't read. The owner's decisions of 2026-12-05 and 2026-12-06 on prism3 #4981 are taken as the practice's position: a separate navigation component named Nav item, one item with horizontal and vertical orientations, the nav component owning the current-page indicator on its container with a real gap from the label, the item neutral at rest, Breadcrumbs keeping Link, Link losing its selected state and gaining a tone (quiet = neutral + standalone), shipping with prism3 #4344. The Length lean reopens the owner's earlier Partial (50%) default (KB #45). prism3 #4975 supplied the drawer-row measurement. The NN/g and Baymard claims are captured in `_source-text/` (accessed 2026-12-05); Baymard is quoted at its 2020 figure only. The specific visual values — colour, thickness, length, hover form, vertical bar vs fill — are recorded as ranges and leans and left open for the owner's visual board. The brief supersedes the page-nav item brief proposed in KB #45. Conformant to `components/_schema.md`. Fulfils the routing-nav promise in tabs §12.*
+*Provenance: claude-only research run, `_research/_inbound/2026-12-05-link-and-nav-current-indicator/` (5 December 2026), raised by the prism3 Navigation pilot and filed as KB issues #85 (the indicator and nav-item-vs-Link gap) and #86 (link tone). The run read shipped CSS/SCSS from eleven systems' published packages (Atlassian's link package only, not its navigation) rather than docs pages, which were rate-limited; the hard numbers (gaps, thicknesses, lengths, colours) are package-source readings, and stated rationale is absent where docs weren't read. The owner's decisions of 2026-12-05 and 2026-12-06 on prism3 #4981 are taken as the practice's position: a separate navigation component named Nav item, one item with horizontal and vertical orientations, the nav component owning the current-page indicator on its container with a real gap from the label, the item neutral at rest, Breadcrumbs keeping Link, Link losing its selected state and gaining a tone (quiet = neutral + standalone), shipping with prism3 #4344. The full-width Length default replaces the owner's earlier Partial (50%) default (KB #45). prism3 #4975 supplied the drawer-row measurement. The NN/g and Baymard claims are captured in `_source-text/` (accessed 2026-12-05); Baymard is quoted at its 2020 figure only. The specific visual values — colour, thickness, length, paired cue, hover form, vertical form — were recorded as ranges and leans when the brief merged and decided by the owner on 2026-12-06 from the indicator boards (KB #90, prism3 #4981). The brief supersedes the page-nav item brief proposed in KB #45. Conformant to `components/_schema.md`. Fulfils the routing-nav promise in tabs §12.*
