@@ -8,7 +8,7 @@ category: Foundations
 status: stable
 aliases: [glyph, symbol, svg-icon]
 last-audited: 2026-06-15
-timestamp: 2026-06-15
+timestamp: 2026-12-06
 ---
 
 # Icon
@@ -28,6 +28,7 @@ A single `<svg>` (the practice's default delivery), carrying *either* an accessi
 - **The grid.** Icons are drawn on a square, base-4/base-8 artboard so vector points land on the hardware pixel grid and strokes don't blur between pixels. The field standardises on a small fixed set — 16 / 20 / 24 (Carbon adds 32; Atlassian 12/16; Polaris 20) — and *prohibits arbitrary sizes*. Off-grid scaling is the first thing an icon system must forbid.
 - **Stroke harmony.** Stroke weight is a constant tuned to the type alongside it — Atlassian's 1.5px icon stroke matches its 1.5px typeface stroke (the "squint test"); Material's baseline is a 2dp stroke. A glyph whose weight fights the adjacent text reads as foreign.
 - **Optical alignment, not bounding-box alignment.** A glyph's bounding box is rarely its visual centre of mass, so inline icons need an optical baseline shift — Material Symbols shifts the glyph down ~11.5% of the text size to align its centre with the x-height. The recurring polish bug is an icon sitting a pixel low beside its label.
+- **The horizontal sibling: the gap to the label.** The same bounding-box problem governs how far a glyph sits from its label. The practice's position is that the gap is a per-size alias into the space scale, bound by the composing component and tuned optically per control size rather than computed (see 02-design-foundations, *Space*; components/button §2 for the slot-aware padding it pairs with).
 
 The "anatomy" most people picture (the paths) matters less than this governance; the set's value is consistency of grid, stroke, and optical centre across every glyph.
 
@@ -159,6 +160,7 @@ anatomy:
   grid: "square base-4/8 artboard; fixed sizes 16/20/24 (+32); arbitrary scaling forbidden"
   stroke: "constant weight tuned to the typeface (Atlassian 1.5px squint test; Material 2dp)"
   optical: "baseline shift (~11.5% down, Material) to align glyph centre to x-height — not bounding box"
+  label-gap: "per-size alias into the space scale, bound by the composing component, tuned optically per control size — see 02-design-foundations (Space)"
 api:
   delivery: "per-glyph inline-SVG components (tree-shakeable) | name-prop over sprite/variable-font for large or multi-axis sets"
   philosophy: "pit of success — the easy path is the accessible, on-grid one"
