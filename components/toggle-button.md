@@ -86,7 +86,7 @@ Inherits Button i18n (logical-property RTL, mirror directional icons only, no fi
 
 ## 12. Related and alternative components
 
-- **Composes with:** Icon (the common content — see icon), Tooltip (icon-only name), ToggleButtonGroup / Segmented Control (the group — see segmented-control), Toolbar (the host).
+- **Composes with:** Icon (the common content — see icon), Tooltip (icon-only name), ToggleButtonGroup / Segmented Control (the group — see segmented-control), Toolbar (the host). Not the action Button Group, which owns order and overflow rather than a value (see button-group).
 - **Alternative to:** Button (one-shot vs persistent state — see button), Switch (system setting vs action/mode — see switch), Checkbox (staged value vs immediate action — see checkbox), Radio (standard form options vs a compact toggle group).
 - **Supersedes:** a Button hand-wired with ad-hoc "active" styling and no `aria-pressed`; `aria-checked`/`role="switch"` misused for a toolbar mode.
 - **Superseded by:** Switch when it is really a system setting; Segmented Control when it is a single-select set presented compactly.
