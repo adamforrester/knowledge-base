@@ -9,7 +9,7 @@ goal: navigate
 status: stable
 aliases: [App shell, application frame, global header, UI shell, page frame, navigation chrome, masthead]
 last-audited: 2026-06-18
-timestamp: 2026-12-05
+timestamp: 2026-12-06
 ---
 
 # App shell
@@ -24,7 +24,7 @@ The app shell is the most-seen, least-noticed surface in a product — present o
 
 Systems diverge from a single tension: maximising content real estate versus maximising navigation discoverability — enterprise tools expose dense omnipresent sidebars; consumer tools shed permanent nav for expansive content and off-canvas drawers. But the deeper reason the shell is hard now is architectural: the move from multi-page apps to SPAs/PWAs **broke native browser orientation**. A full reload used to reset scroll, update the document title, and alert screen readers to a context change for free. In an SPA the content swaps dynamically inside a persistent shell, so those native accessibility and history mechanics go inert unless the shell **actively reconstructs** them. The shell is therefore tasked not just with visual layout but with rebuilding the orientation contracts the browser used to handle.
 
-The pattern applies to any **application** with persistent navigation across multiple destinations — a SaaS product, an admin console, a dashboard suite. It does **not** apply to a marketing site or a single document (lighter header, no persistent app nav), and it stops at the content region's edge: what fills the content area is a **page template** (master-detail, dashboard, settings), each its own brief. The right frame depends on IA shape and platform; the decisions below resolve by IA depth and platform rather than fashion.
+The pattern applies to any **application** with persistent navigation across multiple destinations — a SaaS product, an admin console, a dashboard suite. It does **not** apply to a marketing site or a single document (lighter header, no persistent app nav; a marketing site's header and footer are template regions and its body is assembled from sections — See 36-composition-tiers-and-sections), and it stops at the content region's edge: what fills the content area is a **page template** (master-detail, dashboard, settings), each its own brief. The right frame depends on IA shape and platform; the decisions below resolve by IA depth and platform rather than fashion.
 
 ## Composition
 

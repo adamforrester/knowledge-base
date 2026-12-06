@@ -28,7 +28,9 @@ Vault-specific and practice-adjacent vocabulary. Common DS terms (token, compone
 
 **Brand version pinning** — A brand in a multi-brand portfolio explicitly pinning its semantic layer to a specific version of the Global Foundations primitives, while other brands track latest. Enables the portfolio to move forward without forcing an unreviewed change onto a sensitive brand. "Federated computational governance" — local autonomy within global constraints. (See 24-tokens-at-scale.)
 
-**Block / Area / Slot / Substitution** — Core composition primitives from the UIC series. With *Lockup* and *Extension* added, these form the practice's composition vocabulary. (See 03-component-library.)
+**Block / Area / Slot / Substitution** — Core composition primitives from the UIC series. With *Lockup* and *Extension* added, these form the practice's composition vocabulary. (See 03-component-library.) Not the commercial "block", which in this vault is a *section*.
+
+**Block (vendor term)** — A per-vendor alias, never a tier name. A Shopify block sits inside a section; a WordPress block is any unit down to a paragraph; a shadcn `registry:block` is any multi-file composition; an AEM Edge Delivery block is section-scale. The practice's tier is the **section**, and each vendor's term is mapped in a section brief's aliases. (See 36-composition-tiers-and-sections.)
 
 ---
 
@@ -199,6 +201,8 @@ Vault-specific and practice-adjacent vocabulary. Common DS terms (token, compone
 **Smart Invert** — iOS accessibility feature that inverts the system UI colours while attempting to leave images, video, and apps using dark styles untouched. Classic Invert inverts everything. No public API distinguishes them, so the design system treats Smart Invert as the assumed case: photos and illustrative imagery must be excluded via `accessibilityIgnoresInvertColors`. The default-to-exclude policy for media is required by the design system. (See 16-mobile-accessibility-implementation, 17-accessibility-annotation-contract.)
 
 **Six Signs** — VML library Section 5. Practice diagnostic for opportunity recognition (when a client should invest in a design system). Strong for first executive conversations; less precise as a maturity instrument. (See 01-discovery-and-strategy.)
+
+**Section (tier)** — An authorable page region keyed to page role — a hero, a feature band, a product grid — with named regions, allowed fillers and counts, layout options, a content model and a landmark clause, and no behaviour of its own beyond layout. The fourth of the five composition tiers (atomic, composed, pattern, section, template) and the third brief layer beside components and patterns, specified in `sections/_schema.md`. Distinct from the Section *component*, the semantic document region. (See 36-composition-tiers-and-sections.)
 
 **Section 508** — US federal procurement accessibility standard, references WCAG. Used as a regulatory floor in regulated-industry engagements. (See 14-accessibility.)
 

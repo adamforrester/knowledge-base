@@ -3,7 +3,7 @@ type: practice-area
 title: Commercial Model
 description: How VML scopes, resources, and prices DS engagements. Working document, not fixed formula.
 tags: [cross-cutting, commercial, pricing]
-timestamp: 2026-05-05
+timestamp: 2026-12-06
 ---
 
 # 00d — Commercial Model
@@ -93,6 +93,8 @@ The following ranges come from the task library and represent standard complexit
 | Accessibility review & annotation | 40 | 24 | 80 |
 | **Phase total (standard, Tier 1 only)** | **~120** | **72** | **220** |
 | **Phase total (standard, Tier 1 + 2)** | **~320** | **200** | **560** |
+
+**A section (block) library is the most visible line in this phase, not the most valuable.** On commerce and CMS-authored sites the "pattern & template library" line often turns into a library of page sections — heroes, feature bands, product grids — and it is the easiest thing in the engagement to demo. Twenty polished heroes sell a pitch; the value is in the section contract underneath (regions, allowed fillers, content model, landmark structure) and the composed components it is built from, none of which demo as well. Scope the contract work as its own line rather than letting the visible catalogue absorb the budget (See 36-composition-tiers-and-sections).
 
 ### Documentation
 | Task | Base Hours | Min | Max |

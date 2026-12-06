@@ -3,7 +3,7 @@ type: practice-area
 title: Layout, Grid, and Breakpoints
 description: The layout foundation the vault was missing — five t-shirt min-width breakpoints (mobile-first, brand authors the values, ranges derive), the 12-column grid as a design artifact rather than the load-bearing code contract (CSS Grid + container queries do the real work), gutters and margins as aliases of the spacing scale rather than independent tokens, fluid-first containers with a max cap and a narrow reading width (the fluid-vs-fixed duplication collapsed), breakpoints encoded as Figma modes in a separate layout collection, and the two-knob generation lever (breakpoint floors + base column count) for the white-label engine.
 tags: [extension, layout, grid, breakpoints, responsive, containers, tokens, dtcg, figma-modes]
-timestamp: 2026-06-29
+timestamp: 2026-12-06
 ---
 
 # 35 — Layout, Grid, and Breakpoints
@@ -79,6 +79,7 @@ Breakpoints and container queries are complementary, not competing, and the boun
 - **13-internationalization-and-rtl** — Direction as a mode on the same one-dimension-per-collection principle; the RTL axis composes with the breakpoint axis.
 - **22-token-architecture-extensions** — the primitive → semantic aliasing the gutter/margin-as-spacing-alias move depends on, and the one-mode-dimension-per-collection rule.
 - **33-white-label-systems** / **24-tokens-at-scale** — the brand-generation engine and multi-collection architecture the two-knob lever feeds.
+- **36-composition-tiers-and-sections** — the consumer of these breakpoints one tier up: a page section's contract states, per layout option, what it collapses to at each brand breakpoint and the reading order of its regions when stacked (See `sections/_schema.md`).
 
 ---
 

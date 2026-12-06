@@ -4,7 +4,7 @@ type: practice-area
 title: Design Systems Knowledge Base
 description: Adam Forrester's vault on design systems consulting at VML. Numbered files imply both reading order and DS engagement phase.
 tags: [index]
-timestamp: 2026-11-10
+timestamp: 2026-12-06
 ---
 
 # Design Systems Knowledge Base
@@ -61,11 +61,13 @@ A personal knowledge base on design systems consulting, maintained by Adam Forre
 * [White-Label Systems](/33-white-label-systems.md) - White-label DS as an engagement type: the two shapes (white-label-for-resellers vs. white-label-as-starter), the architecture decision tree for when the brand-generation engine pays back (5 primitives floor, ~5 resellers break-even, 5-question tree), the headless-vs-opinionated visual-vs-behaviour split, the commercial shape with **Pattern 6** added to 00d and the recurring brand-onboarding retainer ($5k / $12k / $25k+ tiers, three SLAs) as the answer to the run-phase pricing gap, and the Prism positioning closure (resolves 09 §3.2) — Prism2 as white-label-as-starter, the technology-team-adoption gap as the load-bearing constraint, the Prism2 → Prism3 investment shape.
 * [MCPs for DS Practice](/34-mcps-for-ds-practice.md) - The developer's-workstation MCP stack a senior DS practitioner should have configured by default (Figma Dev Mode + Console / Storybook / axe-core / Style Dictionary / firecrawl / one search MCP / per-engagement custom DS MCP), the two-layer architecture distinguishing workstation-as-standardisation-IP from custom-DS-MCP-server-as-productised-asset, the §1.27a truncation-fallback pattern, and the runbook the new senior practitioner follows on day one.
 * [Layout, Grid, and Breakpoints](/35-layout-grid-and-breakpoints.md) - The layout foundation the vault was missing: five t-shirt min-width breakpoints (mobile-first, brand authors the values, ranges derive), the 12-column grid as a design artifact rather than the load-bearing code contract (CSS Grid + container queries do the real work), gutters and margins as aliases of the spacing scale, fluid-first containers with a max cap and a narrow reading width (the fluid-vs-fixed duplication collapsed), breakpoints as Figma modes in a separate layout collection, and the two-knob generation lever (breakpoint floors + base column count) for the white-label engine.
+* [Composition Tiers and Sections](/36-composition-tiers-and-sections.md) - The tiers between component and page: atomic, composed, pattern (beside the size ladder, not a rung on it), section, template. Button group, card, date picker and carousel as composed components; the pattern, section and template contract shapes; layout variation as a setting unless the regions change; presets outside the compatibility surface; landmark structure as a section-contract clause; the commerce-weighted base section catalogue and its prune rule; "section" as the tier name with "block" a vendor alias; sections as a third layer; a block library as the most visible deliverable, not the most valuable.
 
-## Component and pattern briefs
+## Component, pattern and section briefs
 
 * [Component Briefs Catalogue](/components/index.md) - Field-truth studies of individual components — how the leading systems handle them, where they converge, where they diverge, and the practice's defaults. Upstream of 29's docs page and 30's data file.
 * [Pattern Briefs Catalogue](/patterns/index.md) - Field-truth studies of cross-component patterns — the recurring compositions of components that solve a problem (Forms-as-a-system, Filtering, wizards, app shells, page templates), resolved as decision rules. Upstream of an engagement's pattern library and the practice's POV on composition (03).
+* [Section Briefs Catalogue](/sections/index.md) - Field-truth studies of page sections, the authorable page regions keyed to page role (hero, feature band, product grid, FAQ) that themes and CMSs call sections or blocks. Schema only so far: regions with allowed fillers and counts, layout options, responsive reading order, content model, landmark clause. The third layer beside components and patterns (36).
 
 ## Vocabulary
 
