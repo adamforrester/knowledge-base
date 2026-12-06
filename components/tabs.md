@@ -112,7 +112,7 @@ The converged compound naming mirrors the ARIA roles: **`Tabs`** (root/state) / 
 - **Supersedes:** ad-hoc show/hide `<div>`s without the tablist ARIA; `role=tab` misused for routing (→ nav links).
 - **Superseded by:** Accordion on narrow viewports; a nav landmark when it is really routing.
 
-(The first Navigation brief; shares the roving-tabindex + sliding-indicator mechanics with segmented-control but owns panels — see segmented-control for the boundary from its side, button for the close affordance, icon/badge for tab adornments. 03-component-library; 29 for the docs template. Accordion (see accordion) is the vertical cousin; the routing `TabNav` is a horizontal group of Nav items, now briefed — see nav-item, which shares the container-drawn indicator and may share the indicator colour role (a lean, open for the owner, #90).)
+(The first Navigation brief; shares the roving-tabindex + sliding-indicator mechanics with segmented-control but owns panels — see segmented-control for the boundary from its side, button for the close affordance, icon/badge for tab adornments. 03-component-library; 29 for the docs template. Accordion (see accordion) is the vertical cousin; the routing `TabNav` is a horizontal group of Nav items, now briefed — see nav-item, which shares the container-drawn indicator and the indicator colour role (`color.interactive.primary.indicator.*`), so a tab row and a nav row read as one family (owner, 2026-12-06, KB #90 / prism3 #4981).)
 
 ## 13. Field POV evolution
 
