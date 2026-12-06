@@ -3,7 +3,7 @@ type: practice-area
 title: Gaps and Open Questions
 description: Practice gaps and unanswered questions across the corpus. Sourced inventory of what we don't yet have a POV on.
 tags: [gaps, open-questions]
-timestamp: 2026-11-19
+timestamp: 2026-12-05
 ---
 
 # 09 — Gaps & Open Questions
@@ -350,6 +350,11 @@ Inline cross-references added from 10's new sections to 03 / 04 / 13 / 17 / 24 /
 
   The run states the reasoning for a new file over 03.
 - **Status:** open. Tracked by issue #65 (intake), #66 (promotion), #67 (the component briefs the catalog implies) and #68 (source captures). Connects to 03, 10, 29, 30, 35 (breakpoints for a section's responsive clause) and §1.36.
+
+### 1.40 Option-row density independent of type
+- The Checkbox and Radio briefs carry a group `density` variant (comfortable / compact), but the field scan behind their October 2026 amendment found **no system that documents a lever changing option-row spacing without changing type** (`_research/_inbound/2026-10-29-option-row-label-size/`). Where the gap between options varies at all, it rides the size step — Spectrum 2 sets the group's row gap per size — and Carbon simply fixes 6px between items.
+- With control size now single by default (see components/checkbox §4), density is the only lever left on the row, and it has no field precedent. Open: is it a token-mode concern applied to the group gap and row padding (see 1.22 and 22-token-architecture-extensions), or a component prop? Untested in an engagement either way.
+- **Likely path: resolve when a dense-form client (admin tooling, data entry) asks for it.** Until then the briefs' density variant is a stated intent, not a validated default.
 
 ---
 
