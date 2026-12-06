@@ -8,7 +8,7 @@ category: Overlay
 status: stable
 aliases: [modal, modal-dialog, alert-dialog, confirm-dialog]
 last-audited: 2026-06-16
-timestamp: 2026-06-16
+timestamp: 2026-12-06
 ---
 
 # Dialog (Modal)
@@ -24,6 +24,8 @@ A Dialog opens over the page and, when modal, blocks the background until resolv
 **The defining contract is the focus trap.** On open, focus **moves into** the dialog; Tab/Shift+Tab **cycle within it** (the background is `inert` — unreachable to AT and pointer); Escape closes; on close, focus **returns to the invoker**. This is the explicit contrast with Menu (roving tabindex, Tab closes, *not* trapped) and Popover (light-dismiss, focus *not* trapped). Modality + the trap is what makes a Dialog a Dialog — not its size or its scrim.
 
 What it *isn't*: a **Popover** (light-dismiss, non-modal, anchored to a trigger — see popover), a **Drawer/Sheet** (edge-anchored, often non-modal), a **Toast/Banner/Alert** (non-interrupting, no focus steal — see toast; banner when briefed), or an **inline expander** (Accordion/Disclosure — see accordion). Why systems disagree: native-vs-custom, initial-focus placement, when to disable light-dismiss, scroll-lock mechanics, footer button order, and the exit-animation approach.
+
+**Dialog is also the base a Drawer stands on, and we keep the two as separate components.** A modal drawer reuses this implementation at a viewport edge, but ships under its own name (see drawer). A single-agent field scan in October 2026 found that position in the majority: of fourteen systems tabled, nine ship a separate Drawer, Panel or Sheet and two ship one Dialog with a placement or container switch; three of the nine show this Dialog underneath in source (Fluent 2's `OverlayDrawer` wraps `Dialog` and takes its `modalType`; shadcn's Sheet "extends the Dialog component"; Material Components for Android's sheet dialogs extend `AppCompatDialog`) (`_research/_inbound/2026-10-28-overlay-modeling/`). **The counter-model is Primer and React Spectrum**, which keep one Dialog: Primer's "Side sheet" is `Dialog position="right"`, and React Spectrum picks the container with `DialogTrigger type`. Its cost shows in Primer's own docs, which warn that the `renderHeader`/`renderFooter` escape hatches "may violate Primer UX principles" (primer.style Dialog, read 2026-10-28): edge-surface needs pile onto the component that also does confirms. Drawer §5 records when one Dialog is the right call anyway, with the Prism3 engine as the worked case.
 
 ## 2. Anatomy and parts
 
@@ -61,6 +63,7 @@ The practice default exposes `Dialog.Header`/`Dialog.Body`/`Dialog.Footer` (comp
   - **size** — sm/md/lg/**full-screen**.
   - **dismissible vs required** — close-X + light-dismiss vs. must-choose.
   - **mobile sheet** — below a breakpoint, the centered dialog **morphs into a bottom-sheet / full-screen sheet**; needs viewport-height compensation (`--visual-viewport-height` / dynamic-viewport units) so the software keyboard doesn't bury the footer actions.
+  - **Responsive container switching** — the mobile sheet is one case of a wider requirement: the container is chosen **per breakpoint**, not fixed. React Spectrum sets it with `DialogTrigger type` (modal, popover, tray, fullscreen, fullscreenTakeover) plus a separate `mobileType`; Primer takes a responsive `position` (`{narrow: 'bottom' | 'fullscreen', regular, wide}`); shadcn documents a recipe that renders Dialog on desktop and Drawer on mobile (`_research/_inbound/2026-10-28-overlay-modeling/`). We adopt the requirement. Whether it is a responsive value on one prop, a separate mobile prop, or two components swapped at the breakpoint is **open** (§15 `notes.contested`), and it is shared with drawer §3.
 
 ## 5. Usage guidance
 
@@ -80,6 +83,7 @@ A non-compliant dialog is among the most destructive a11y failures possible — 
 - **Roles:** `role="dialog"` (general) or `role="alertdialog"` (destructive/interrupting — the body is announced **assertively**, bypassing the queue; an alertdialog must contain at least one focusable control). Native `<dialog>` provides `dialog`; set `alertdialog` explicitly.
 - **`aria-modal="true"`** on the surface + the background made **`inert`**. `showModal()` makes the background inert automatically; the legacy recursive-`aria-hidden`-the-world hack is superseded by the global `inert` attribute on the app root.
 - **Labelling:** `aria-labelledby` → the title (accessible name), `aria-describedby` → the body — so the dialog announces its purpose on open.
+- **No visible title:** a dialog without one (a sign-in surface whose header holds tabs) still needs an accessible name. Radix keeps the Title in the accessibility tree inside `VisuallyHidden` (radix-ui.com Dialog docs); React Aria's `Dialog` takes `aria-label`/`aria-labelledby` when there is no `Heading slot="title"` (react-aria.adobe.com Modal docs); Atlassian's Drawer takes `label` or `titleId` (`@atlaskit/drawer` 12.0.6 types). All three read in `_research/_inbound/2026-10-28-overlay-modeling/`. Titleless is allowed; nameless is not (4.1.2).
 - **The focus-trap + initial-focus + return contract (the defining mechanic):**
   - **On open:** focus moves into the dialog — to the **first focusable element**, a designated **`initialFocus`**, or (no interactive content) the **container/`<h2>`** with `tabindex="-1"`. **Never auto-focus a destructive/confirm button** — an `alertdialog` focuses the **Cancel/safe** action, so an accidental Enter/Space doesn't fire the destructive one.
   - **While open (modal):** Tab/Shift+Tab cycle within (React Aria's `FocusScope` is the reference boundary); the inert background is unreachable.
@@ -108,7 +112,7 @@ Entry is easy (opacity + `transform: scale(0.95→1)`, ~150–300ms, backdrop fa
 
 ## 10. Naming
 
-**`Dialog`** (Radix, React Aria, Primer, Fluent, Material — the semantically correct term matching the APG nomenclature and the native element) and **`Modal`** (Carbon, Base Web) split the field; Atlassian hybridises ("Modal Dialog"); **`AlertDialog`** is near-universal for the confirmation/destructive variant (matching `role="alertdialog"`). **The practice default: `Dialog`** (the umbrella, mapping to `role="dialog"` and the native element) with **`AlertDialog`** as the confirmation variant, **`modal` as a prop** (not a separate `Modal` component — "modal" is a behaviour, not a component), and the trigger via `DialogTrigger`/`asChild`. Aliases to map: `Modal`, `ModalDialog`, `AlertDialog`, `ConfirmDialog`, `Sheet` (when it's the mobile/edge variant — but that leans Drawer).
+**`Dialog`** (Radix, React Aria, Primer, Fluent, Material — the semantically correct term matching the APG nomenclature and the native element) and **`Modal`** (Carbon, Base Web) split the field; Atlassian hybridises ("Modal Dialog"); **`AlertDialog`** is near-universal for the confirmation/destructive variant (matching `role="alertdialog"`). **The practice default: `Dialog`** (the umbrella, mapping to `role="dialog"` and the native element) with **`AlertDialog`** as the confirmation variant, **`modal` as a prop** (not a separate `Modal` component — "modal" is a behaviour, not a component), and the trigger via `DialogTrigger`/`asChild`. Aliases to map: `Modal`, `ModalDialog`, `AlertDialog`, `ConfirmDialog`, `Sheet` (when it's the mobile/edge variant — but that leans Drawer). Primer and React Spectrum are the systems where the edge or mobile surface *is* still `Dialog` (a `position` or `type` value), so their side sheet and tray map to Dialog plus a container value, not to a separate component; the full Drawer/Sheet/Panel/SidePanel name map, including shadcn's reversal of Sheet and Drawer, lives in drawer §10 (`_research/_inbound/2026-10-28-overlay-modeling/`).
 
 ## 11. Implementation notes
 
@@ -123,8 +127,9 @@ Entry is easy (opacity + `transform: scale(0.95→1)`, ~150–300ms, backdrop fa
 ## 12. Related and alternative components
 
 - **Stands on:** Button (footer confirm/cancel + the close-X — see button), Icon (the close glyph — see icon).
-- **Alternative to / boundary with:** **Popover** (the next brief — light-dismiss, non-modal, anchored, *not* focus-trapped; the importance/modality boundary — see popover), **Drawer/Sheet** (edge-anchored; centered-modal vs edge — see drawer; a modal drawer is a Dialog at the edge, and the mobile bottom-sheet *is* a Drawer), **Toast/Banner/Alert** (non-interrupting, no focus steal — see toast; banner when briefed), **Menu** (roving tabindex, not a trap — see menu), **Accordion/Disclosure** (inline expansion, not an overlay — see accordion).
+- **Alternative to / boundary with:** **Popover** (the next brief — light-dismiss, non-modal, anchored, *not* focus-trapped; the importance/modality boundary — see popover), **Drawer/Sheet** (edge-anchored; centered-modal vs edge — see drawer; a modal drawer is a Dialog at the edge, built as a separate component on this one, and the mobile bottom-sheet *is* a Drawer), **Toast/Banner/Alert** (non-interrupting, no focus steal — see toast; banner when briefed), **Menu** (roving tabindex, not a trap — see menu), **Accordion/Disclosure** (inline expansion, not an overlay — see accordion).
 - **Specialises into:** `AlertDialog` (the confirmation/destructive pattern); the mobile bottom-sheet (shades into Drawer).
+- **Base of:** Drawer (modal case), as Fluent 2's `OverlayDrawer` is built on Fluent's `Dialog` (`_research/_inbound/2026-10-28-overlay-modeling/`).
 - **Composed by:** any flow needing a blocking sub-task — destructive confirms, required forms, focus-demanding wizards.
 
 (The foundational focus-trap overlay primitive, and the trap counterpart to Menu's roving tabindex and Popover's light-dismiss. The first true Overlay primitive defined on its own terms — Menu was the application-command overlay that *uses* this family's machinery; Dialog defines modality + the trap, Popover [next] defines light-dismiss + anchoring, and together they are the substrate Select/Combobox/Menu's positioning + dismissal inherit. See button for the controls, menu for the roving-vs-trap boundary, popover for the light-dismiss sibling, accordion for the platform-first precedent. 03-component-library; 29 for the docs template.)
@@ -136,6 +141,7 @@ Entry is easy (opacity + `transform: scale(0.95→1)`, ~150–300ms, backdrop fa
 3. **`@starting-style` + `allow-discrete` + `overlay` solved the exit-animation problem** — top-layer elements can finally animate *out* before `display:none`, retiring the JS animation library (cross-brief platform-state — verify).
 4. **The `closedby` attribute** is formalising light-dismiss at the platform level (emerging baseline).
 5. **The modal-overuse correction** — practice hardened against modals for non-critical info/feedback; toasts, inline messages, popovers, and drawers took the load.
+6. **Dialog became a base as well as a component** — most systems now split the edge surface into its own Drawer/Panel/Sheet (nine of fourteen tabled), several on the dialog underneath, while Primer and React Spectrum keep one Dialog and switch its container per breakpoint (`_research/_inbound/2026-10-28-overlay-modeling/`).
 
 ## 14. Sources cited
 
@@ -148,6 +154,8 @@ Entry is easy (opacity + `transform: scale(0.95→1)`, ~150–300ms, backdrop fa
 - **IBM Carbon** `Modal`/`ComposedModal`, the danger modal, responsive 2x-grid sizing, primary-action-right (2024–2026).
 - **Ariakit** `Dialog` (`hideOnInteractOutside`, the modeless `modal={false}`) (2024–2026).
 - **Shopify Polaris** `Modal`; **GitHub Primer** `Dialog`; **Atlassian** `Modal Dialog` (the close-button lint); **Microsoft Fluent** `Dialog` (v9); **Base Web (Uber)** `Modal`; **Google Material 3** Dialog (basic / full-screen) + bottom sheets; **Apple HIG** sheets / alerts / action sheets (2024–2026).
+- **Overlay-modeling field scan**, `_research/_inbound/2026-10-28-overlay-modeling/` (single-agent, 28 Oct 2026, no external half yet; several doc sites blocked fetching, so some cells rest on package source). Read on that date: **Primer** `Dialog` (`position`, responsive values, the `renderHeader`/`renderFooter` warning); **React Spectrum** `DialogTrigger` (`type`, `mobileType`) and **React Aria** `Modal`; **Radix** Dialog (`VisuallyHidden` title); **Fluent 2** `OverlayDrawer` source (wraps `Dialog`, `modalType`); **shadcn/ui** Sheet ("extends the Dialog component") and the Dialog-or-Drawer recipe; **Material Components for Android** sheet-dialog source (`AppCompatDialog`); **Atlassian** `@atlaskit/drawer` 12.0.6 types.
+- **Prism3 #3130** — the owner's one-Dialog decision for the Prism3 brand, as recorded in KB issue #42 (2026); the worked counterexample in drawer §5. Not re-read for this promotion.
 - `react-remove-scroll` (the scroll-lock sidecar pattern). WCAG 2.2 (W3C Recommendation, Oct 2023) — 2.4.3, 2.1.2, 4.1.2, 1.4.13, 2.4.11, 2.4.7, 1.3.1.
 
 ## 15. Agent-consumable schema
@@ -200,11 +208,13 @@ variants:
   size: [sm, md, lg, full-screen]
   dismissible-vs-required: "close-X + light-dismiss vs must-choose"
   mobile-sheet: "below breakpoint morphs to bottom-sheet/full-screen; needs --visual-viewport-height for the software keyboard"
+  responsive-container: "container chosen PER BREAKPOINT (Spectrum DialogTrigger type + mobileType; Primer responsive position; shadcn Dialog-or-Drawer recipe) — requirement adopted, API shape OPEN, shared with drawer"
 accessibility:
   wcag-criteria: ["2.4.3", "2.1.2", "4.1.2", "1.4.13", "2.4.11", "2.4.7", "1.3.1"]
   roles: "dialog (general) | alertdialog (destructive — assertive body, needs a focusable control)"
   inertness: "aria-modal=true + background inert (showModal auto; global inert attr replaces recursive aria-hidden hack)"
   labelling: "aria-labelledby title + aria-describedby body"
+  titleless: "no visible title is allowed, no name is not (4.1.2): Radix VisuallyHidden Title, React Aria aria-label/aria-labelledby without Heading slot=title, Atlassian label/titleId"
   focus-trap: "focus moves IN (first focusable / initialFocus / container+tabindex=-1; NEVER a destructive button — alertdialog focuses Cancel); Tab/Shift+Tab cycle within (FocusScope); Escape closes; focus RETURNS to invoker"
   lost-invoker: "if invoker unmounted while open (Menu item -> AlertDialog), fall back to nearest surviving trigger, not <body> (nodeToRestore stack)"
   scroll-lock: "background must not scroll; compensate scrollbar width"
@@ -236,6 +246,7 @@ composition:
   stands-on: [button, icon]
   alternative-to: [popover (light-dismiss boundary), drawer/sheet (edge), toast/banner (non-interrupting), menu (roving, not a trap), accordion (inline)]
   specialises-into: [alertdialog, mobile-bottom-sheet]
+  base-of: "drawer (modal case) — a separate component on this base, as Fluent OverlayDrawer wraps Dialog"
   role-in-family: "first true Overlay primitive on its own terms — Dialog=modality+trap, Popover=light-dismiss+anchor; together the substrate select/combobox/menu inherit"
 notes:
   contested:
@@ -244,6 +255,8 @@ notes:
     - "when to disable light-dismiss (data-loss)"
     - "footer button order (Windows vs macOS; practice default primary-right)"
     - "modal vs non-modal"
+    - "one Dialog with a placement/container switch (Primer, React Spectrum) vs a separate Drawer on a Dialog base (practice default; 9 of 14 systems in the 2026-10-28 overlay scan) — Prism3 chose one Dialog (prism3 #3130); see drawer §5 for when that fits"
+    - "OPEN (API): the shape of responsive container switching — responsive value vs separate mobile prop vs two components swapped at the breakpoint"
   trap:
     - "modal overuse (every modal steals focus + halts the user)"
     - "auto-focusing a destructive button"
@@ -256,8 +269,10 @@ notes:
   unverified:
     - "external-supplied 2026 version numbers (Radix v1.x, Carbon v11/12, Fluent v9, etc.)"
     - "platform-state baselines (@starting-style/allow-discrete ~Chrome 117+/Safari 17.2+/Firefox 129+; closedby emerging) — cross-brief, shared with the overlay family"
+    - "overlay-modeling run (single-agent, no external half): unverified cells not used as fact here — M3 guidance pages, SAP Fiori one-Dialog + View Settings Dialog tabs header, Base Web header/name, Polaris s-modal accessibilityLabel, Spectrum 2"
+    - "prism3 #3130 relayed via KB issue #42, not re-read"
 ```
 
 ---
 
-*Provenance: dual-agent research run, `_research/_inbound/2026-06-16-component-dialog/` (16 June 2026), the foundational focus-trap Overlay primitive — the trap counterpart to Menu's roving tabindex and the modal counterpart to Popover's light-dismiss. The two passes converged almost completely — the native-`<dialog>`+`showModal()`-first decision (top layer, `::backdrop`, Escape, background inertness) and the four gaps it leaves (scroll-lock + scrollbar compensation, light-dismiss/backdrop-click, initial-focus nuance, animation), the focus-trap + initial-focus + focus-return contract (never auto-focus a destructive button; the lost-invoker `<body>`-drop edge case), the `role=dialog`-vs-`alertdialog` boundary, the when-to-disable-light-dismiss (data-loss) decision, scroll-lock + scrollbar-width compensation, the `@starting-style`/`allow-discrete`/`overlay` exit-animation solution, the modal-overuse anti-pattern, action-specific button labels, and `Dialog` (+ `AlertDialog`, `modal` as a prop) as the naming default. External-pass contributions folded in: the native **`closedby`** attribute (`any`/`closerequest`/`none`) formalising light-dismiss, the **mousedown backdrop-click trap** (text-drag-out spurious dismiss), the scrollbar JS measurement + the **`react-remove-scroll` sidecar** (since `scrollbar-gutter: stable` is insufficient), the **top-layer auto-stacking** for the discouraged-but-sometimes-required nested case, the `nodeToRestore` lost-invoker handling, the dynamic **required** state, the mobile-sheet `--visual-viewport-height` keyboard compensation, the footer-button-order Windows-vs-macOS detail, and the concrete platform baselines. Claude-pass contributions: the framing as the first true Overlay primitive defined on its own terms (Dialog=modality+trap, Popover=light-dismiss+anchor), the trap-vs-roving-vs-light-dismiss triangulation across Menu/Popover, and the platform-first-precedent tie to Accordion. The 2026 version numbers and the platform-state baselines (shared with the overlay family) are flagged unverified. Conformant to `components/_schema.md`. The second Overlay brief after Menu; Popover is next, and together they formalise the positioning + dismissal substrate Select/Combobox/Menu already inherit.*
+*Provenance: dual-agent research run, `_research/_inbound/2026-06-16-component-dialog/` (16 June 2026), the foundational focus-trap Overlay primitive — the trap counterpart to Menu's roving tabindex and the modal counterpart to Popover's light-dismiss. The two passes converged almost completely — the native-`<dialog>`+`showModal()`-first decision (top layer, `::backdrop`, Escape, background inertness) and the four gaps it leaves (scroll-lock + scrollbar compensation, light-dismiss/backdrop-click, initial-focus nuance, animation), the focus-trap + initial-focus + focus-return contract (never auto-focus a destructive button; the lost-invoker `<body>`-drop edge case), the `role=dialog`-vs-`alertdialog` boundary, the when-to-disable-light-dismiss (data-loss) decision, scroll-lock + scrollbar-width compensation, the `@starting-style`/`allow-discrete`/`overlay` exit-animation solution, the modal-overuse anti-pattern, action-specific button labels, and `Dialog` (+ `AlertDialog`, `modal` as a prop) as the naming default. External-pass contributions folded in: the native **`closedby`** attribute (`any`/`closerequest`/`none`) formalising light-dismiss, the **mousedown backdrop-click trap** (text-drag-out spurious dismiss), the scrollbar JS measurement + the **`react-remove-scroll` sidecar** (since `scrollbar-gutter: stable` is insufficient), the **top-layer auto-stacking** for the discouraged-but-sometimes-required nested case, the `nodeToRestore` lost-invoker handling, the dynamic **required** state, the mobile-sheet `--visual-viewport-height` keyboard compensation, the footer-button-order Windows-vs-macOS detail, and the concrete platform baselines. Claude-pass contributions: the framing as the first true Overlay primitive defined on its own terms (Dialog=modality+trap, Popover=light-dismiss+anchor), the trap-vs-roving-vs-light-dismiss triangulation across Menu/Popover, and the platform-first-precedent tie to Accordion. The 2026 version numbers and the platform-state baselines (shared with the overlay family) are flagged unverified. Conformant to `components/_schema.md`. The second Overlay brief after Menu; Popover is next, and together they formalise the positioning + dismissal substrate Select/Combobox/Menu already inherit. **Promotion, 6 December 2026 (KB issue #42):** the single-agent overlay-modeling field scan, `_research/_inbound/2026-10-28-overlay-modeling/` (28 October 2026; Claude pass only, no external half yet), folded in as evidence: Dialog as the base a separate Drawer stands on (the counts and the three source-confirmed bases), the Primer/React Spectrum one-Dialog counter-model and Primer's escape-hatch warning, responsive container switching as a named requirement (API shape left open), the titleless-dialog naming mechanisms, and a pointer to drawer §10's name map. The run's unverified cells stay in `notes.unverified`.*
