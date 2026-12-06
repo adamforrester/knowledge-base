@@ -38,7 +38,7 @@ The design-system Link is **polymorphic** — it renders `<a>` by default but ca
 
 - **`href`** — the destination; **required for a real link**. No `href` ⇒ not a link (§6).
 - **`variant`** — `inline` (default) / `standalone` / `quiet` (subtle) / `inverse` (static colour over images/dark) — driving the underline behaviour (§4).
-- **`tone`** — `interactive` (default) / `neutral`, chosen per instance, never as a brand-wide switch. Every system that ships a neutral link ships it beside the interactive one — Primer `muted`, Atlassian `subtle`, Spectrum `secondary`, Polaris `monochrome`, GOV.UK `muted`/`text`, Radix `color`/`highContrast` — and every one defaults to interactive (`_research/_inbound/2026-12-05-link-and-nav-current-indicator/claude.md` §3.1). The owner's decision of 2026-12-05 (prism3 #4981) adopts that shape: interactive by default, neutral per instance. **A neutral inline link keeps its underline at rest**: neutral-on-neutral body text can't reach the 3:1 link-vs-text contrast G183 relies on, and this brief rejects the contrast-only route anyway (§6) — Polaris's `monochrome` adds the underline for the same reason. `quiet` is `tone: neutral` + `standalone`, not a separate style (owner's decision, 2026-12-06, prism3 #4981; field run §6.1).
+- **`tone`** — `interactive` (default) / `neutral`, chosen per instance, never as a brand-wide switch. Every system that ships a neutral link ships it beside the interactive one — Primer `muted`, Atlassian `subtle`, Spectrum `secondary`, Polaris `monochrome`, GOV.UK `muted`/`text`, Radix `color`/`highContrast` — and every one defaults to interactive (`_research/_inbound/2026-12-05-link-and-nav-current-indicator/claude.md` §3.1). The owner's decision of 2026-12-05 (prism3 #4981) adopts that shape: interactive by default, neutral per instance. **A neutral inline link keeps its underline at rest**: neutral-on-neutral body text can't reach the 3:1 link-vs-text contrast G183 relies on, and this brief rejects the contrast-only route anyway (§6) — Polaris's `monochrome` adds the underline for the same reason. `quiet` is `tone: neutral` + `standalone`, not a separate style (owner's decision, 2026-12-06, prism3 #4981; field run §6.1). **The neutral tone maps to the text roles, not to a link role of its own**: a neutral link takes `foreground/primary` or `foreground/secondary`, whichever the surrounding copy uses, and inherits that role's 4.5:1 contract on every surface, inverse included. Hover moves to the interactive link colour or one step along the text roles. The link roles and their states serve the interactive tone only. The field does the same: Primer `muted` is `fgColor-muted` (blue on hover), Atlassian `subtle` is `text-subtle`, Spectrum `secondary` is `neutral-content-color-*`, GOV.UK `muted` is secondary text (body text on hover), Polaris `monochrome` inherits the current text colour (field run §3.1; owner's decision, 2026-12-06, KB #86; see 31-color-systems §1, *Link roles serve the interactive tone only*).
 - **`target` / `rel`** — `target="_blank"` must auto-attach **`rel="noopener noreferrer"`** (security, §5).
 - **`isExternal`** — renders the external indicator + visually-hidden warning + the rel.
 - **`asChild` (or `as`)** — the router polymorphism: merge the Link's styling/a11y onto a framework router's Link while emitting one clean `<a href>` (§11). The most-debated API decision.
@@ -56,7 +56,7 @@ States: rest / hover (pointer cursor; standalone reveals its underline) / focus-
 
 - **Inline** — in running body text; **persistent underline at rest** (the affordance); no icons.
 - **Standalone** — isolated (nav rails, footers, beside controls); underline may be **revealed on hover/focus** because placement supplies the interactivity cue; icons allowed.
-- **Quiet/subtle** — muted colour, no underline; only where the macro-layout guarantees interactivity (footer lists, breadcrumbs, dense tables).
+- **Quiet/subtle** — `tone: neutral` + `standalone`: the surrounding text role's colour, no underline at rest; only where the macro-layout guarantees interactivity (footer lists, breadcrumbs, dense tables).
 - **Inverse/static-colour** — forced white/black over imagery/dark backgrounds, ignoring theme tokens, for guaranteed contrast. This is a static treatment in Spectrum's sense, fixed across appearance; it is not the same thing as a link on an inverse ground that flips with light and dark, which takes the system's inverse link role where one exists (`_research/_inbound/2026-08-23-inverse-surface-context-encoding/`; see 31-color-systems §1, *Inverse and on-fill*).
 - **Navigation** — superseded. A row in a header, side nav, drawer or page nav is a Nav item, not a Link variant (see nav-item). Footer link lists with no current state stay Link, `tone: neutral` + `standalone`.
 
@@ -160,7 +160,7 @@ api:
   props:
     - {name: href, type: string, required: true, description: "destination; NO href => not a real link"}
     - {name: variant, type: enum, values: [inline, standalone, quiet, inverse], default: inline, description: drives underline behaviour}
-    - {name: tone, type: enum, values: [interactive, neutral], default: interactive, description: "per instance, never brand-wide; neutral inline KEEPS its underline at rest (G183 unreachable neutral-on-neutral); tone + interactive default + neutral per instance per owner decision 2026-12-05 (prism3 #4981); quiet = neutral + standalone per owner decision 2026-12-06 (prism3 #4981)"}
+    - {name: tone, type: enum, values: [interactive, neutral], default: interactive, description: "per instance, never brand-wide; neutral inline KEEPS its underline at rest (G183 unreachable neutral-on-neutral); tone + interactive default + neutral per instance per owner decision 2026-12-05 (prism3 #4981); quiet = neutral + standalone per owner decision 2026-12-06 (prism3 #4981); neutral maps to the TEXT roles (foreground/primary or foreground/secondary, as the surrounding copy uses), inheriting their 4.5:1 contract on every surface incl. inverse, NO separate link-neutral roles; hover -> interactive link colour or a text-role step; link roles (rest/hover/pressed/visited) serve tone interactive only — owner decision 2026-12-06 (KB #86)"}
     - {name: target, type: enum, values: [_self, _blank, _parent, _top], default: _self}
     - {name: rel, type: string, description: "auto noopener noreferrer when target=_blank"}
     - {name: isExternal, type: boolean, default: false, description: external indicator + visually-hidden warning + rel}
@@ -176,7 +176,7 @@ states:
 variants:
   inline: "in running text; PERSISTENT underline at rest; no icons"
   standalone: "isolated; underline revealed on hover/focus (placement carries the cue); icons allowed"
-  quiet: "muted, no underline; only where layout guarantees interactivity"
+  quiet: "tone neutral + standalone: surrounding text role, no underline at rest; only where layout guarantees interactivity"
   inverse: "static white/black over imagery/dark, ignoring theme tokens"
   navigation: "SUPERSEDED by nav-item; footer link lists without a current state = tone neutral + standalone"
 accessibility:
