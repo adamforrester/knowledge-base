@@ -1,9 +1,9 @@
 ---
 type: practice-area
 title: CMS and Platform Integration
-description: DS in CMS environments. The seam between component governance and content governance. AEM and Drupal at depth; the four CMS architectural shapes (traditional / hybrid / headless / composable) as the framing altitude; per-platform coverage of headless platforms (Sitecore XM Cloud / Contentful / Sanity / Strapi / Storyblok), WordPress as DS host, Salesforce Commerce Cloud Page Designer, the CMS-vs-DS authoring boundary, MCP / AI-readability for CMS-managed components, and composable-content patterns.
-tags: [extension, cms, content, integration, headless, composable, hybrid, salesforce, wordpress, mcp]
-timestamp: 2026-08-13
+description: DS in CMS environments. The seam between component governance and content governance. AEM (classic Sites and Edge Delivery Services blocks) and Drupal at depth; the four CMS architectural shapes (traditional / hybrid / headless / composable) as the framing altitude; per-platform coverage of headless platforms (Sitecore XM Cloud / Contentful / Sanity / Strapi / Storyblok), WordPress as DS host, Salesforce Commerce Cloud Page Designer, the CMS-vs-DS authoring boundary, MCP / AI-readability for CMS-managed components, and composable-content patterns.
+tags: [extension, cms, content, integration, headless, composable, hybrid, salesforce, wordpress, mcp, aem, edge-delivery]
+timestamp: 2026-12-06
 ---
 
 # 10 — Design Systems in CMS Environments
@@ -123,13 +123,13 @@ Adobe deprecated the SPA Editor in January 2025. This matters for DS strategy. T
 
 **Adobe's current direction is the Universal Editor**, which decouples editing from AEM-specific SDKs entirely. Any web framework, any hosting model, instrumented through `data-aue-*` attributes on rendered HTML. For DS work this is significant: a Universal Editor project lets the DS live wherever it makes sense — its own repo, Storybook, npm package — and the AEM coupling collapses to a thin instrumentation layer.
 
-**Implication for VML:** Any SPA Editor project in our portfolio is legacy and accruing migration debt. New AEM DS investment should target Universal Editor or HTL-native paths. Do not scope new work to the SPA Editor model.
+**Implication for VML:** Any SPA Editor project in our portfolio is legacy and accruing migration debt. New AEM DS investment should target Universal Editor or HTL-native paths. Do not scope new work to the SPA Editor model. The same reasoning now applies one level up: Adobe recommends Edge Delivery Services for new projects, so do not scope a new build to a Core Components skin without first asking whether the client is going to EDS (see Option 4 below).
 
 ---
 
 ## AEM — Integration Architecture Options
 
-Three approaches, each with legitimate use cases and honest trade-offs.
+Four approaches, each with legitimate use cases and honest trade-offs. The first three target classic AEM Sites; the fourth, Edge Delivery Services, is where Adobe now points new work, and on most engagements it sits beside the others rather than replacing them.
 
 ### Option 1: Web Components
 
@@ -138,7 +138,7 @@ Three approaches, each with legitimate use cases and honest trade-offs.
 **Best fit for:**
 - HTL-native AEM projects where a modern component model is wanted without a JS framework dependency
 - DS shared across multiple channels (AEM sites, microsites, email, embedded widgets)
-- Universal Editor era projects — the editor doesn't care what renders the markup, only that instrumentation attributes are present
+- Universal Editor projects on classic AEM Sites — the editor doesn't care what renders the markup, only that instrumentation attributes are present. On EDS the unit is a block, not a custom element (see Option 4)
 
 **Trade-offs:**
 - Authoring dialogs are still AEM Granite UI dialogs — the DS aesthetic stops at the page editor boundary
@@ -173,7 +173,28 @@ Three approaches, each with legitimate use cases and honest trade-offs.
 - DS is not portable to non-AEM channels without re-implementation — there is no shared component artefact unless you also maintain a parallel Web Component or React export
 - Recruiting frontend talent to maintain HTL is harder than React; the reading audience for HTL is shrinking
 
-**Practical note:** For most VML AEM engagements, especially content sites for marketing or brand clients, HTL-native remains the safest architecture. It aligns with what AEM is designed to do and has the lowest total coupling.
+**Practical note:** For most VML AEM engagements on classic AEM Sites, especially content sites for marketing or brand clients, HTL-native remains the safest architecture. It aligns with what AEM is designed to do and has the lowest total coupling. For new builds, ask the Option 4 question first.
+
+### Option 4: Edge Delivery Services blocks
+
+**How it works.** Content is authored either in documents (Word, Google Docs, SharePoint) or in the Universal Editor, and delivered from the edge as server-rendered semantic HTML in table-like block structures. The unit of consumption is the **block**: a folder named for the block holding a same-named `.css` and `.js`, where the JavaScript "is loaded as a module (ESM) and exports a default function that is executed as part of the block loading" — the `decorate(block)` function that turns the delivered markup into the finished component. Global `styles.css` carries the site-wide layer, which is where tokens land as custom properties. The approach is buildless and served from a GitHub repo: no framework, no hydration, no npm dependencies in the delivered front end (Adobe, *Anatomy of a Project*, aem.live, fetched 2026-08-13 and 2026-08-21; both passes of `_research/_inbound/2026-08-12-component-output-targets/`).
+
+**Why it now belongs in every AEM conversation.** Adobe's Core Components documentation says it plainly: "for new projects, Adobe recommends leveraging Edge Delivery Services," and frames Core Components as the path for existing projects (Adobe, *Core Components Introduction*, Experience League, last updated 2026-12-01, fetched 2026-12-06; first recorded 2026-08-13 in the component-output-targets run). This is a dated product position and it will move — re-check it before quoting it to a client. EDS is not a cutover either: Adobe documents EDS and AEM Sites co-existing on the same domain as "a common use case for larger websites" (Adobe, *Edge Delivery Services Overview*, Experience League, fetched 2026-08-13).
+
+**The engagement is two-headed, and both heads consume CSS.** A modern AEM engagement usually has a classic AEM Sites estate (HTL, clientlibs, Style System) and an EDS lane live at the same time. The first deliverable is unchanged: a tokens clientlib and a CSS skin over Core Components and Style System policies, with zero custom Java or HTL. What changed is the second step. **Phase 2 of a new AEM build is EDS blocks, not Web Components shipped through a clientlib** — the same token layer, emitted once as the clientlib and once as `styles.css` custom properties, then a folder of blocks (both passes of `_research/_inbound/2026-08-12-component-output-targets/`). That is our estimating call, not a finding of the runs: for greenfield sites, blocks replace the Option 1 or Option 3 component build, while the installed base still runs on those.
+
+**Authoring blocks in the Universal Editor needs a content model.** A document-authored block takes its structure from table rows and cells; a Universal Editor block needs that structure written down, as fields, allowed blocks and container filters in three JSON files, with mapping rules (field collapse, element grouping) that have no equivalent in a normal component API (Adobe, *Content modeling for AEM authoring projects* and *Creating Blocks Instrumented for use with the Universal Editor*, aem.live, fetched 2026-12-06; first surfaced by the external pass of `_research/_inbound/2026-08-12-component-output-targets/`, which carried no URLs). This is the content-model requirement the blocks gap registers, independently confirmed: a component brief that captures anatomy and props without fields, cardinality and author-versus-system ownership is not portable to EDS. (See 09-gaps-and-open-questions §1.36.)
+
+**Best fit for:**
+- New AEM builds, and new sections or microsites alongside an existing AEM Sites estate
+- Content-led marketing and brand sites where edge performance and authoring speed matter more than client-side state
+- Clients whose authors already live in documents
+
+**Trade-offs:**
+- **Behaviour is hand-written vanilla JavaScript, block by block.** The platform gives a lot for free — Adobe's own reference accordion is 23 lines over native `<details>`, its modal 71 lines over `<dialog>` and `showModal()` — but where the platform gives nothing, Adobe's reference does not fill the gap: its tabs block binds only click listeners, with no arrow keys, no Home/End and no roving tabindex. **Adobe's block collection is a floor to beat, not a standard to match.** Tabs, menus and combobox/listbox are the residue we author ourselves, against the APG (Adobe, `aem-block-collection` on GitHub, fetched 2026-08-21, via `_research/_inbound/2026-08-21-vanilla-behaviour-projection/` — a single-agent run, so treat these line counts as one measurement, checkable but uncorroborated).
+- **No component runtime to share.** A React-peered headless library cannot drive a block without shipping React onto a page that is designed not to have it (both passes of the component-output-targets run). An interactive library meant to serve AEM, Drupal and EDS alike has to be framework-free.
+- **A second authoring model to govern.** Document authoring has no dialogs and no policies; the content model and the filter definitions are where governance moves to.
+- **Shadow DOM fights the block model.** `decorate(block)` works by reading and rearranging the delivered child markup directly — Adobe's own accordion replaces each row with a `<details>` element in place. A block whose structure lives inside a shadow root breaks those assumptions (external pass of the component-output-targets run, single-sourced, corroborated in kind by the reference blocks' light-DOM manipulation in the vanilla-behaviour run). If a block needs a custom element, make it a light-DOM one. (See 28-web-accessibility-implementation for the accessibility half of the Shadow DOM case.)
 
 ---
 
@@ -262,7 +283,7 @@ Simpler than AEM. Drupal's Twig output is HTML; Custom Elements drop in as tags.
 | Editor direction | Universal Editor (decoupling) | Drupal Canvas, stable Aug 2026 (converges on SDC; React-authored code components) |
 | Web Components integration | Manageable with care | Straightforward |
 
-The practical summary: for greenfield projects where the design system is the centre of gravity and the CMS is a delivery surface, Drupal with SDC is a shorter path. For Adobe-stack enterprises where AEM is non-negotiable, the Universal Editor + HTL-native + token-clientlib approach is the most defensible architecture today.
+The practical summary: for greenfield projects where the design system is the centre of gravity and the CMS is a delivery surface, Drupal with SDC is a shorter path. For Adobe-stack enterprises where AEM is non-negotiable, the Universal Editor + HTL-native + token-clientlib approach is the most defensible architecture for an existing AEM Sites estate; for new builds, EDS blocks over the same token layer (see Option 4).
 
 ---
 
@@ -708,7 +729,7 @@ This decision is not AEM-specific, but it surfaces most often in AEM contexts be
 
 CMS-backed DS engagements have scope items that don't appear in the standard phase framework. These should be surfaced explicitly in any scoping conversation.
 
-**Technical environment assessment is non-negotiable.** AEM version (6.5 LTS on-prem vs. AEMaaCS), whether the SPA Editor is in use, the state of the existing `ui.frontend` pipeline, how clientlibs are currently structured — these answers change the architecture and the estimate. On-prem vs. cloud alone changes the deployment path significantly. Do not commit to architecture or hours before this is understood.
+**Technical environment assessment is non-negotiable.** AEM version (6.5 LTS on-prem vs. AEMaaCS), whether the SPA Editor is in use, whether any part of the estate is on or moving to Edge Delivery Services, the state of the existing `ui.frontend` pipeline, how clientlibs are currently structured — these answers change the architecture and the estimate. On-prem vs. cloud alone changes the deployment path significantly. Do not commit to architecture or hours before this is understood.
 
 **The DS team typically does not own AEM component implementation.** In most VML engagements, we own design and Figma; a separate technology team (internal VML, client internal, or third-party) owns the AEM components. The handoff model — how our tokens and component specs translate into AEM clientlibs and HTL templates — must be explicitly scoped. Someone has to do this translation work; if it's not in our scope it must be in someone else's.
 
@@ -728,6 +749,7 @@ CMS-backed DS engagements have scope items that don't appear in the standard pha
 - **Project-specific components never folded back into DS.** Delivery squads create one-off AEM components for campaign needs. DS team doesn't review. Three years later, eleven card variants with diverging accessibility.
 - **Build-and-throw handoff with no DS versioning.** Agency delivers the DS inside the AEM monorepo, the client never updates it, the DS diverges from any future work VML does for that client.
 - **SPA Editor proposed for new work.** Architecture decision made before the deprecation notice was understood. New project accrues migration debt from day one.
+- **A Core Components skin scoped as the default for a new build.** Nobody asked whether the client is going to EDS. The clientlib work still pays off for the installed base, but the component build lands on the path Adobe now reserves for existing projects.
 - **Drupal SDC ignored on Drupal 10+ engagements.** Technology team defaults to older theming patterns; DS loses the Storybook-integration advantage and prop validation.
 - **Content Fragment Models owned by content team, not DS.** Models accumulate presentational fields. The clean separation between content schema and DS component breaks down.
 - **Token sub-repo not established for multi-project AEM clients.** Token source of truth fragments across project repos. Multi-brand clients end up with diverging token values across their AEM properties.
@@ -736,7 +758,7 @@ CMS-backed DS engagements have scope items that don't appear in the standard pha
 
 ## Tensions and Open Questions
 
-1. **Web Components vs. HTL-native for new AEM work.** Web Components are more portable and better positioned for the Universal Editor era. HTL-native is lower risk, more widely understood, and better supported by AEM's existing tooling. For a mixed team (VML design + client AEM developers), HTL-native is almost always the safer choice unless there is a concrete multi-channel reuse need.
+1. **Web Components vs. HTL-native for new AEM work — answered, and the question was mis-posed.** We used to say Web Components were better positioned for the Universal Editor era. They are not: Adobe recommends Edge Delivery Services for new projects (Adobe, *Core Components introduction*, Experience League, updated 2026-12-01, fetched 2026-12-06) and the Universal Editor for all new development (Adobe, *SPA Editor deprecation*, Experience League, updated 2026-10-09, fetched 2026-12-06). EDS's unit is a vanilla-JS block decorating light-DOM markup. Shadow DOM breaks cross-root ARIA (both passes of `_research/_inbound/2026-08-12-component-output-targets/`, reconciled in `_research/_synthesis/2026-08-13-component-output-targets.md`) and, on the external pass's single-sourced reading, the block model too (see the Option 4 trade-offs). **The practice position: Web Components are not the primary component output on AEM, on either path.** CSS over server-rendered markup is — HTL-native with a token clientlib on classic AEM Sites, blocks over `styles.css` on EDS. Web Components survive as a secondary, light-DOM projection for self-contained interactive widgets. Two judgement calls remain, and we know what decides each. **Classic or EDS for this client** is decided in discovery by where the estate is and where it is going — nobody has yet counted how many of our live AEM engagements sit on each path, and that count, not further research, is what would reorder our default. **Whether a Web Component tier is worth building** is decided by a concrete need for one interactive library across AEM, Drupal and other channels; without that need, it is deferred. Reference Target shipping unflagged in every engine the client supports would lower the cost of that tier but not change which output is primary; today it is unflagged in Chrome and Edge 152 only, with Firefox and Safari behind a flag (chromestatus.com feature 5188237101891584 and developer.chrome.com release notes for Chrome 152, checked 2026-12-06). (See 28-web-accessibility-implementation for the cross-root ARIA half.)
 
 2. **Where does the DS end and the CMS component begin?** The most common scoping ambiguity in AEM engagements. VML's default position: DS owns tokens, Figma specs, component behavior definitions, and Storybook (if in scope). AEM owns HTL templates, Sling Models, dialogs, clientlib wiring. The seam is the handoff spec. This should be stated explicitly in every SOW that involves AEM.
 
@@ -757,10 +779,12 @@ CMS-backed DS engagements have scope items that don't appear in the standard pha
 - **AEM Project Archetype** (Adobe/GitHub) — canonical `ui.frontend` + clientlib pipeline structure.
 - **Universal Editor documentation** (Experience League) — current Adobe authoring direction. Required reading before proposing any new AEM DS architecture.
 - **SPA Editor deprecation notice** (Experience League, Jan 2025) — formal deprecation of the React/Angular authoring model.
+- **Edge Delivery Services developer docs** (aem.live) — *Anatomy of a Project*, *Content modeling for AEM authoring projects*, and *Creating Blocks Instrumented for use with the Universal Editor*. Required reading before scoping any new AEM build.
+- **AEM Block Collection** (Adobe/GitHub) — Adobe's reference blocks. Read the code before treating any of it as an accessibility baseline.
 - **Drupal SDC documentation** (drupal.org) — schema, rendering, and Storybook integration.
 - **Bounteous multi-tenant theming** — multi-brand clientlib pattern in production.
 - **Perficient Style System guidance** — clearest public articulation of the Style System as DS governance lever.
 
 ---
 
-*Provenance: AEM architecture fundamentals, clientlib token delivery pipeline, three integration approaches (Web Components / React-HTL / HTL-native) with trade-offs, SPA Editor deprecation and Universal Editor direction, AEMaaCS vs on-prem implications, headless AEM and Content Fragment model alignment, governance patterns and agency handoff models, and Edge Delivery Services framing are synthesized from Claude Code research (April 2026) drawing on Adobe Experience League documentation, AEM Core Components GitHub, Spectrum Web Components documentation, Bounteous engineering blog, Perficient engineering blog, and AEM.Design conventions. Drupal fundamentals, SDC architecture, libraries.yml vs clientlibs comparison, and Storybook integration patterns are synthesized from the same research drawing on drupal.org SDC documentation, Drupalize.me, and independent agency SDC + Storybook tutorials. The AEM vs Drupal comparison table and VML-specific scoping considerations are original synthesis. Published case studies are scarce — most enterprise AEM DS architectures are confidential client work and agencies publish little detail.*
+*Provenance: AEM architecture fundamentals, clientlib token delivery pipeline, three integration approaches (Web Components / React-HTL / HTL-native) with trade-offs, SPA Editor deprecation and Universal Editor direction, AEMaaCS vs on-prem implications, headless AEM and Content Fragment model alignment, and governance patterns and agency handoff models are synthesized from Claude Code research (April 2026) drawing on Adobe Experience League documentation, AEM Core Components GitHub, Spectrum Web Components documentation, Bounteous engineering blog, Perficient engineering blog, and AEM.Design conventions. Drupal fundamentals, SDC architecture, libraries.yml vs clientlibs comparison, and Storybook integration patterns are synthesized from the same research drawing on drupal.org SDC documentation, Drupalize.me, and independent agency SDC + Storybook tutorials. The AEM vs Drupal comparison table and VML-specific scoping considerations are original synthesis. Published case studies are scarce — most enterprise AEM DS architectures are confidential client work and agencies publish little detail. Edge Delivery Services as Option 4 (the block model, the two-headed AEM engagement, Universal Editor content modeling for blocks), the revised Option 3 practical note, the EDS failure mode, and the answer to open question 1 come from the component-output-targets run (Aug 2026, both passes; Claude pass fetched Adobe sources 2026-08-13; external pass carried no URLs, so its single-sourced specifics were re-checked against aem.live on 2026-12-06) at `_research/_inbound/2026-08-12-component-output-targets/` with its synthesis at `_research/_synthesis/2026-08-13-component-output-targets.md`, and from the single-agent vanilla-behaviour run (fetched 2026-08-21) at `_research/_inbound/2026-08-21-vanilla-behaviour-projection/` with its synthesis at `_research/_synthesis/2026-08-21-vanilla-behaviour-projection.md`, which measured Adobe's block collection. Adobe's new-project recommendation was re-fetched from the Core Components introduction (last updated 2026-12-01) on 2026-12-06. An earlier version of this footer listed "Edge Delivery Services framing" among the April 2026 material; the file carried no EDS content until this revision, and the phrase has been removed.*
