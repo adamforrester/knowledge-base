@@ -57,7 +57,7 @@ States: rest / hover (pointer cursor; standalone reveals its underline) / focus-
 - **Inline** — in running body text; **persistent underline at rest** (the affordance); no icons.
 - **Standalone** — isolated (nav rails, footers, beside controls); underline may be **revealed on hover/focus** because placement supplies the interactivity cue; icons allowed.
 - **Quiet/subtle** — muted colour, no underline; only where the macro-layout guarantees interactivity (footer lists, breadcrumbs, dense tables).
-- **Inverse/static-colour** — forced white/black over imagery/dark backgrounds, ignoring theme tokens, for guaranteed contrast.
+- **Inverse/static-colour** — forced white/black over imagery/dark backgrounds, ignoring theme tokens, for guaranteed contrast. This is a static treatment in Spectrum's sense, fixed across appearance; it is not the same thing as a link on an inverse ground that flips with light and dark, which takes the system's inverse link role where one exists (See 31-color-systems §1, *Inverse and on-fill*).
 - **Navigation** — superseded. A row in a header, side nav, drawer or page nav is a Nav item, not a Link variant (see nav-item). Footer link lists with no current state stay Link, `tone: neutral` + `standalone`.
 
 ## 5. Usage guidance

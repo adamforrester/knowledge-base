@@ -3,7 +3,7 @@ type: practice-area
 title: Figma Practice
 description: Figma at professional depth. Library architecture, component construction, Variables, Dev Mode/Code Connect/MCP, branching, performance, deprecation.
 tags: [extension, figma, code-connect, mcp]
-timestamp: 2026-06-29
+timestamp: 2026-12-06
 ---
 
 # 12 — Figma as the Design Systems Tool
@@ -76,7 +76,7 @@ Figma names appear in three places — the canvas, the consumer's asset panel, a
 
 **Variants.** `Property=Value` syntax, with Title Case values for human readability: `Size=Small`, `Variant=Primary`. Code Connect and DTCG handle case translation downstream — keep Figma readable.
 
-**Variables.** Slash-separated paths, lowercase, no spaces: `color/bg/primary`, `spacing/inline/md`. The slash creates Figma's folder grouping in the variable picker. **CamelCase belongs in code output, not in the Figma name itself** — that's what Code Syntax (covered in §Multi-platform below) is for. Mixing casings within variable names makes find-and-replace operations unsafe.
+**Variables.** Slash-separated paths, lowercase, no spaces: `color/bg/primary`, `spacing/inline/md`. The slash creates Figma's variable groups, and picker search matches group names as well as variable names; whether the apply-time picker shows groups as collapsible folders, and whether it sorts alphabetically, is undocumented (See 31-color-systems §4 on the picker mechanics that bear on naming). **CamelCase belongs in code output, not in the Figma name itself** — that's what Code Syntax (covered in §Multi-platform below) is for. Mixing casings within variable names makes find-and-replace operations unsafe.
 
 **Layers.** Inside a component, layer names matter because they survive across variants. Text layers especially must have **identical names across every variant** — if `Default` has a layer called `Label` and `Hover` has a layer called `Text`, consumer overrides reset when the variant flips. This is one of the most-encountered bugs in mid-maturity libraries and is the single most worth-stating convention when training a new contributor.
 
@@ -169,7 +169,7 @@ Modes let a single semantic variable resolve differently based on context. Canon
 
 **Plan tier limits matter.** Free and Professional plans have a hard cap on modes per collection (smaller); Organization and Enterprise plans raise it. Specific cap numbers we've seen cited (e.g., 10 on Professional, 20 on Organization/Enterprise) should be treated as plan- and date-dependent and confirmed against current Figma docs before designing around a number. Figma has revised these caps multiple times since Variables launched in mid-2023.
 
-**Mode multiplication is a real cost.** A collection with `theme × brand × density = 2 × 3 × 2 = 12 modes` is unusable in practice — switching requires picking from a 12-item dropdown and the matrix becomes hard to validate. The right decomposition is usually **one mode dimension per collection** (one collection for theme, one for brand, one for density), letting frames inherit each. This is an underused pattern.
+**Mode multiplication is a real cost.** A collection with `theme × brand × density = 2 × 3 × 2 = 12 modes` is unusable in practice — switching requires picking from a 12-item dropdown and the matrix becomes hard to validate. The right decomposition is usually **one mode dimension per collection** (one collection for theme, one for brand, one for density), letting frames inherit each. This is an underused pattern. It is also a documented one: the plugin API states that an alias resolves using the selected mode of each collection in its chain, with a two-collection worked example, though the designer-facing Help Center does not explain it (See 31-color-systems §4, which also covers when an axis should be a mode at all).
 
 **Limits practitioners hit:**
 
@@ -189,13 +189,13 @@ Two newer capabilities sit at different stages of maturity: **composite/array ty
 
 12-practice's one-mode-dimension-per-collection pattern extends into the multi-brand portfolio scale (5–20+ brands sharing a foundation) as a multi-collection architecture: a Global Foundations collection (primitives, read-only for brand teams), one Brand Semantic collection per brand (aliases to the global primitives, with the brand's themes as modes inside the collection), and a Components layer that consumes brand semantics through library swap. **Brand is a collection axis, not a mode axis** — modes work for theme and density, fail for brand because brand axes multiply rather than compose. See 24-tokens-at-scale.
 
-A related capability sometimes referenced is **Extended Collections** — an Enterprise-exclusive feature for multi-brand portfolios that lets a base variable collection be extended with brand-specific overrides while inheriting structure and modes from the parent. We have not independently verified this either. If real, it materially changes the multi-brand token architecture pattern; if not yet stable, the parallel-collection pattern remains the right approach.
+A related capability sometimes referenced is **Extended Collections** — an Enterprise-exclusive feature for multi-brand portfolios that lets a base variable collection be extended with brand-specific overrides while inheriting structure and modes from the parent. It is real: shipped November 2025, Enterprise plan only, and framed by Figma as theming. An extension inherits the parent's modes and variables and overrides values along them; *"you cannot add additional variables or modes"* from it, and how a layer selects an extension over its parent is undocumented (`_research/_inbound/2026-08-23-figma-extended-collections/`, fetched 2026-08-23). So it fits brand value overrides and cannot carry a new composing axis such as surface context. Where an engagement is not on Enterprise, the parallel-collection pattern remains the right approach. (See 31-color-systems §4.)
 
 ### Variable scoping
 
 Scoping restricts where a variable surfaces in the UI. A spacing variable scoped to "Gap, Padding" won't appear in the corner radius picker. This is the lightest-weight governance lever Figma offers — set it at the variable level, applies everywhere.
 
-**The under-used scoping is per-property:** scoping a color variable to "Frame fill" only, so it can't be applied as a stroke. For semantic colors with strong fill-vs-stroke conventions, this prevents drift. The ergonomic cost is that the scoping UI is buried and bulk-editing it is slow — a real gap in Figma's native tooling that Tokens Studio partially fills.
+**The under-used scoping is per-property:** scoping a color variable to "Frame fill" only, so it can't be applied as a stroke. For semantic colors with strong fill-vs-stroke conventions, this prevents drift. The ergonomic cost is that the scoping UI is buried and bulk-editing it is slow — a real gap in Figma's native tooling that Tokens Studio partially fills. Scoping is by property, never by context: no scope means "only on an inverse ground", so it shortens a list without helping a designer choose between two grounds (See 31-color-systems §4).
 
 ### Figma Variables vs. Tokens Studio
 
