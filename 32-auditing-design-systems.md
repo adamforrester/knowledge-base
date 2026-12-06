@@ -1,14 +1,14 @@
 ---
 type: practice-area
 title: Auditing Design Systems
-description: Auditing as a discipline at agency scale — the eight-lane methodology, the productised audit engagement, reporting templates and the buy-in surface, continuous audit and drift detection in CI, and the audit ↔ Six Signs ↔ maturity diagnostic Discovery triad as the practice's highest-leverage productised offering.
-tags: [extension, audit, discovery, governance, methodology, commercial]
-timestamp: 2026-06-17
+description: Auditing as a discipline at agency scale — the nine-lane methodology (the ninth, agent-readiness, adapted from one team's harness and not yet run by the practice), the productised audit engagement, reporting templates and the buy-in surface, continuous audit and drift detection in CI, and the audit ↔ Six Signs ↔ maturity diagnostic Discovery triad as the practice's highest-leverage productised offering.
+tags: [extension, audit, discovery, governance, methodology, commercial, ai]
+timestamp: 2026-12-06
 ---
 
 # 32 — Auditing Design Systems
 
-> We run audits constantly. Inside Discovery, inside inherited engagements, inside the audit-and-reconnect pattern 00b names, inside the quarterly governance review 08 covers, inside every one of the seventeen-plus files where audit references show up as activities rather than as a discipline. What we have not done is articulate auditing as a methodology of its own — the eight surfaces it examines, the productised engagement that ships it as a sellable Discovery deliverable, the reporting template that holds the shape across engagements, the continuous-audit substrate that runs in CI between point-in-time audits, and the unified Discovery triad (audit + Six Signs + maturity) that is the strongest single artefact the practice can ship. This file is that articulation. It is also the practice's most-under-invested commercial surface; the IP exists in the senior practitioners' heads, and shipping it as a productised offering is the highest-leverage move available to the practice in 2026.
+> We run audits constantly. Inside Discovery, inside inherited engagements, inside the audit-and-reconnect pattern 00b names, inside the quarterly governance review 08 covers, inside every one of the seventeen-plus files where audit references show up as activities rather than as a discipline. What we have not done is articulate auditing as a methodology of its own — the nine surfaces it examines, the productised engagement that ships it as a sellable Discovery deliverable, the reporting template that holds the shape across engagements, the continuous-audit substrate that runs in CI between point-in-time audits, and the unified Discovery triad (audit + Six Signs + maturity) that is the strongest single artefact the practice can ship. This file is that articulation. It is also the practice's most-under-invested commercial surface; the IP exists in the senior practitioners' heads, and shipping it as a productised offering is the highest-leverage move available to the practice in 2026.
 
 ---
 
@@ -16,7 +16,7 @@ timestamp: 2026-06-17
 
 Audit references appear across at least seventeen files in this vault. 01 names audit activities at the engagement-architecture level. 08 covers the quarterly governance review with brand-alignment audit. 11 names the mobile-specific token audit. 12 covers Figma's native linting. 17 covers annotation-state auditing. 23 surfaces the under-tokenisation patterns audits typically expose. 25 covers the manual-walkthrough-when-Zeroheight-is-closed pattern. 31 names the WCAG-passes-audit-but-fails-real-users pattern. 00b names audit-first inherited engagements. 24 ships the Cascade Report as the cross-brand drift artefact. 30 covers the docs-platform freshness audit. The activity is everywhere; the discipline is nowhere.
 
-What this file extends: every one of those references' audit dimension, plus the dual-agent research run on auditing-as-a-discipline (`_research/_inbound/2026-06-17-auditing-design-systems/`). What it does not replace: the activities themselves stay where they are — 08's quarterly governance review, 17's annotation-state audit, 24's Cascade Report all stay in their files. This file owns the methodology layer above them: the eight lanes, the productisation, the report template, the continuous-audit substrate, and the Discovery triad.
+What this file extends: every one of those references' audit dimension, plus the dual-agent research run on auditing-as-a-discipline (`_research/_inbound/2026-06-17-auditing-design-systems/`). What it does not replace: the activities themselves stay where they are — 08's quarterly governance review, 17's annotation-state audit, 24's Cascade Report all stay in their files. This file owns the methodology layer above them: the nine lanes, the productisation, the report template, the continuous-audit substrate, and the Discovery triad.
 
 The practice's commercial-leverage gap, named explicitly in 09 §1.28: we run audits inside Discovery routinely; we do not sell standalone audit engagements as productised offerings, despite this being the most-asked-for entry-point engagement in the field. The audit's productisation is a 40–80-hour senior-practitioner investment that closes the practice's largest single sales-surface gap.
 
@@ -77,9 +77,9 @@ The audit's authority is methodological (the audit followed a stated method), ev
 
 ---
 
-## 2. Audit methodology — the eight audit lanes
+## 2. Audit methodology — the nine audit lanes
 
-The DS audit examines eight surfaces, each with its own methodology, evidence types, scoring rubric, and reporting shape. A comprehensive audit covers all eight; a focused audit names which lanes are in scope and which aren't, with the reasoning for each scope decision. The lanes interact — a finding in one lane is often the symptom of a cause in another — and the audit's diagnostic value lives in reading across lanes as much as in any single lane's depth.
+The DS audit examines nine surfaces, each with its own methodology, evidence types, scoring rubric, and reporting shape. The ninth, agent-readiness, is younger than the other eight and the practice has not yet run it on an engagement (§2.9). A comprehensive audit covers all nine; a focused audit names which lanes are in scope and which aren't, with the reasoning for each scope decision. The lanes interact — a finding in one lane is often the symptom of a cause in another — and the audit's diagnostic value lives in reading across lanes as much as in any single lane's depth.
 
 | Lane | Key diagnostic focus | Primary evidence source |
 |---|---|---|
@@ -91,8 +91,9 @@ The DS audit examines eight surfaces, each with its own methodology, evidence ty
 | **Code** | Build pipeline health, CI quality gates, semver automation, test coverage, docs freshness, package-publish surface | CI/CD pipeline scripts, npm registry, GitHub Actions logs |
 | **Governance** | Triage SLAs, contributor distribution, contribution-vs-participation, deprecation discipline, executive coalition | PR review logs, Jira/Linear cycle times, governance-body meeting notes |
 | **Adoption** | Source-mix-overtime, per-team and per-component coverage, detached/forked counts | Build-time AST scans, Figma analytics, self-report-vs-reality interviews |
+| **Agent-readiness** | Build reliability, cross-run code variance, inline-style escape per component, light/dark accessibility and performance of generated output, agent-reported friction | Repeated agent build runs against the system's packages (taxonomy adapted from one team's harness; unrun by the practice) |
 
-Eight lane summaries follow, each at the depth the productised audit demands.
+Nine lane summaries follow, each at the depth the productised audit demands.
 
 ### 2.1 Token audit
 
@@ -170,6 +171,26 @@ Per-team adoption rate (the disaggregation that surfaces the bimodal pattern —
 
 Tooling: build-time scans require custom tooling against the consumer's codebase. The senior DS engineer's per-engagement scaffold accelerates each successive engagement.
 
+### 2.9 Agent-readiness audit
+
+The agent-readiness lane asks whether an AI coding agent, handed the system's packages and a brief, builds with the system or around it. The other eight lanes read what the system team and its consumers have made; this one reads what an agent makes when the system is its only material. Clients now ask the question outright ("is our design system ready for AI?"), and the practice has so far answered it by assertion against 15's architecture and 30's four prerequisites. The prerequisites say what to build; this lane measures whether building it worked. (See 15-ai-in-ds and 30-generated-from-data-documentation §6.)
+
+**The taxonomy is adapted, not invented, and the lane is unrun.** The metrics come from one team's open-source harness, sanity-labs' design-system-agent-tester, which runs the same interface brief against an agent several times (three by default) and averages the results into a report (sanity-labs design-system-agent-tester, captured 2026-08-30; `_source-text/ext-ds-agent-tester.txt`). We adopt its metric groups, regrouped as five questions. We do not adopt the tool as a standard, and no engagement of ours has run it: every number this lane could produce is unobserved by us, and the thresholds a finding would be graded against are for the first engagements that run it to set.
+
+**Does it build at all?** First-attempt build success rate, and the average number of fix cycles an iteration needs (the harness's fix loop, triggered by rendering or accessibility problems, allows up to five per iteration by default) (`_source-text/ext-ds-agent-tester.txt`). A system that needs repeated repair passes is one whose contract the agent could not read from the packages and docs it was given.
+
+**Does it build the same way twice?** Code variance across iterations, measured as 3-gram Jaccard similarity (`_source-text/ext-ds-agent-tester.txt`). We read it as a governability signal: a system that yields near-identical code across runs is one a team can review, lint and enforce, and one that does not is not (See 07-governance-and-adoption). Determinism as a design-system property is our framing; the harness reports the number without arguing it. Report the deviation and range with the mean. A system an agent uses correctly two runs in three is not a system you can govern, and an average discards exactly that (`_source-text/ext-ds-agent-tester.txt`). 15 names naming drift across repeated generations as a quality issue; this is the measure of it.
+
+**Did the agent actually use the system?** Unique component and icon usage, and inline-style usage broken down by component (`_source-text/ext-ds-agent-tester.txt`). Inline style is the metric we expect to transfer furthest. When the agent cannot express something through a component's API it writes a `style` attribute, so each occurrence points at an API coverage gap on a named component. It is the agent-side twin of the token lane's literal-value detection (§2.1) and of the gap-driven polyfills the component lane catalogues (§2.2), and it can be counted in any component library's generated output, with or without the harness. That reading is ours; the harness counts the attributes and draws no conclusion.
+
+**Is the output any good?** axe-core violations in light and dark mode; FCP, LCP, TBT and TTI; and a semantic-HTML ratio (`_source-text/ext-ds-agent-tester.txt`). Two qualifications travel with every figure. The accessibility number means different things depending on the run: with the harness's fix loop on, it answers "can the violations be fixed"; with `--no-fix-accessibility`, it answers "was it right out of the box". Same metric name, two claims, and a figure that doesn't say which is unreadable. We hold every automated accessibility number an audit reports to the same rule, not only this tool's. The semantic-HTML ratio (semantic tags over semantic plus `div` and `span`, SVG excluded) has no thresholds; it compares runs and grades nothing (`_source-text/ext-ds-agent-tester.txt`).
+
+**What hurt?** The user prompt in the harness's Carbon test tells the agent "THE JOB IS NOT COMPLETE UNTIL FEEDBACK IS PROVIDED" and parses the reply into seven friction categories: documentation, api, components, theming, icons, dx, other (`_source-text/ext-ds-agent-tester.txt`). The instruction makes the agent a usability participant rather than only a subject. We adopt the seven categories as the lane's finding taxonomy, and the instruction as a standing line in any agent brief, independent of the harness. The feedback is self-reported and nothing checks it against the docs, so it records what the agent experienced, not what is true of the documentation.
+
+**The lane measures less than its name.** The harness exercises code only, as a cold build, of a React component library consumed as npm packages. It says nothing about whether an agent can work with the Figma library, nothing about extending or correcting existing code, and it cannot run against a token-only system, which has no component layer to exercise (`_source-text/ext-ds-agent-tester.txt`). A finding here is a finding about cold-build code generation, and the three uncovered dimensions are registered as an open gap in 09 §1.43. It also measures one model family: the harness spawns agents through the Anthropic API and defaults to `claude-sonnet-4-6`, so a cross-system ranking is a ranking under Claude, and the report says so rather than repeating the tool's broader "agents" framing (`_source-text/ext-ds-agent-tester.txt`). And the source is a vendor's. Sanity has a commercial stake in design systems being agent-consumable; the metrics are mechanical and inspectable, which is why we adapt them, and the framing is not neutral field consensus, which is why we don't cite it as one (`_source-text/ext-ds-agent-tester.txt`).
+
+Tooling: the harness itself (Node 22.12 or later, an Anthropic API key, a per-iteration API cost, nine systems preconfigured), or a practice script over the same metrics, with axe-core and Lighthouse covering the quality question (`_source-text/ext-ds-agent-tester.txt`). The harness configuration accepts an MCP block, so a run can attach the client's custom DS MCP server alongside the packages (See 15-ai-in-ds and 34-mcps-for-ds-practice). In mode terms this is census auditing of generated output rather than of the consumer's codebase, and because a run is CI-shaped by construction it is also a candidate continuous-audit surface (§5). Until an engagement has run it and set thresholds, we scope it as an optional lane, named in the methodology statement like any other scope decision.
+
 ### Heuristic vs. specification vs. census auditing
 
 The audit's methodology statement names which mode is in use per lane. Treating modes homogeneously leads to budget overruns or under-evidenced findings.
@@ -224,7 +245,7 @@ The 5-day shape is the canonical productised offering. Variants for 3-day (green
 
 **Day 3 — Specialised lanes and governance.** Accessibility audit in the morning — WCAG conformance grid for the sampled components; the four-engine × four-AT testing for the most-consumed (typically 5–10 components); ARIA APG conformance read for composite widgets; focus-management testing; user-preference media-query testing. Content audit in the early afternoon. Code audit in the late afternoon (where in scope) — build pipeline, CI gates, test coverage, semver pattern, docs freshness. Governance interviews — the contribution-model lead, the deprecation lead, the governance-body chair.
 
-**Day 4 — Adoption audit and cross-lane synthesis.** Adoption audit in the morning: the build-time scan results matured (the scan completes overnight typically); per-team adoption-rate disaggregation; per-component usage distribution; detached/forked count; the self-report-vs-reality gap from the stakeholder interviews. Cross-lane synthesis in the afternoon — the senior auditor reads across all eight lanes' evidence and identifies the architectural patterns. The patterns become the headline diagnostic. Reporting draft begins.
+**Day 4 — Adoption audit and cross-lane synthesis.** Adoption audit in the morning: the build-time scan results matured (the scan completes overnight typically); per-team adoption-rate disaggregation; per-component usage distribution; detached/forked count; the self-report-vs-reality gap from the stakeholder interviews. Cross-lane synthesis in the afternoon — the senior auditor reads across every in-scope lane's evidence and identifies the architectural patterns. The patterns become the headline diagnostic. Reporting draft begins.
 
 **Day 5 — Report finalisation and the executive readout.** Report finalisation in the morning. Executive readout in the afternoon (60–90 minutes) — the audit lead presents the headline diagnostic, walks through the top 5–10 findings with their commercial framing, and proposes the recommended next steps.
 
@@ -357,7 +378,7 @@ A mature continuous-audit pipeline ships eight surfaces in the system's CI, with
 - **Component coverage scan.** Build-time scan for component-instance counts, component-version-in-use, and detached/forked instances. Feeds the adoption audit; published to the drift dashboard.
 - **Contrast-pair validation.** On theme or token changes, validate every WCAG-mandated contrast pair across every theming dimension. PR is blocked on regressions to existing pairs; new pairs are flagged for review. Per 31's color-systems framing — this is what continuous validation prevents the contrast-pair-decay pattern from happening.
 - **Storybook-and-docs freshness check.** On component or API changes, validate that the component's Storybook story and docs page were updated in the same PR (or a paired follow-up within a stated SLA). Per 04 / 29 / 30 for the documentation surface; the freshness check is the discipline that prevents the docs-vs-source drift.
-- **AI-readability validation (aspirational, mid-2026).** Per 25 / 26 / 27 / 30 — the components-as-data structure validated for AI-agent consumption. Validation runs against a canonical prompt set ("how would an AI agent describe how to use this component") and flags regressions in machine-readability. Supernova's "AI-ready design systems" positioning points at this; the tooling is custom and varies per practice as of mid-2026.
+- **AI-readability validation (aspirational, mid-2026).** Per 25 / 26 / 27 / 30 — the components-as-data structure validated for AI-agent consumption. Validation runs against a canonical prompt set ("how would an AI agent describe how to use this component") and flags regressions in machine-readability. Supernova's "AI-ready design systems" positioning points at this; the tooling is custom and varies per practice as of mid-2026. The §2.9 agent-readiness lane gives this surface countable metrics (build reliability, cross-run variance, inline-style escape, friction) from a harness that is CI-shaped by construction and could run on a schedule the way the drift checks do (`_source-text/ext-ds-agent-tester.txt`). No engagement has wired it in yet.
 
 ### The drift dashboard
 
@@ -446,7 +467,7 @@ The maturity diagnostic calibrates the audit's expectations. A Version One syste
 
 ### The audit as the current-state diagnostic
 
-The audit's eight-lane methodology (per §2) reads the system's current state. *Given that this is a system (Six Signs), at this stage of maturity, here's the actual health.*
+The audit's nine-lane methodology (per §2) reads the system's current state. *Given that this is a system (Six Signs), at this stage of maturity, here's the actual health.*
 
 The audit's finding-shape depends on the prior diagnostics. A Version One system's audit emphasises foundation work — the token tier, the initial component library, the early governance. An Evolving system's audit emphasises drift and accumulated debt — the literal-value-in-component-CSS findings, the contribution-model fatigue, the dead tokens, the API drift. Same lane methodology; different finding-shapes against different stages.
 
@@ -470,7 +491,7 @@ We ship one Discovery report that integrates Six Signs, maturity, and audit into
 
 **Opening section: the system's framing.** Six Signs result; maturity diagnostic; the audit's headline diagnostic. Five to eight pages; reads as the report's frame.
 
-**Middle section: the audit's body.** The eight-lane findings (per §2); the cross-lane patterns (per §4); the per-lane health scores. The bulk of the report (40–150 pages depending on system surface area).
+**Middle section: the audit's body.** The per-lane findings for each lane in scope (per §2); the cross-lane patterns (per §4); the per-lane health scores. The bulk of the report (40–150 pages depending on system surface area).
 
 **Closing section: the next-engagement recommendation.** Recommendations calibrated against the maturity stage; the engagement's shape (Discovery + foundation work for Version One; foundation work + adoption support for Growing Adoption; debt paydown + governance overhaul for Surviving Teenage Years; succession planning + new-platform expansion for Evolving). Five to ten pages; reads as the bridge to the follow-on.
 
@@ -504,9 +525,11 @@ We have the IP. The under-investment is a strategic gap, not a capability gap. C
 - 23 — Typography Tokenisation (the under-tokenisation patterns the typography audit surfaces)
 - 24 — Tokens at Scale (the Cascade Report; the cross-brand drift the visual-regression-at-the-token-level lane catches; the multi-collection-not-multi-mode architecture the token audit reads)
 - 28 — Web Accessibility Implementation (the four-engine × four-AT testing matrix; the user-preference media-query surface; the ARIA APG composite-widget pattern conformance)
+- 15 — AI in Design Systems (the AI-ready architecture the §2.9 agent-readiness lane measures; naming drift across repeated generations as the quality issue the variance metric counts)
 - 29 — Per-Component Documentation Template (the per-component documentation surface the docs-freshness check validates)
-- 30 — Generated-from-Data Documentation (the docs-platform freshness; the AI-readability validation as the ninth aspirational continuous-audit lane)
+- 30 — Generated-from-Data Documentation (the docs-platform freshness; the AI-readability validation as the aspirational continuous-audit surface in §5; the four prerequisites the §2.9 agent-readiness lane measures the outcome of)
 - 31 — Color Systems (the contrast-pair-decay pattern; the WCAG-passes-but-fails-real-users pattern; the contrast-pair coverage lane)
+- 34 — MCPs for DS Practice (the custom DS MCP server a §2.9 run can attach; the workstation stack the audit team runs on)
 
 ---
 
@@ -523,6 +546,8 @@ Several claims stand to gain `_source-text/` backing before they appear in clien
 - **§1.28a — Cristiano Rastelli (didoo) at Badoo's Cosmos system.** Verify the source-mix-overtime formula's canonical writeup, capture the calculation specifics, confirm the attribution. Load-bearing for §2.8's adoption-coverage definition.
 - **§1.28b — Marcin Treder at UXPin, "62 shades of gray."** Verify the original audit case study's specifics (which client, which year, which exact phrasing), confirm the attribution. The framing is load-bearing for §4's buy-in tactic.
 - **§1.28c — Screen-reader market share.** WebAIM's annual screen-reader survey is the canonical reference; verify the most recent figures (the proportions vary year-on-year). The four-engine × four-AT matrix justification in §2.3 leans on this.
-- **§1.28d — Supernova's "AI-ready design systems" positioning.** Verify Supernova's published framing if the AI-readability ninth lane in §5 is referenced inline in client work.
+- **§1.28d — Supernova's "AI-ready design systems" positioning.** Verify Supernova's published framing if the aspirational AI-readability CI surface in §5 is referenced inline in client work.
 
 These extend the §1.26a–§1.26d cluster from the team-and-discipline run; both can be closed in a single source-text housekeeping pass.
+
+**2026-12-06 — the ninth lane.** §2.9 (agent-readiness) and its row in the §2 table were added from issue #37, promoting the sanity-labs design-system-agent-tester capture (`_source-text/ext-ds-agent-tester.txt`, captured 2026-08-30 in PR #36). The promotable asset is the harness's metric taxonomy, regrouped as five questions; the tool itself is not adopted as a standard. Three readings are ours rather than the harness's: inline-style usage as a proxy for API coverage gaps, cross-run code variance as a governability signal, and the seven friction categories as an audit finding taxonomy. Carried with it: one model family measured, the fix-loop dependence of the accessibility figure, a semantic-HTML ratio with no thresholds, means that discard variance, and the vendor's commercial interest. No engagement has run the lane. The three dimensions it cannot reach (the Figma library, maintenance of existing code, token-only systems) are registered as 09 §1.43. The lane-count references elsewhere in the file and the vault moved from eight to nine in the same pass; the provenance paragraphs above describe the original 2026-06-17 run and keep its eight.

@@ -379,6 +379,17 @@ Inline cross-references added from 10's new sections to 03 / 04 / 13 / 17 / 24 /
   - **Spectrum in Figma.** Whether Adobe ships a Spectrum Figma library with variables is unestablished after three runs (watch item #32). Nothing in 31 quotes it.
 - Connects to 12 (modes, extended collections and scoping, corrected in the same pass), 22 (one mode dimension per collection), 24 (brand as a collection) and 02 (Curtis's inverse conundrum).
 
+### 1.43 Agent-readiness beyond the cold code build — Figma, maintenance, token-only systems
+
+- **Surfaced by issue #37 (2026-12-06)**, promoting the sanity-labs design-system-agent-tester capture (`_source-text/ext-ds-agent-tester.txt`) into 32 §2.9 and 15 §*Measuring readiness, not asserting it*. The harness gave the practice a countable agent-readiness lane, and in doing so showed how little of the phrase it covers.
+- **The gap.** What the practice can now measure is an agent's **cold build** of **code** against a **component library**. The practice has no position on three adjacent dimensions the phrase "agent-readiness" implies:
+  - **The design-tool side.** Nothing measures whether an agent can work with the Figma library (Figma MCP, Code Connect, the Figma Console write path in 15), only whether it can build in code.
+  - **Maintenance.** Nothing measures whether an agent can extend or correct existing code that uses the system. Most real agent work on a client's codebase is that, not a greenfield build.
+  - **Token-only systems.** A token-only system has no component layer for the harness to exercise, and its default brief ("use a wide range of UI components") does not fit one. The practice ships token-led engagements and has no way to call one agent-ready or not.
+- **Why it is a gap and not a caveat.** Adopting the vocabulary without registering this would let "agent-ready" in a client report mean "an agent's cold build of components goes well", which is a much narrower claim than a client will hear. 32 §2.9 states the narrowing in the lane itself; this entry records that the practice has no answer for the rest.
+- **Also unresolved.** The lane is unrun: no engagement has produced a number, so there are no thresholds for any of its metrics. It measures one model family. Whether either matters less than the three dimensions above is itself undecided.
+- **Status:** open. Connects to §1.12 (AI-readiness as commercial default), §3.5 (the same, as a POV gap) and §5.13 (DS for AI-native products).
+
 ---
 
 ## 2. Temporal gaps
