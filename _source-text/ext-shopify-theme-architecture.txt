@@ -1,0 +1,279 @@
+Source: shopify.dev, Online Store theme architecture documentation (six pages)
+Publisher: Shopify
+Published: undated documentation pages (no publication or update date shown on any of the six)
+Captured: 2026-12-06 via curl from shopify.dev's own Markdown rendering of each page (the ".md" URL each page lists as its source_url), HTTP 200. Partial capture: excerpts only, the passages the 2026-11-18 blocks-and-tiers run relies on. Liquid/JSON code examples, images and most cross-links are omitted; omissions are marked [...]. Markdown link syntax is kept as served.
+
+Pages:
+1. Section schema — https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema
+2. JSON templates — https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates
+3. Section groups — https://shopify.dev/docs/storefronts/themes/architecture/section-groups
+4. Theme limits — https://shopify.dev/docs/storefronts/themes/architecture/limits
+5. Theme blocks — https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks (the .md endpoint served the "Quick Start" page, source_url .../theme-blocks/quick-start; the passages below are from it)
+6. Static blocks — https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/static-blocks
+
+================================================================
+1. SECTION SCHEMA
+================================================================
+
+# Section schema
+
+`{% schema %}` tag for sections allows you to define the following section attributes and settings:
+
+* [name](#name)
+* [tag](#tag)
+* [class](#class)
+* [limit](#limit)
+* [settings](#settings)
+* [blocks](#blocks)
+* [max\_blocks](#max_blocks)
+* [presets](#presets)
+* [default](#default)
+* [locales](#locales)
+* [enabled\_on](#enabled_on)
+* [disabled\_on](#disabled_on)
+
+[...]
+
+## limit
+
+By default, there's no limit to how many times a section can be added to a template or section group. You can specify a limit of 1 or 2 with the `limit` attribute:
+
+[...]
+
+## blocks
+
+You can create blocks for a section. Blocks are reusable modules of content that can be added, removed, and reordered within a section.
+
+Blocks have the following attributes:
+
+| Attribute | Description | Required |
+| - | - | - |
+| `type` | The block type. This is a free-form string that you can use as an identifier. You can access this value through the `type` attribute of the [`block` object](https://shopify.dev/docs/api/liquid/objects/block#block-type). | Yes |
+| `name` | The block name, which will show as the block title in the theme editor. | Yes |
+| `limit` | The number of blocks of this type that can be used. | No |
+| `settings` | Any [input](https://shopify.dev/docs/storefronts/themes/architecture/settings/input-settings) or [sidebar](https://shopify.dev/docs/storefronts/themes/architecture/settings/sidebar-settings) settings that you want for the block. Certain settings might be used as the [title of the block in the theme editor](#show-dynamic-block-titles-in-the-theme-editor). | No |
+
+[...]
+
+### Recommended blocks
+
+You can highlight specific theme blocks in the block picker to make them easier to find. To do this, include the `@theme` block type along with your recommended blocks in the `blocks` array.
+
+[...]
+
+## max\_blocks
+
+There's a limit of 50 blocks per section. You can specify a lower limit with the `max_blocks` attribute.
+
+**Note:**
+
+[Static blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/static-blocks) don't count toward this limit.
+
+[...]
+
+## presets
+
+Presets are predefined section configurations that merchants can select when adding sections to a [JSON template](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates). Presets help you quickly provide merchants with different layouts and use cases by adjusting section settings. For example, a "Testimonials" section might include presets for a single testimonial, a carousel, and a grid layout.
+
+**Note:**
+
+Section presets are different from the presets used to define [theme presets](https://shopify.dev/docs/storefronts/themes/architecture/config/settings-data-json#theme-presets) in the `settings_data.json` file.
+
+Presets appear in the **Add section** picker as follows:
+
+![add\_section\_example](https://shopify.dev/assets/assets/images/themes/theme-editor/add-section-DdDu-n_F.png)
+
+| Number | Description |
+| - | - |
+| 1 | Presets appear alphabetically based on their `name` attribute. |
+| 2 | Presets can optionally be grouped into collapsible categories using the `category` attribute. |
+| 3 | Uncategorized presets are always displayed first. |
+| 4 | The theme editor automatically generates a preset preview. You can further customize this preview using [visual preview mode](https://shopify.dev/docs/storefronts/themes/best-practices/editor/integrate-sections-and-blocks#detect-the-theme-editor-visual-preview). |
+
+Section presets have the following attributes:
+
+| Attribute | Description | Required |
+| - | - | - |
+| `name` | The preset name displayed in the theme editor's **Add section** picker and sidebar, and is persisted in the JSON template when you add a section. | Yes |
+| `category` | Groups related presets together in the theme editor's **Add section** picker. | No |
+| `settings` | Default values for settings you want to pre-populate. Each entry includes the setting name and its value. | No |
+| `blocks` | Default blocks included in the preset. Each block entry must include a `type` attribute matching the block type, and a `settings` object formatted similarly to the `settings` attribute above. Optionally, include a `name` attribute to display when merchants add the block in the editor. | No |
+
+[...]
+
+## enabled\_on
+
+You can restrict a section to certain template page types and section group types by specifying them through the `enabled_on` attribute.
+
+`enabled_on`, along with `disabled_on`, replaces the `templates` attribute.
+
+**Caution:**
+
+You can use only one of `enabled_on` or [`disabled_on`](#disabled_on).
+
+`enabled_on` must have at least one of the following attributes:
+
+| Attribute | Description |
+| - | - |
+| `templates` | A list of the template page types where the section can be used.Accepted values:- A list of [page types](https://shopify.dev/docs/api/liquid/objects/request#request-page_type)
+- `["*"]` (all template page types) |
+| `groups` | A list of the section groups where the section can be used.Accepted values:- A list of the section group types. Accepted values: `header`, `footer`, `aside`, and custom types in the format `custom.<NAME>`.
+- `["*"]` (all section group types) |
+
+[...]
+
+================================================================
+2. JSON TEMPLATES
+================================================================
+
+# JSON templates
+
+JSON templates allow you to control the look and feel of different pages of the online store using [sections](https://shopify.dev/docs/storefronts/themes/architecture/sections).
+
+JSON templates are data files that store a list of sections to be rendered, and their associated settings. Merchants can add, remove, and reorder these sections using the theme editor.
+
+When a page is rendered with a JSON template, the sections are rendered in the order specified by the [order attribute](#schema), with no markup between the sections. JSON templates can render up to 25 sections, and each section can have up to 50 blocks.
+
+[...]
+
+| `order` | Array | Yes | An array of section IDs, listed in the order that they should be rendered. The IDs must exist in the `sections` object. Duplicates are not allowed. |
+
+[...]
+
+================================================================
+3. SECTION GROUPS
+================================================================
+
+# Section groups
+
+A section group is a JSON data file that stores a list of [sections](https://shopify.dev/docs/storefronts/themes/architecture/sections) and [app blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks/app-blocks) to be rendered, and their associated settings. Merchants can add sections to the section group, as well as remove and reorder them, in the theme editor.
+
+You can [add a reference to a section group](#include-a-section-group-in-a-layout-file) in a [layout](https://shopify.dev/docs/storefronts/themes/architecture/layouts) file to add support for sections in areas that are controlled by the layout, such as the header or footer.
+
+The sections and app blocks referenced in a section group are rendered in the order specified by the `order` attribute, with no markup between the sections.
+
+Section groups can render up to 25 sections, and each section can have up to 50 blocks.
+
+The sections and app blocks referenced in section groups are the same sections and app blocks referenced in templates, and should follow the same [guidelines](https://shopify.dev/docs/storefronts/themes/best-practices/templates-sections-blocks).
+
+You can use section groups in place of [static sections](https://shopify.dev/docs/storefronts/themes/architecture/sections#statically-render-a-section) in layouts. [Learn how to migrate from static sections to section groups](https://shopify.dev/docs/storefronts/themes/architecture/section-groups/migrate).
+
+**Tip:**
+
+In most themes, you should use section groups for only the header and footer. If you create additional section groups for other areas of the theme, such as a navigation sidebar, then name the section group to reflect its intended purpose.
+
+[...]
+
+| Attribute | Type | Required | Description |
+| - | - | - | - |
+| `type` | String | Yes | The type of the section group.Accepted values:- `header`
+- `footer`
+- `aside`
+- A custom type, in the format `custom.<name>`, where `<name>` is a unique identifier for your section group type. |
+
+[...]
+
+================================================================
+4. THEME LIMITS
+================================================================
+
+# Theme limits
+
+Themes are subject to platform limits that control how many templates, sections, and blocks a theme can contain, and how large its files can be. This page consolidates those limits in one place. Individual limits are also documented on the relevant architecture pages, which are linked throughout.
+
+Attempting to exceed a limit results in an error, either in the theme editor or when the theme is saved, uploaded, or synced with the [Shopify CLI](https://shopify.dev/docs/storefronts/themes/tools/cli).
+
+***
+
+## Templates
+
+| Limit | Value |
+| - | - |
+| [JSON templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates) per theme | 1,000 |
+| Sections per JSON template | 25 |
+
+***
+
+## Section groups
+
+| Limit | Value |
+| - | - |
+| [Section groups](https://shopify.dev/docs/storefronts/themes/architecture/section-groups) per theme | 20 |
+| Sections per section group | 25 |
+
+***
+
+## Sections and blocks
+
+For more information about how sections and blocks are structured, refer to [Sections](https://shopify.dev/docs/storefronts/themes/architecture/sections) and [Blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks).
+
+| Limit | Value |
+| - | - |
+| Blocks per section | 50 (you can reduce this limit with [`max_blocks`](https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema#max_blocks)) |
+| Blocks per JSON template or section group | 1,250 |
+| [Theme block](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks) nesting depth | 8 levels, excluding the section level |
+| Theme block files (`blocks/` folder) per theme | 300 |
+
+The per-section and per-template block limits apply to blocks that merchants can add, remove, or reorder, including [app blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks/app-blocks) and [theme blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks). [Statically rendered blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/static-blocks) added with `{% content_for %}` don't count toward these limits.
+
+***
+
+[...]
+
+================================================================
+5. THEME BLOCKS (Quick Start page)
+================================================================
+
+# Quick Start
+
+Learn how to build a basic theme block and add it to a section and another block file.
+
+Theme blocks are blocks that are defined at the theme level. You can reuse theme blocks across different sections of the theme, unlike [section-defined blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks/section-blocks) that can only be used within the section where they're defined. Additionally, theme blocks can be nested within other theme blocks to create hierarchy.
+
+[...]
+
+## Use theme blocks in sections
+
+After theme blocks are defined in your theme, you need to update the theme's sections to render blocks.
+
+**Tip:** Sections can either [define blocks locally](https://shopify.dev/docs/storefronts/themes/architecture/blocks/section-blocks) or opt-in to supporting theme blocks, but they can't support both simultaneously.
+
+[...]
+
+### Update the section schema
+
+To accept all theme blocks in a section, add the type `@theme` to the [blocks attribute](https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema#blocks) of the [schema](https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema) of that section. To be more restrictive about which blocks can be use in specific sections, use [block targeting](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/targeting).
+
+[...]
+
+================================================================
+6. STATIC BLOCKS
+================================================================
+
+# Static blocks
+
+Static theme blocks enable a theme developer to have more control over the layout of their blocks and sections. They are called static theme blocks because they are statically rendered in Liquid instead of dynamically rendered. Static theme blocks can be used in various scenarios:
+
+* Bring structure to the theme in cases where the theme design requires theme blocks that should not be moved or deleted by the merchant.
+
+* [Conditionally render theme blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/static-blocks#conditional-rendering).
+
+  In all cases, static blocks maintain the flexibility to customize the settings.
+
+***
+
+## Statically vs dynamically rendered theme blocks
+
+You can render a theme block in a section or another theme block in the following ways:
+
+* Dynamically rendered in Liquid using `{% content_for 'blocks' %}`.
+* Statically rendered in Liquid, setting the `type` explicitly using `{% content_for "block", type: "<type>", id: "<id>" %}`.
+
+| Static blocks | Dynamically rendered blocks |
+| - | - |
+| Can be hidden and customized | Can be hidden and customized |
+| Cannot be reordered (drag and drop) | Can be reordered (drag and drop) |
+| Cannot be removed or duplicated | Can be removed or duplicated |
+| Can be rendered conditionally or in a for-loop | Cannot be rendered conditionally or in a for-loop |
+| Will be parsed if not added as part of the block preset | Must be included in a block preset to be added as part of the block preset |
+| Don't count toward the `max_blocks` limit | Count toward the `max_blocks` limit |

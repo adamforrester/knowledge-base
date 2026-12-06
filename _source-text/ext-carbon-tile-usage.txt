@@ -1,0 +1,38 @@
+Source: https://carbondesignsystem.com/components/tile/usage/
+Title: Tile (Usage tab), Carbon Design System
+Publisher: IBM, Carbon Design System
+Published: undated; page shows "Last updated Sep 30, 2026" and status "Stable"
+Captured: 2026-12-06 via curl (HTTP 200), text extracted from HTML. PARTIAL capture: the page lead, the Overview (including "Tiles versus cards"), "When to use", "When not to use" and the opening of "Variants". The variant detail, formatting, content, behaviors and accessibility sections are omitted. Captured because the 2026-11-18 blocks-and-tiers run held "Tile as Carbon's card" as unverified; the page answers it.
+
+----------------------------------------------------------------
+
+Tile
+Stable
+
+Tiles are flexible containers for displaying a variety of content, including information, guidance, next steps, and getting started resources.
+
+[...]
+
+## Overview
+Tile is a component that can contain various content and nested components and can have interactive functions. Tile is often laid out in groups, is a different color than the UI background, and responds to the grid. Tiles have no preset styles and are purposely flexible so product teams can determine their tile content for specific use cases.
+
+[...]
+
+#### Tiles versus cards
+Tiles are simple and foundational. Cards can be very complex. Cards are built upon the tile foundation and have various patterns of information hierarchy, multiple actions, overflow menus, selectable features, etc. Carbon does not have a card pattern, but we link out to several card patterns within our pattern asset library (PAL) ecosystem below:
+- Productive cards versus Expressive cards (Carbon for IBM Products)
+- Dashboard cards (IBM Sustainability Software Design)
+- Cards (Carbon for IBM.com)
+### When to use
+Tiles are reusable components that provide shortcuts to building cards and other modules. Use tiles to group related information in flexible containers. Here are some common use cases for when to use tiles:
+- To contain related groupings of information or actions
+- To guide users to take actions or navigate
+- To present options for single or multiple selections
+- To hide or show large amounts of content
+### When not to use
+Tiles reside on the same plane as the page background layer and do not have elevation. Tiles organize essential information and have the same visual hierarchy as content on the same page.
+Do not add a drop shadow to tiles and use them to reveal secondary information, actions, or notifications. Use modals, popovers, and dialogs that have elevation and are appropriate for this use case instead.
+### Variants
+Tiles can have different functions and are implemented in four ways: base, clickable, selectable, and expandable. These tile variants are flexible to support various use cases when building more complicated card features.
+
+[...]

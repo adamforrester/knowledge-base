@@ -1,0 +1,81 @@
+Source: https://bradfrost.com/blog/post/the-art-of-design-system-recipes/
+Title: The art of design system recipes
+Author: Brad Frost
+Published: 22 April 2024
+Captured: 2026-12-06 via curl (HTTP 200), text extracted from HTML. PARTIAL capture: the opening and the sections "Recipes don't live in the core design system", "Recipes help teams work at their own pace", "There are few different flavors of recipes" (including "Component compositions", minus the "Custom components" subsection), "Recipes can graduate into core design system components" and "Recipes tend to be more more complex components" (heading as published). The sections on design tokens, collaboration, architecture/"Recipe surgery" and the close are omitted; omissions marked [...]. An embedded CodePen and images are not captured.
+
+----------------------------------------------------------------
+
+The art of design system recipes
+22 April 2024
+Brad Frost
+The art of design system recipes
+Recipes are a critical — and often misunderstood! — layer in the design system ecosystem. First of all, what exactly are recipes?
+As the name suggests, recipes combine ingredients to create UI experiences that are complex, delicious, nutritious. The design system’s core components are the ingredients stocked in the pantry. Other product designers then take those ingredients to create product-specific compositions that meet their product needs.
+We see a lot of teams struggle with how to think about, create, and govern design system recipes. This post aims to demystify recipes so your team can successfully wield them to create great design-system powered products. We'll discuss how recipes:
+- 
+don't live in the core design system
+- 
+help teams work at their own pace
+- 
+come in a few different flavors
+- 
+can graduate into core design system components
+- 
+tend to be more complex components
+- 
+should still use design tokens
+- 
+are a great place for collaboration
+- 
+can be easily added to your architecture
+With that windup out of the way, let's get cooking!
+## Recipes don't live in the core design system
+A core design system contains common components, patterns, principles, and conventions that are to be shared across an entire organization. Recipes on the other hand contain UI solutions that may only apply to a specific product, product family, or brand within the organization. Because of recipes' narrower focus, they live outside the core design system layer.
+But why is this additional layer needed? Without a recipe layer, one of two things can happen:
+- 
+The core design system becomes polluted with scores of product-specific components, making the system unwieldy and unusable.
+- 
+The design system team assumes the role of naysayer in a futile attempt to prevent product teams from creating too much sprawl or deviation from existing design system conventions.
+Both of these scenarios are unpleasant and ultimately unsuccessful. Introducing a recipe layer preserves the integrity of the core design system while also letting product teams do what they need to do.
+Adding this layer that on top of a core design system is critical for organizations who need to do support:
+- 
+Multiple products
+- 
+Multiple brands (e.g. Global brand, Child brand, Acquisition, etc)
+- 
+Multiple product families (e.g. marketing websites vs SaaS web applications)
+- 
+Multiple product generations (e.g. "legacy" vs "next gen")
+Creating and managing any or all of these necessitates teams being able to work at their own pace.
+## Recipes help teams work at their own pace
+In Ship Faster by Building Design Systems Slower, Josh Clark asks "What do you do when a product team needs a UI component, pattern, or feature that the design system team cannot provide in time, or is not part of their scope?"
+The answer is not to add a rushed or ill-considered solution to the design system library to meet the product team’s urgent need. But it also doesn’t mean that the product team should slow down and wait. The pace layers should move at their pace and in their own lane, without hurrying or slowing the others. 
+Recipes serve as an important pressure release valve for the natural tension that arises between a design system and the products it serves. A recipe layer gives product teams the autonomy they need in order to make the best products possible while still working with the grain of the core design system.
+## There are few different flavors of recipes
+Recipes can assume a few different forms, which can make it tricky to talk about. They can be:
+- 
+Compositions of design system components meant to be used consistently across a product (e.g. a Product Card recipe consisting of a Card, Heading, Button, and Text that come from the design system).
+- 
+Custom components that are novel inventions (e.g. a starburst badge) or intentional deviations from existing design system conventions (e.g. a deliberately funky button style or sophisticated filtering widget)
+- 
+A combination of design system and custom components
+### Component compositions
+Assembling design system components into product-specific compositions is perhaps the most common recipe use case (and is also where the term "recipe" originates). Certain design system components need to be extremely composable: cards, modals, drawers, headers, and footers come to mind. They share the same general container structure but the guts of those components can vary wildly across products and implementations.
+A design system’s core component library might contain a card container, button, badge, heading, text passage, star rating, and time like so:
+Using those same ingredients, different product teams can create their own compositions to be used consistently across their respective digital products. The e-commerce team can compose a Product Card recipe, and the analytics team can compose a Customer Data Card recipe, the marketing team can compose a News Card recipe.
+See the Pen Card Recipes by Brad Frost (@bradfrost) on CodePen.
+Each product team gets the benefits of wielding those core design system components (they don't have to build all atomic elements from scratch, get visual/UX/front-end best practices for free, etc), but they also get to arrange those components into shapes that are most appropriate for their respective products.
+
+[...]
+
+## Recipes can graduate into core design system components
+Restaurant incubators are a really cool concept. A group of fledgling restauranteurs operate out of a shared space, test out a restaurant concept, and cut their teeth. They pilot their business and menu, and if they're successful, they can graduate out of the incubator and into their own space. In Pittsburgh, my favorite pizza place, Iron Born Pizza, began in an incubator. If you find yourself in Pittsburgh, be sure to check out restaurant incubators like Federal Galley.
+In the UI world, the recipe layer can serve the same role as a restaurant incubator. Product teams experiment and implement novel ideas. If those ideas bear fruit and perform well, those ideas ought to be considered at the core design system level. Maybe orange parallelogram buttons significantly outperform the current design system's purple rectangle buttons. It may be worth experimenting with orange parallelograms in other applications and measuring the results. If and making a switch if success is found across the board.
+It's important to note that some component recipes might become core design system candidates, while others will only ever remain as product-specific recipes. Both paths are totally fine!
+Design systems are living, breathing, evolving entities, and it takes a long time to get to comprehensive coverage. Recipes-as-component-incubators can be a great strategy for kick-starting new design system components in a needs-based, thoughtful manner.
+## Recipes tend to be more more complex components
+A core design system tends to include more of atomic-level elements, while recipes tend to be more complex components — "organisms" in atomic design-speak. Keep in mind this is more an observation than a hard rule.
+This division makes sense: a checkbox atom can only assume so many forms, while a filtering toolbar can be an incredibly sophisticated and complex piece of UI machinery. More complexity can often limit a component's portability and reusability across an organization's portfolio of digital products. A recipe layer allows different teams to combine the same atomic elements into product-specific components in order to achieve their respective goals without over-engineering the core design system component.
+
+[...]
