@@ -102,7 +102,7 @@ The decision rule, applied ruthlessly:
 
 - **Use a variant** when the change is structural or visual in a way an engineer would write differently in code (a CSS class change, a different element type, a different layout). Size, density, primary/secondary, hover/pressed/disabled.
 - **Use a component property** when the change is content (text, an icon, a slot) or a boolean toggle of an existing element (show icon, show secondary action).
-- **Use an instance swap** when the change is one of a known set of nested components (which icon, which avatar size).
+- **Use an instance swap** when the change is one of a known set of nested components (which icon, which avatar size). An icon set follows from this rule: one component per glyph, chosen by swap, with size the only variant (see components/icon §3).
 
 A button with 3 sizes × 4 styles × 4 states = 48 variants is correct. A button with 3 × 4 × 4 × 2 (icon-or-not) × 2 (trailing-icon-or-not) = 192 variants is malpractice. The last two dimensions are properties, not variants.
 
