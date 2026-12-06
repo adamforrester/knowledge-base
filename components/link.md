@@ -8,7 +8,7 @@ category: Navigation
 status: stable
 aliases: [text-link, anchor, hyperlink, link-button]
 last-audited: 2026-06-16
-timestamp: 2026-06-16
+timestamp: 2026-12-06
 ---
 
 # Link
@@ -38,15 +38,16 @@ The design-system Link is **polymorphic** — it renders `<a>` by default but ca
 
 - **`href`** — the destination; **required for a real link**. No `href` ⇒ not a link (§6).
 - **`variant`** — `inline` (default) / `standalone` / `quiet` (subtle) / `inverse` (static colour over images/dark) — driving the underline behaviour (§4).
+- **`tone`** — `interactive` (default) / `neutral`, chosen per instance, never as a brand-wide switch. Every system that ships a neutral link ships it beside the interactive one — Primer `muted`, Atlassian `subtle`, Spectrum `secondary`, Polaris `monochrome`, GOV.UK `muted`/`text`, Radix `color`/`highContrast` — and every one defaults to interactive (`_research/_inbound/2026-12-05-link-and-nav-current-indicator/claude.md` §3.1). The owner's decision of 2026-12-05 (prism3 #4981) adopts that shape: interactive by default, neutral per instance. **A neutral inline link keeps its underline at rest**: neutral-on-neutral body text can't reach the 3:1 link-vs-text contrast G183 relies on, and this brief rejects the contrast-only route anyway (§6) — Polaris's `monochrome` adds the underline for the same reason. `quiet` is `tone: neutral` + `standalone`, not a separate style (owner's decision, 2026-12-06, prism3 #4981; field run §6.1).
 - **`target` / `rel`** — `target="_blank"` must auto-attach **`rel="noopener noreferrer"`** (security, §5).
 - **`isExternal`** — renders the external indicator + visually-hidden warning + the rel.
 - **`asChild` (or `as`)** — the router polymorphism: merge the Link's styling/a11y onto a framework router's Link while emitting one clean `<a href>` (§11). The most-debated API decision.
-- **`aria-current`** — `page` (current page in nav — *including the breadcrumb leaf*) / `step` (wizard) / `location` (current position within a container/environment) / `true` (generic) (§6).
+- **`aria-current`** — `page` (current page in nav — *including the breadcrumb leaf*) / `step` (wizard) / `location` (current position within a container/environment) / `true` (generic) (§6). A navigation row's current state is no longer Link's: it belongs to Nav item, which draws the indicator on its container (see nav-item).
 - **No real `disabled`** — links don't natively disable; handle via the documented sequence (§4) or, better, don't render it as a link. (Primer note: the discrete `underline` prop is being deprecated in favour of deriving it from the variant.)
 
 ## 4. States and variants
 
-States: rest / hover (pointer cursor; standalone reveals its underline) / focus-visible (high-contrast ring; **`:focus-visible`, not `:focus`**, so a mouse click doesn't leave a persistent ring) / active (pressed) / **visited** / **current** (`aria-current`).
+States: rest / hover (pointer cursor; standalone reveals its underline) / focus-visible (high-contrast ring; **`:focus-visible`, not `:focus`**, so a mouse click doesn't leave a persistent ring) / active (pressed) / **visited**. **No current or selected state.** Link used to carry one for navigation; drawn on Link's own line box it crowded the text (prism3 #4980), and the owner moved it to Nav item on 2026-12-05 (see nav-item). The breadcrumb leaf is not a Link at all — it is text with `aria-current="page"` (see breadcrumbs §4).
 
 - **`:visited` is locked down** — after mid-2000s history-sniffing exploits, browsers restrict it to a handful of colour properties and `getComputedStyle` returns the *unvisited* colour to JS. Use it for content/docs links; usually omit for app/nav links.
 - **No disabled state, properly** — a "disabled link" is a contradiction (if you can't go there, don't link it). When an enterprise app must show an unavailable nav slot, the documented sequence is: **remove `href`, set `aria-disabled="true"`, add `role="link"` (since dropping `href` strips link semantics), `pointer-events: none` + visual dim, optionally `tabindex="-1"`** — but prefer rendering plain text.
@@ -57,7 +58,7 @@ States: rest / hover (pointer cursor; standalone reveals its underline) / focus-
 - **Standalone** — isolated (nav rails, footers, beside controls); underline may be **revealed on hover/focus** because placement supplies the interactivity cue; icons allowed.
 - **Quiet/subtle** — muted colour, no underline; only where the macro-layout guarantees interactivity (footer lists, breadcrumbs, dense tables).
 - **Inverse/static-colour** — forced white/black over imagery/dark backgrounds, ignoring theme tokens, for guaranteed contrast.
-- **Navigation** — a link inside a `<nav>`, marking the current item with `aria-current` (§6).
+- **Navigation** — superseded. A row in a header, side nav, drawer or page nav is a Nav item, not a Link variant (see nav-item). Footer link lists with no current state stay Link, `tone: neutral` + `standalone`.
 
 ## 5. Usage guidance
 
@@ -65,7 +66,7 @@ States: rest / hover (pointer cursor; standalone reveals its underline) / focus-
 - **Don't use** a Link for: an **in-place action** (submit, open a dialog, toggle, mutate state → Button); a **navigation that needs button weight** (→ LinkButton — still `<a href>`); or anything with **no real destination** (`#`, `javascript:void(0)`, onClick-only).
 - **Decision frameworks:**
   - **Link vs. Button (from the link side):** does it change the URL/location? Link. Does it act in the current context? Button. **JS navigation still uses `<a href>`** — intercept the click for client-side routing, but never an `onClick` div/span.
-  - **Inline vs. standalone vs. nav:** inline links are **underlined** in body text; standalone/quiet may drop the resting underline *because placement carries the cue*; nav links sit in a `<nav>` and mark the current item `aria-current="page"`.
+  - **Inline vs. standalone vs. nav:** inline links are **underlined** in body text; standalone/quiet may drop the resting underline *because placement carries the cue*; a set of destinations with a current location is not Link at all but a row of Nav items (see nav-item).
   - **Internal vs. external / new tab:** same tab by default. Reserve `target="_blank"` for narrow cases — a supplementary doc opened mid-form (avoid data loss), continuous media, an OAuth portal — always with the external indicator + warning and `rel="noopener noreferrer"`. Gratuitous new tabs break the back button and user control.
 
 ## 6. Accessibility
@@ -73,7 +74,7 @@ States: rest / hover (pointer cursor; standalone reveals its underline) / focus-
 - **`role=link` via a real `<a href>`.** The `href` is what makes it focusable, Enter-operable, and context-menu/middle-click capable. **The no-href anti-pattern** (`<a>` without `href`, `a[role=button]`, onClick div) removes it from the accessibility tree as a link and from the tab order; the fragile `href="#"` + `preventDefault` or `role=link` + `tabindex=0` fallbacks are last resorts — provide a resolvable URL at render.
 - **Keyboard: Enter activates (NOT Space).** Space scrolls the page; this is the operational tell vs. Button (which takes both). Standard tab order.
 - **The underline/contrast contract** (the most link-specific rule): an inline link distinguished from surrounding text by **colour alone fails SC 1.4.1**. The contrast-only workaround (link-vs-text ≥3:1 *and* text-vs-background ≥4.5:1) technically passes but cramps the palette and collapses in dark mode, so **the practice enforces the underline for inline links** and rejects the contrast-only route. Standalone/nav links are exempt only because placement supplies the cue.
-- **`aria-current`** marks the current item: **`page`** in site nav *and on the breadcrumb leaf* (the current crumb *is* the current page — see Breadcrumbs §6), `step` in a wizard, `location` for a current position within a container/environment, `true` generic — so AT announces "current page, link, Dashboard". A visual `.active` class alone is insufficient. (This is the nav-routing signal — *not* `aria-selected`, which is Tabs.)
+- **`aria-current`** marks the current item — on a Nav item's anchor in navigation (see nav-item), not on a body Link: **`page`** in site nav *and on the breadcrumb leaf* (the current crumb *is* the current page — see Breadcrumbs §6), `step` in a wizard, `location` for a current position within a container/environment, `true` generic — so AT announces "current page, link, Dashboard". A visual `.active` class alone is insufficient. (This is the nav-routing signal — *not* `aria-selected`, which is Tabs.)
 - **New-tab warning** — `target="_blank"` must be announced (visually-hidden "(opens in new tab)" or the external icon's accessible name) per the no-surprise-context-change rule (3.2.5); pair with `rel="noopener noreferrer"` (reverse-tabnabbing + referrer privacy).
 - **Skip link** — a "Skip to main content" Link, first in the tab order, visually hidden (via clipping, not `display:none`) until focused, targeting the `<main>` landmark (`href="#main"`) — a required bypass-blocks pattern Link owns.
 - **WCAG SCs:** 1.4.1 (not colour-only), 2.4.4 / 2.4.9 (link purpose from text / in context), 4.1.2 (role/name), 1.4.11 / 2.4.13 (focus + contrast), 2.4.1 (bypass blocks / skip link), 3.2.5 (no unexpected new context).
@@ -106,7 +107,7 @@ Minimal and functional: a ~150–200ms ease `text-decoration-color`/colour trans
 ## 12. Related and alternative components
 
 - **Composes with:** Icon (external/new-tab/download/file indicator — see icon), the `<nav>` landmark, Breadcrumbs (a trail of links, the current crumb marked `aria-current="page"` — see breadcrumbs), Menu items (navigation menu items *are* links under the hood), the framework router's Link.
-- **Alternative to:** Button (in-place action — see button; the core boundary), LinkButton (navigation with button weight — button §10), a routing nav (the tabs/segmented routing boundary — links + `aria-current`, not a tablist — see tabs, segmented-control).
+- **Alternative to:** Button (in-place action — see button; the core boundary), LinkButton (navigation with button weight — button §10), Nav item (a row in a navigation, with the current-location indicator on its container — see nav-item), a routing nav (the tabs/segmented routing boundary — links + `aria-current`, not a tablist — see tabs, segmented-control).
 - **Supersedes:** an `onClick`-navigation `<div>`/`<span>`; an `<a>` without `href` (or `href="#"`/`javascript:void(0)`); `a[role=button]` for navigation.
 - **Superseded by:** Button when the affordance is an action, not navigation.
 
@@ -159,6 +160,7 @@ api:
   props:
     - {name: href, type: string, required: true, description: "destination; NO href => not a real link"}
     - {name: variant, type: enum, values: [inline, standalone, quiet, inverse], default: inline, description: drives underline behaviour}
+    - {name: tone, type: enum, values: [interactive, neutral], default: interactive, description: "per instance, never brand-wide; neutral inline KEEPS its underline at rest (G183 unreachable neutral-on-neutral); tone + interactive default + neutral per instance per owner decision 2026-12-05 (prism3 #4981); quiet = neutral + standalone per owner decision 2026-12-06 (prism3 #4981)"}
     - {name: target, type: enum, values: [_self, _blank, _parent, _top], default: _self}
     - {name: rel, type: string, description: "auto noopener noreferrer when target=_blank"}
     - {name: isExternal, type: boolean, default: false, description: external indicator + visually-hidden warning + rel}
@@ -166,7 +168,8 @@ api:
     - {name: aria-current, type: enum, values: [page, step, location, true], description: "current nav item — page (incl. breadcrumb leaf) / step (wizard) / location (within a container) / true; NOT aria-selected — that's tabs"}
   no-disabled: "links don't natively disable; if required: remove href + aria-disabled=true + role=link + pointer-events:none (+tabindex=-1) — but prefer rendering plain text"
 states:
-  runtime: [rest, hover, focus-visible, active, visited, current]
+  runtime: [rest, hover, focus-visible, active, visited]
+  removed: "current/selected — moved to nav-item (indicator on the container), 2026-12-05"
   notes:
     focus-visible: ":focus-visible not :focus (no persistent ring after mouse click)"
     visited: ":visited locked to a few colour properties + getComputedStyle lies (privacy); use for content/docs links, omit for app/nav"
@@ -175,7 +178,7 @@ variants:
   standalone: "isolated; underline revealed on hover/focus (placement carries the cue); icons allowed"
   quiet: "muted, no underline; only where layout guarantees interactivity"
   inverse: "static white/black over imagery/dark, ignoring theme tokens"
-  navigation: "in a <nav>; current item marked aria-current"
+  navigation: "SUPERSEDED by nav-item; footer link lists without a current state = tone neutral + standalone"
 accessibility:
   wcag-criteria: ["1.4.1", "2.4.4", "2.4.9", "4.1.2", "1.4.11", "2.4.13", "2.4.1", "3.2.5"]
   semantics: "role=link via a REAL <a href>; the no-href anti-pattern (a w/o href, a[role=button], onClick div) is removed from the a11y tree + tab order"
@@ -203,7 +206,7 @@ implementation:
   - "don't hand-roll — React Aria useLink/Link + RouterProvider, or Radix Slot for asChild"
 composition:
   composes-with: [icon, nav-landmark, breadcrumbs, menu-item, framework-router-link]
-  alternative-to: [button, link-button, routing-nav (links + aria-current, not a tablist)]
+  alternative-to: [button, link-button, nav-item (nav rows + current indicator), routing-nav (links + aria-current, not a tablist)]
   supersedes: ["onClick-navigation div/span", "<a> without href / href=# / javascript:void(0)", "a[role=button] for navigation"]
   superseded-by: [button (when it's an action, not navigation)]
 notes:

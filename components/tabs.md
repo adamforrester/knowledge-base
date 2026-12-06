@@ -8,7 +8,7 @@ category: Navigation
 status: stable
 aliases: [tab-list, tab-panel, tab-group, tab-bar]
 last-audited: 2026-06-15
-timestamp: 2026-06-15
+timestamp: 2026-12-06
 ---
 
 # Tabs
@@ -91,7 +91,7 @@ The **active-indicator slide** is the signature motion (shared with the segmente
 
 ## 10. Naming
 
-The converged compound naming mirrors the ARIA roles: **`Tabs`** (root/state) / **`TabList`** / **`Tab`** / **`TabPanels`** (optional wrapper) / **`TabPanel`** (React Aria, Radix, Chakra, Base Web). **The practice adopts this five-part naming**, and — critically — ships a **distinct component for the routing case** (a `TabNav`/nav-links pattern, after Primer's `UnderlineNav` vs. `UnderlinePanels` split) rather than overloading `Tabs` with `href` routing (§5). Aliases to map: `TabGroup`, `TabBar`, `UnderlinePanels`; and `Segmented`/`SegmentedControl` as the *mis-conflation* to disambiguate (see segmented-control).
+The converged compound naming mirrors the ARIA roles: **`Tabs`** (root/state) / **`TabList`** / **`Tab`** / **`TabPanels`** (optional wrapper) / **`TabPanel`** (React Aria, Radix, Chakra, Base Web). **The practice adopts this five-part naming**, and — critically — ships a **distinct component for the routing case** (a `TabNav` — a horizontal group of Nav items, see nav-item — after Primer's `UnderlineNav` vs. `UnderlinePanels` split) rather than overloading `Tabs` with `href` routing (§5). Aliases to map: `TabGroup`, `TabBar`, `UnderlinePanels`; and `Segmented`/`SegmentedControl` as the *mis-conflation* to disambiguate (see segmented-control).
 
 ## 11. Implementation notes
 
@@ -108,11 +108,11 @@ The converged compound naming mirrors the ARIA roles: **`Tabs`** (root/state) / 
 ## 12. Related and alternative components
 
 - **Composes with:** TabList/Tab/TabPanel (the parts), Icon (tab icons — see icon), Badge (count), Button/Icon (the close affordance on closable tabs), the overflow Menu.
-- **Alternative to:** Segmented Control (value-in-place — see segmented-control), a nav of links (routing — the boundary; `aria-current`, not `role=tab`), Accordion (vertical/multi-open/mobile — see accordion), Stepper/Wizard (sequential), Carousel (auto-advancing peer content).
+- **Alternative to:** Segmented Control (value-in-place — see segmented-control), a row of Nav items (routing — the boundary; `aria-current`, not `role=tab`; see nav-item), Accordion (vertical/multi-open/mobile — see accordion), Stepper/Wizard (sequential), Carousel (auto-advancing peer content).
 - **Supersedes:** ad-hoc show/hide `<div>`s without the tablist ARIA; `role=tab` misused for routing (→ nav links).
 - **Superseded by:** Accordion on narrow viewports; a nav landmark when it is really routing.
 
-(The first Navigation brief; shares the roving-tabindex + sliding-indicator mechanics with segmented-control but owns panels — see segmented-control for the boundary from its side, button for the close affordance, icon/badge for tab adornments. 03-component-library; 29 for the docs template. Accordion (see accordion) is the vertical cousin; the routing `TabNav`/Link is the adjacent Navigation brief to come.)
+(The first Navigation brief; shares the roving-tabindex + sliding-indicator mechanics with segmented-control but owns panels — see segmented-control for the boundary from its side, button for the close affordance, icon/badge for tab adornments. 03-component-library; 29 for the docs template. Accordion (see accordion) is the vertical cousin; the routing `TabNav` is a horizontal group of Nav items, now briefed — see nav-item, which shares the container-drawn indicator and may share the indicator colour role (a lean, open for the owner, #90).)
 
 ## 13. Field POV evolution
 
@@ -221,7 +221,7 @@ composition:
   alternative-to: [segmented-control, nav-links (routing), accordion, stepper-wizard, carousel]
   supersedes: ["show/hide divs without tablist ARIA", "role=tab misused for routing (-> nav links)"]
   superseded-by: ["accordion on narrow viewports", "a nav landmark when it's really routing"]
-  routing-variant: "a distinct TabNav/nav-links component (Primer UnderlineNav model) — NOT Tabs with href"
+  routing-variant: "a distinct TabNav = horizontal group of nav-item (Primer UnderlineNav model) — NOT Tabs with href"
 notes:
   contested:
     - "manual vs automatic activation (automatic default; manual when expensive/async)"

@@ -8,7 +8,7 @@ category: Overlay
 status: stable
 aliases: [sheet, side-panel, panel, bottom-sheet, tray, flyout]
 last-audited: 2026-06-16
-timestamp: 2026-06-16
+timestamp: 2026-12-05
 ---
 
 # Drawer (Sheet)
@@ -102,7 +102,7 @@ Slide from the anchored edge — a `translate` from off-screen + the Dialog subs
 ## 12. Related and alternative components
 - **Stands on:** Dialog (the modal-overlay substrate — focus-trap, scrim, top layer, scroll-lock, native `<dialog>`, `@starting-style` animation, close/footer; a modal drawer is a Dialog at the edge — see dialog), Button (footer/close — see button), Icon (close/handle — see icon).
 - **Alternative to / boundary with:** Dialog (centred, total isolation; the edge + reference-while-working case picks Drawer — see dialog), **Side Navigation** (a persistent nav structure; a drawer is its temporary/mobile form — see side-navigation), Popover (small surface anchored to a trigger, not the viewport edge — see popover), Toast/Snackbar (slides from an edge like a drawer but no trap/scrim, auto-dismisses — see toast when briefed).
-- **Specialises into:** the navigation drawer, the utility/detail drawer ("Side Panel"), the bottom **Sheet**.
+- **Specialises into:** the navigation drawer, the utility/detail drawer ("Side Panel"), the bottom **Sheet**. A navigation drawer's rows — plain links and expandable parents alike — are vertical Nav items, so they line up by construction; assembling them from Accordion headers and Link rows mismatches height, inset and type (see nav-item §11).
 
 (The edge-anchored overlay that closes the Overlay arc — a modal drawer is a Dialog anchored to an edge; a non-modal drawer is a pushing/squeezing panel. The fifth and final Overlay brief (Menu, Dialog, Popover, Tooltip, Drawer), completing the category. See dialog for the modal substrate and the centred boundary, popover for the small-anchored boundary and the portal-loop fix, side-navigation for the persistent-nav boundary, button for the controls. 03-component-library; 29 for the docs template.)
 

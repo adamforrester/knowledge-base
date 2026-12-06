@@ -8,12 +8,12 @@ category: Navigation
 status: stable
 aliases: [sidebar, side-nav, nav, nav-list, navigation, navigation-rail, navigation-drawer]
 last-audited: 2026-06-16
-timestamp: 2026-06-16
+timestamp: 2026-12-06
 ---
 
 # Side Navigation
 
-> Side Navigation is an app's **primary persistent wayfinding** — a vertical column of navigation Links, pinned to the inline-start edge, present across route changes — and the most composition-heavy brief in the catalogue: it invents almost nothing, standing on **Link** (the items + the `nav[aria-label]` landmark + `aria-current="page"` contract), **Drawer** (its mobile/collapsed-overlay form), **Accordion/Disclosure** (collapsible sub-sections), and **Tooltip** (the collapsed-rail icon labels). It closes the Navigation category. The defining decision is **persistent structure vs. transient drawer + the responsive transform**: a side nav is a *persistent block in the layout grid* (reserving width, stable across routes) — not an overlay — and on narrow viewports it transforms into a modal Drawer behind a hamburger (the boundary Drawer set up from the other side). Three things are genuinely its own and recur as traps: the **collapsed-rail-vs-expanded** model (and the icon-only label requirement), the **multi-level Disclosure-not-`role=menu`** sub-nav (the nav-is-not-a-menu rule reaching nav in full — Ant's `role=menu`-for-nav is the documented anti-pattern), and the **SSR state-persistence / FOUC** problem (persist the collapse state in a cookie, not localStorage, or the page flashes on load).
+> Side Navigation is an app's **primary persistent wayfinding** — a vertical column of Nav items, pinned to the inline-start edge, present across route changes — and the most composition-heavy brief in the catalogue: it invents almost nothing, standing on **Nav item** (the items, in its vertical orientation, composing Link's semantics — see nav-item) and Link's `nav[aria-label]` landmark + `aria-current="page"` contract, **Drawer** (its mobile/collapsed-overlay form), **Accordion/Disclosure** (collapsible sub-sections), and **Tooltip** (the collapsed-rail icon labels). It closes the Navigation category. The defining decision is **persistent structure vs. transient drawer + the responsive transform**: a side nav is a *persistent block in the layout grid* (reserving width, stable across routes) — not an overlay — and on narrow viewports it transforms into a modal Drawer behind a hamburger (the boundary Drawer set up from the other side). Three things are genuinely its own and recur as traps: the **collapsed-rail-vs-expanded** model (and the icon-only label requirement), the **multi-level Disclosure-not-`role=menu`** sub-nav (the nav-is-not-a-menu rule reaching nav in full — Ant's `role=menu`-for-nav is the documented anti-pattern), and the **SSR state-persistence / FOUC** problem (persist the collapse state in a cookie, not localStorage, or the page flashes on load).
 
 ---
 
@@ -34,7 +34,7 @@ Macro (the three vertical zones + the rail), inside a `<nav>`/`<aside>` containe
 
 Micro (inside the content track):
 - **Navigation Group** + an optional **Group Header** (a label, optionally an Accordion disclosure toggle for the section).
-- **Navigation Item** — a **Link**: a **leading visual** (icon/avatar — *persists in the rail*), the **label**, a **trailing visual** (badge/count or a disclosure chevron), and the **active indicator** (a left border / background fill / weight — the visual form of `aria-current="page"`).
+- **Navigation Item** — a **Nav item** in its vertical orientation (see nav-item): an anchor that fills the row, with a **leading visual** (icon/avatar — *persists in the rail*), the **label**, a **trailing visual** (badge/count or a disclosure chevron), and the **active indicator** drawn on the row's container (a left bar / background fill / weight — the visual form of `aria-current="page"`). It shares Link's semantics, not Link's look: neutral at rest, no underline, no visited. The indicator's placement, gap and the open visual values are Nav item's (see nav-item §4).
 
 ## 3. Properties / API
 The field spans three API models: **monolithic** (a deep `items` JSON object — Polaris; consistent but router-locked and SSR-hostile), **composable slots** (`SidebarGroup`/`SidebarMenu`/`SidebarMenuItem` with `asChild` — shadcn/Primer; the modern default, no router lock-in), and **`overrides`** (a data array + per-node component injection — Base Web; flexible but less SSR-streamable). **The practice default is composable slots with polymorphic `asChild`.**
@@ -48,7 +48,7 @@ The field spans three API models: **monolithic** (a deep `items` JSON object —
 - (Leading edge: a **resizable** width + **drag-to-reorder** items — Atlassian's Pragmatic Drag and Drop.)
 
 ## 4. States and variants
-- **Item states:** rest / hover / focus-visible / **active** (`aria-current="page"`, the "you are here" indicator — distinct from hover/focus) / disabled.
+- **Item states:** rest / hover / focus-visible / **active** (`aria-current="page"`, the "you are here" indicator — distinct from hover/focus). The item is a Nav item, which ships no disabled state: an unreachable destination is omitted, not greyed out (see nav-item §3).
 - **Component states (the three postures — responsive variants of one structure):**
   - **Expanded** (~240–320px) — icon + label + trailing visuals; the main content sits adjacent.
   - **Collapsed rail** (~56–80px) — **icon-only**: labels, badges, and chevrons disappear; nested items **pivot from in-place disclosure to flyout Popovers**; icons **must** carry Tooltips/accessible names (§6).
@@ -67,7 +67,7 @@ The field spans three API models: **monolithic** (a deep `items` JSON object —
 ## 6. Accessibility
 - **The nav landmark + unique label:** `<nav aria-label="Primary">` — a *unique* name (a page has multiple navs: header, footer, breadcrumb) so a screen-reader landmark list distinguishes it. Items are a `<ul>`/`<li>` list of Links (the list conveys "item N of M").
 - **`aria-current="page"`** on the active item (inherited Link — a visual `.active` class alone is insufficient). Multi-level: the active child is `aria-current="page"` and its ancestor group is expanded/indicated (the ancestor is not itself `aria-current`).
-- **The Disclosure pattern for sub-sections, NOT `role=menu`** (the most catastrophic, most common error): `role=menu`/`menuitem` is for *desktop-app command menus* — it makes AT expect Tab to *exit* and arrow-keys to navigate (roving tabindex/`aria-activedescendant`), breaking the Tab-through-links expectation. **Ant Design defaults its vertical nav to `role=menu` — the documented anti-pattern.** The correct pattern: a `button[aria-expanded]` + `aria-controls` revealing a nested `<ul>` of Links (the Accordion mechanics).
+- **The Disclosure pattern for sub-sections, NOT `role=menu`** (the most catastrophic, most common error): `role=menu`/`menuitem` is for *desktop-app command menus* — it makes AT expect Tab to *exit* and arrow-keys to navigate (roving tabindex/`aria-activedescendant`), breaking the Tab-through-links expectation. **Ant Design defaults its vertical nav to `role=menu` — the documented anti-pattern.** The correct pattern: a `button[aria-expanded]` + `aria-controls` revealing a nested `<ul>` of Nav items (the Accordion mechanics).
 - **The Disclosure Navigation Hybrid** — when a parent is *both* a routable landing page *and* an expand toggle, don't overload one element: render the **Link** (Enter navigates) + an **adjacent chevron `<button>`** (`aria-expanded`; Space/Enter expands the sub-menu). One element can't unambiguously be both.
 - **The keyboard model is TABBED, not roving** — a side nav is a *list of links*; Tab moves through them in order. It is **not** a roving-tabindex widget (not a menu/menubar/tree). The collapse toggle and group headers are `button`s.
 - **The collapsed-rail label requirement** — an icon-only rail item still needs an **accessible name** (visually-hidden label / `aria-label`) *and* a visible **Tooltip** on hover/focus (inherited Tooltip; the text labels left the DOM, so the icon alone is not a name).
@@ -91,7 +91,7 @@ The field spans three API models: **monolithic** (a deep `items` JSON object —
 - **Text expansion** — labels expand +30–50% (de/ru); accommodate via a **user-resizable width** (the resize rail — Atlassian) or graceful two-line wrap, not truncation. (See 13-internationalization-and-rtl.)
 
 ## 10. Naming
-The field is fragmented: **`Sidebar`** (Apple HIG, shadcn — but "sidebar" semantically connotes an auxiliary `<aside>` content panel, not the routing backbone), **`UI Shell` "Left Panel"** (Carbon — the layout-wrapper framing), **`Navigation Drawer` / `Navigation Rail`** (Material — naming by shape/state), **`NavList`** (Primer — the list primitive, detached from the layout container), **`Nav`** (Fluent), **`Menu`** (Ant — the overload). **The practice default: `Side Navigation`** — the most precise name (it describes position + purpose without binding to a width like "Rail" or a state like "Drawer") — composing **`NavItem`** (a Link) / **`NavGroup`** (a Disclosure of items) / the collapse toggle, with the mobile form delegated to **`Drawer`** and rail labels to **`Tooltip`**. Aliases to map: `Sidebar`, `SideNav`, `Nav`, `NavList`, `Navigation`, `NavigationRail`, `NavigationDrawer`.
+The field is fragmented: **`Sidebar`** (Apple HIG, shadcn — but "sidebar" semantically connotes an auxiliary `<aside>` content panel, not the routing backbone), **`UI Shell` "Left Panel"** (Carbon — the layout-wrapper framing), **`Navigation Drawer` / `Navigation Rail`** (Material — naming by shape/state), **`NavList`** (Primer — the list primitive, detached from the layout container), **`Nav`** (Fluent), **`Menu`** (Ant — the overload). **The practice default: `Side Navigation`** — the most precise name (it describes position + purpose without binding to a width like "Rail" or a state like "Drawer") — composing **`NavItem`** (the vertical Nav item — see nav-item) / **`NavGroup`** (a Disclosure of items) / the collapse toggle, with the mobile form delegated to **`Drawer`** and rail labels to **`Tooltip`**. Aliases to map: `Sidebar`, `SideNav`, `Nav`, `NavList`, `Navigation`, `NavigationRail`, `NavigationDrawer`.
 
 ## 11. Implementation notes
 - **The persistent layout shell** — the side nav is a **column in the app's grid/flex shell** (`grid-template-columns: var(--sidebar-width) 1fr`), not a `position:fixed` overlay; collapsing animates the column width + reflows content. The shell *around* this column — the header zones, the top-vs-side-vs-hybrid placement decision, the responsive collapse to a drawer/bottom-nav, the landmark/skip-link skeleton, and the SPA route-change contract — is the patterns layer's job (see patterns/app-shell); this component owns the nav control, that pattern owns the frame that places it.
@@ -103,7 +103,7 @@ The field is fragmented: **`Sidebar`** (Apple HIG, shadcn — but "sidebar" sema
 - **Don't hand-roll** — shadcn `Sidebar` (Provider + CSS vars + `collapsible="icon"` + cookie SSR), Primer `NavList`, Carbon `SideNav`, or compose Link + Accordion + Drawer + Tooltip; skin them.
 
 ## 12. Related and alternative components
-- **Stands on:** Link (items + the `nav[aria-label]` landmark + `aria-current` + `asChild` router — see link, breadcrumbs), Drawer (the mobile/collapsed-overlay form — see drawer), Accordion/Disclosure (collapsible sub-sections — see accordion), Tooltip (collapsed-rail icon labels — see tooltip), Icon (item icons — see icon), Popover (the rail flyout — see popover).
+- **Stands on:** Nav item (the rows, their indicator and the has-children disclosure — see nav-item), Link's semantics via Nav item (the `<a href>` + `asChild` router — see link), the `nav[aria-label]` landmark (see breadcrumbs), Drawer (the mobile/collapsed-overlay form — see drawer), Accordion/Disclosure (collapsible sub-sections — see accordion), Tooltip (collapsed-rail icon labels — see tooltip), Icon (item icons — see icon), Popover (the rail flyout — see popover).
 - **Alternative to / boundary with:** the **top nav / app header** (shallow/marketing or global-utilities-only vs deep-IA persistent side nav — not yet briefed), **Tabs** (in-page panel switching, not cross-page nav — see tabs), **Breadcrumbs** (a secondary location trail — see breadcrumbs), **Drawer** (transient overlay; the side nav *is* a drawer on mobile — see drawer), **Menu** (`role=menu` commands, not nav links — see menu; the nav-is-not-a-menu boundary), **Tree** (`role=tree` for hierarchical *data*, not site nav — the boundary drawn from both sides; see tree).
 
 (The most composition-heavy brief and the one that closes the Navigation category — it invents almost nothing, standing on Link (items + nav contract + active), Drawer (mobile form), Accordion (sub-sections), and Tooltip (rail labels), and contributing the persistence + responsive transform, the rail-vs-expanded model, the multi-level Disclosure-not-`role=menu` sub-nav, and the SSR/FOUC cookie persistence. With Tabs, Accordion, Breadcrumbs, Link, Pagination, and Side Navigation, the Navigation category is complete. See link/breadcrumbs for the nav contract, drawer for the mobile form, accordion for the sub-sections, tooltip for the rail labels, menu for the nav-is-not-a-menu rule, tabs for the routing-is-not-a-tablist rule. 03-component-library; 29 for the docs template.)
@@ -128,7 +128,7 @@ identity:
   category: navigation
   status: stable
 description: >
-  Primary PERSISTENT wayfinding — a vertical column of nav Links in the app
+  Primary PERSISTENT wayfinding — a vertical column of Nav items in the app
   shell (a grid/flex column reserving width, present across routes), the
   current item aria-current=page; transforms into a modal Drawer on mobile.
   The most composition-heavy brief. NOT a transient Drawer (it's the
@@ -142,7 +142,7 @@ api:
   inherits: [link (items + nav landmark + aria-current + asChild router), drawer (mobile form), accordion (sub-sections), tooltip (rail labels), icon, popover (rail flyout)]
   models: "monolithic items-JSON (Polaris; router-locked, SSR-hostile) | composable slots + asChild (shadcn/Primer; PRACTICE DEFAULT) | overrides (Base Web)"
   props:
-    - {name: items/children, type: "data model | NavItem/NavGroup", description: nav tree; each item inherits Link asChild}
+    - {name: items/children, type: "data model | NavItem/NavGroup", description: "nav tree; each item is a vertical nav-item (inherits Link semantics + asChild)"}
     - {name: collapsed/defaultCollapsed, type: boolean}
     - {name: onCollapsedChange, type: function, description: "PERSIST via cookie (not localStorage) — §implementation"}
     - {name: active/current, type: route-derived, description: marks matching item aria-current=page}
@@ -151,7 +151,7 @@ api:
     - {name: mobile-breakpoint / as=drawer, type: "breakpoint", description: render as modal Drawer below it}
     - {name: resizable / reorderable, type: boolean, description: "leading edge — drag-resize width / drag-to-reorder (Atlassian)"}
 states:
-  item: [rest, hover, focus-visible, "active (aria-current=page, you-are-here indicator)", disabled]
+  item: [rest, hover, focus-visible, "active (aria-current=page, you-are-here indicator on the container — see nav-item)"]
   postures: "expanded (~240-320px, icon+label) | collapsed rail (~56-80px, ICON-ONLY + tooltip + flyout subitems) | modal drawer (<768px, escapes grid, scrim, focus-trap, hamburger) — responsive variants of ONE structure"
 variants:
   axes: [single-level, multi-level, with-icons, with-badges, section-group, "Material rail/drawer/bar"]
@@ -159,7 +159,7 @@ accessibility:
   wcag-criteria: ["4.1.2", "1.3.1", "2.4.1", "2.4.5", "2.4.8", "2.5.5", "2.5.8", "2.4.4", "1.4.13"]
   landmark: "nav[aria-label] UNIQUE (page has header/footer/breadcrumb navs); ul/li list of Links ('item N of M')"
   active: "aria-current=page on active item (visual class alone insufficient); multi-level: active child current + ancestor expanded (ancestor not itself current)"
-  disclosure-not-menu: "sub-sections = button[aria-expanded]+aria-controls + nested ul of Links (Accordion mechanics) — NOT role=menu (makes AT expect Tab-exits + arrow-nav; breaks Tab-through-links). Ant role=menu-for-nav = THE anti-pattern"
+  disclosure-not-menu: "sub-sections = button[aria-expanded]+aria-controls + nested ul of Nav items (Accordion mechanics) — NOT role=menu (makes AT expect Tab-exits + arrow-nav; breaks Tab-through-links). Ant role=menu-for-nav = THE anti-pattern"
   hybrid: "link-AND-disclosure parent: render Link (Enter navigates) + adjacent chevron button (aria-expanded; Space/Enter expands) — one element can't be both"
   keyboard: "TABBED through links, NOT roving (not a menu/menubar/tree); toggle + group headers are buttons"
   rail-label: "icon-only rail item needs accessible name (visually-hidden/aria-label) + visible Tooltip (icon != name)"
@@ -187,7 +187,7 @@ implementation:
   - "aria-current + router asChild (real <a href> — SEO/middle-click; avoids monolithic-API 'history needs a DOM' errors)"
   - "don't hand-roll — shadcn Sidebar (Provider + CSS vars + collapsible=icon + cookie SSR) / Primer NavList / Carbon SideNav, or compose Link+Accordion+Drawer+Tooltip"
 composition:
-  stands-on: [link (items + nav contract + active + asChild), drawer (mobile form), accordion/disclosure (sub-sections), tooltip (rail labels), icon, popover (rail flyout)]
+  stands-on: [nav-item (rows + indicator + has-children disclosure), link (semantics via nav-item), drawer (mobile form), accordion/disclosure (sub-sections), tooltip (rail labels), icon, popover (rail flyout)]
   alternative-to: [top-nav/app-header (shallow/marketing or global-utilities-only), tabs (in-page, not nav), breadcrumbs (secondary trail), drawer (transient; side nav IS a drawer on mobile), menu (role=menu commands; nav-is-not-a-menu), tree (role=tree data)]
   role-in-family: "the most composition-heavy brief — closes the Navigation category, inventing almost nothing"
 notes:

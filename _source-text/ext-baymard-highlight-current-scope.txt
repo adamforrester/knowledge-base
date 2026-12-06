@@ -1,0 +1,26 @@
+Source: https://baymard.com/blog/highlight-users-navigation-scope
+Title: Highlight the User's Current Scope in the Main Navigation (66% of Sites Don't)
+Publisher: Baymard Institute (e-commerce usability research)
+Published: 2020-05-19 (datePublished and dateModified in page metadata are the same)
+Captured: 2026-12-05 via curl (HTTP 200), text extracted; excerpt only. The Premium guideline detail behind the article was not read.
+
+The figure, verbatim:
+"Despite of this, our benchmark reveals that 66% of sites don't highlight the user's current scope within their main navigation."
+and, for desktop specifically:
+"66% of desktop sites fail to highlight the current scope in the main navigation."
+
+On form, verbatim:
+"Highlighting the current scope in the main navigation can be as simple as a change in the font color: the key is to make sure the 'current scope' styling in the main navigation is sufficiently distinct from the other main navigation options."
+
+On desktop vs mobile (paraphrase): on desktop, the top-level item the user is within should be styled differently in the permanently visible main navigation; on mobile, the current scope is styled within the opened navigation viewport rather than the header, and a fuller hierarchy can be shown there.
+
+Caveats the article states (paraphrase):
+- Make the scope highlight unique. Where other nav items or page elements share the "highlighted" style, the current-scope highlight stops reading as one (observed since Baymard's 2013 testing).
+- The current-scope item stays a working link. It "should have a 'selected' styling", but "it is very important that the link is not deactivated"; it usually leads to an intermediary category page.
+- Prerequisite: the main navigation must list the first level of product categories, or the highlighted item is just "Shop" or "Products".
+
+About the figure over time: the 2026-12-05 field-evidence run (_research/_inbound/2026-12-05-link-and-nav-current-indicator/claude.md §3.3) found later summaries quoting 95-96% for this guideline. Those figures were NOT confirmed from a primary Baymard page in this capture. Quote 66% (2020 benchmark) only; treat any higher figure as unverified until a dated Baymard page carrying it is captured.
+
+A note on "font color" sufficiency: Baymard says a color change can be enough for the usability finding. That is a usability claim, not an accessibility one. WCAG 1.4.1 / 1.4.11 still apply: a state shown by color alone needs a non-color cue or 3:1 between states. The vault's Nav item brief keeps the non-color cue (components/nav-item.md §6).
+
+Use in the vault: components/nav-item.md (§5, §13).

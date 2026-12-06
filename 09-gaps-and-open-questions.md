@@ -3,7 +3,7 @@ type: practice-area
 title: Gaps and Open Questions
 description: Practice gaps and unanswered questions across the corpus. Sourced inventory of what we don't yet have a POV on.
 tags: [gaps, open-questions]
-timestamp: 2026-12-05
+timestamp: 2026-12-06
 ---
 
 # 09 — Gaps & Open Questions
@@ -355,6 +355,14 @@ Inline cross-references added from 10's new sections to 03 / 04 / 13 / 17 / 24 /
 - The Checkbox and Radio briefs carry a group `density` variant (comfortable / compact), but the field scan behind their October 2026 amendment found **no system that documents a lever changing option-row spacing without changing type** (`_research/_inbound/2026-10-29-option-row-label-size/`). Where the gap between options varies at all, it rides the size step — Spectrum 2 sets the group's row gap per size — and Carbon simply fixes 6px between items.
 - With control size now single by default (see components/checkbox §4), density is the only lever left on the row, and it has no field precedent. Open: is it a token-mode concern applied to the group gap and row padding (see 1.22 and 22-token-architecture-extensions), or a component prop? Untested in an engagement either way.
 - **Likely path: resolve when a dense-form client (admin tooling, data entry) asks for it.** Until then the briefs' density variant is a stated intent, not a validated default.
+
+### 1.41 The navigation row and its current-location indicator — CLOSED
+
+- **The gap (intake 2026-12-05, KB issue #85).** The vault had no position on how the "you are here" mark in a navigation looks or where it sits — container or text, gap from the label, thickness, length, colour, paired cues, hover vs current — and none on whether a nav row *is* a Link or its own component. `components/link.md` listed a Navigation variant with `aria-current` and said nothing about the mark; `components/side-navigation.md` called the row "a Link"; `components/tabs.md` promised a routing nav brief that was never written. Surfaced by the Prism3 Navigation pilot, where Link's current-page bar, pinned to the foot of its own line box, crowded the text (prism3 #4980).
+- **The evidence.** A claude-only run read eleven systems' shipped CSS (Atlassian's link package only, not its navigation) (`_research/_inbound/2026-12-05-link-and-nav-current-indicator/claude.md`). Every system whose navigation was read draws the mark on the nav item's container, 8–16px from the text, and builds the nav row as a separate component that renders an anchor, neutral at rest. NN/g's menu-design claim and Baymard's current-scope figure were captured to `_source-text/` (Baymard quoted at its 2020 figure, 66%; the higher figures in later summaries stay unverified).
+- **Closed by `components/nav-item.md`**, on the owner's decisions of 2026-12-05 (prism3 #4981): navigation gets its own component, Nav item; one item in horizontal and vertical orientations; the nav component owns the current-page indicator; Link loses its selected state and gains a tone. The container placement with a real gap, neutral at rest, and Breadcrumbs keeping Link are the practice's recommendations from the field run. Cross-referenced from link, side-navigation, tabs (the `TabNav` promise), breadcrumbs, drawer, patterns/app-shell and 03. The brief supersedes the separate page-nav item brief proposed in KB #45.
+- **Still open, deliberately.** The indicator's visual values — colour (brand vs a dedicated indicator role shared with Tabs), thickness, length, hover form, and bar vs fill in the vertical form — are recorded as field ranges with a lean, and left for the owner's visual board (KB issue #90). The Length lean reopens the owner's earlier Partial (50%) default (Q10 B on prism3 #3380, recorded on KB #45). When one item should split into horizontal and vertical components is stated as a rule, not tested on an engagement.
+- **Link tone (KB issue #86).** The per-instance tone axis (interactive default, neutral opt-in, neutral inline keeps its underline) landed in `components/link.md` §3 with this closure. What remains of #86 is the link-role line in 31-color-systems and reconciling the neutral tone with a brand's colour strategy; #86 stays open for that.
 
 ---
 
