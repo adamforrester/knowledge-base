@@ -203,9 +203,26 @@ The following ranges come from the task library and represent standard complexit
 
 ---
 
+### Pattern 6: White-label / reseller platform
+
+**Typical phases in scope:** Discovery, Design Foundations, Engine + Theme Schema, Component Library (reference set rendered against the engine's reference brand), Onboarding pipeline, Documentation + `.ai.json`, Build-side validation. Then a Run phase that is in scope from day one: brand-onboarding retainer, engine-maintenance retainer, schema-coordination retainer.
+
+**Rough range:**
+- Build: Foundations + engine + schema + reference library + onboarding pipeline + first three reseller integrations + documentation and `.ai.json` = ~770–1,160 hours
+- Run: ~30–80 hours/month
+- Per-reseller signup fee: $5k (simple brand) / $12k (standard) / $25k+ (complex), tiered by the brand-input set
+
+**What is almost always out of scope:** Reseller-side product development (we build the platform's white-label capability; the platform's product team builds product surfaces on it) and brand design for individual resellers (resellers supply brand inputs; we don't design their brands). Name these explicitly.
+
+**Key variables:** Reseller count at launch and projected within 18 months (drives the engine break-even), the brand-complexity tier mix (drives runbook hours), per-platform output count (web-only is cheapest), and regulatory surface (healthcare and financial-services platforms raise per-reseller QA hours significantly).
+
+**Important:** This is the one pattern where the Run phase is not optional. The engine doesn't operate without maintenance, the schema doesn't evolve without coordination, and resellers don't onboard without the runbook. The recurring retainer is the engagement's commercial premise, not an upsell. (See 33-white-label-systems §5.)
+
+---
+
 ## The White-Label Kit Question
 
-VML has an internal white-label Figma component kit (Prism2) that is intended to reduce setup time on client engagements. The commercial question — does this reduce our estimates, or does it raise the quality of what we deliver for the same estimate — is unresolved and should be treated honestly. (33-white-label-systems articulates the engagement-shape framing this section sits inside — Prism2 is a **white-label-as-starter** kit, distinct from a **white-label-for-resellers** platform; the two shapes price differently. 33 §5 commits **Pattern 6 — White-label / reseller platform** as the sixth pattern alongside the five above, with the recurring brand-onboarding retainer as the answer to the run-phase pricing gap further down this file.)
+VML has an internal white-label Figma component kit (Prism2) that is intended to reduce setup time on client engagements. The commercial question — does this reduce our estimates, or does it raise the quality of what we deliver for the same estimate — is unresolved and should be treated honestly. (33-white-label-systems articulates the engagement-shape framing this section sits inside — Prism2 is a **white-label-as-starter** kit, distinct from a **white-label-for-resellers** platform; the two shapes price differently. 33 §5 commits **Pattern 6: White-label / reseller platform**, scoped above alongside Patterns 1–5, with the recurring brand-onboarding retainer as the answer to the run-phase pricing gap further down this file.)
 
 **Current position:** Scope at standard hours. Use the kit as a quality and consistency accelerator, not a line-item reduction. Until formal technology team adoption and engagement data exist to back up time savings, quoting reduced hours based on the kit creates commercial risk.
 
