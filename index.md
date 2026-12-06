@@ -35,7 +35,7 @@ A personal knowledge base on design systems consulting, maintained by Adam Forre
 
 ## Extensions
 
-* [CMS and Platform Integration](/10-cms-and-platform-integration.md) - DS in CMS environments. The seam between component governance and content governance.
+* [CMS and Platform Integration](/10-cms-and-platform-integration.md) - DS in CMS environments. The seam between component governance and content governance. AEM (classic Sites and Edge Delivery Services blocks) and Drupal at depth.
 * [Mobile and Cross-Platform](/11-mobile-and-cross-platform.md) - iOS, Android, Flutter. Tokens as the shared layer; native vs. custom component decisions; platform-specific token delivery.
 * [Figma Practice](/12-figma-practice.md) - Figma at professional depth. Library architecture, component construction, Variables, Dev Mode/Code Connect/MCP, branching, performance, deprecation.
 * [Internationalization and RTL](/13-internationalization-and-rtl.md) - i18n, l10n, and RTL as DS architecture. Logical properties, text expansion, multi-script typography, locale-aware tokens, RTL component mirroring.
