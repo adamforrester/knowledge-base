@@ -17,7 +17,7 @@ The layer was opened on the owner's decision of 2026-12-06 (issue #10), when the
 
 ## How this layer works
 
-**Relationship to the other layers.** A section composes components by catalogue slug and never re-derives them. It owns **no behaviour beyond layout** — a section that needs slide-advance contains a Carousel, which belongs in `components/`. Where a pattern is realised as a section, the pattern's `realised-by` names the section and the section's `relations.realises` names the pattern. The tier definitions, the borderline placements, the base catalogue and the reasoning for a separate layer are in 36-composition-tiers-and-sections.
+**Relationship to the other layers.** A section composes components by catalogue slug and never re-derives them. It owns **no behaviour beyond layout** — a section that needs slide-advance contains a Carousel, which belongs in `components/` (see `components/carousel.md`). Where a pattern is realised as a section, the pattern's `realised-by` names the section and the section's `relations.realises` names the pattern. The tier definitions, the borderline placements, the base catalogue and the reasoning for a separate layer are in 36-composition-tiers-and-sections.
 
 **Brief shape.** Sections follow `_schema.md`: placement, regions with an allow-list of fillers and min/max counts, a layout-option enum, responsive behaviour and reading order per option, section-level settings, a content-model mapping with an author-editable versus system-fixed line, the landmark and heading clause, presets kept outside the compatibility surface, a stated nesting depth, and verification hooks.
 
@@ -35,4 +35,4 @@ No section briefs are shipped yet. The base catalogue in 36 orders the families 
 - **Second wave:** carousel band, testimonial, contact, blog list, recommendations, promo and incentives.
 - **SaaS-genre, on demand:** pricing, stats, logo wall, bento, team.
 
-The first brief should be the **hero**: every witness ships it, and it has the most layout options, so it stress-tests the schema hardest. Several first-wave sections depend on component briefs the catalogue does not have yet — Carousel, Button group, Rating, Price, a swatch or variant picker (issue #67).
+The first brief should be the **hero**: every witness ships it, and it has the most layout options, so it stress-tests the schema hardest. Several first-wave sections depend on component briefs the catalogue does not have yet — Button group, Rating, Price, a swatch or variant picker (issue #67). Carousel is now briefed (`components/carousel.md`); the carousel band, recommendations and category-links sections contain it.
