@@ -304,7 +304,7 @@ The component receives a string and styles it. The locale-aware formatting is ap
 - **Tabs.** Mirror order. The first tab in source order renders rightmost in RTL.
 - **Steppers.** Mirror direction. Step 1 on the right; arrows point left.
 - **Pagination.** Mirror direction. "Previous" on the right; "Next" on the left.
-- **Carousels.** Mirror swipe direction; auto-advance moves right-to-left.
+- **Carousels.** Mirror swipe direction; auto-advance moves right-to-left. (See `components/carousel.md` §9: a native scroll-snap track mirrors for free, while a JS engine needs the direction passed in.)
 - **Dropdowns/menus.** Open from the start of the trigger (right side in RTL).
 - **Modals and toasts.** Position mirrors — top-right toast in LTR becomes top-left in RTL. Use `top-end` (logical) so it lands correctly per direction.
 

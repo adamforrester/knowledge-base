@@ -68,7 +68,7 @@ Each concern below specifies: what the designer marks, what the engineer impleme
 
 **Annotation location.** On every adjustable, incrementable, or progress-bearing element. The annotation includes both the value format and whether the user can change it via the increment/decrement gesture.
 
-**Special case — carousels and horizontal pagers.** Every carousel needs `value` ("Page X of N"), `onIncrease`/`onDecrease` actions, and `liveRegion: true` so the screen reader announces the page change. This is the single highest-yield carousel annotation and is required for every carousel in the design system by default.
+**Special case — carousels and horizontal pagers.** Every carousel needs `value` ("Page X of N"), `onIncrease`/`onDecrease` actions, and `liveRegion: true` so the screen reader announces the page change. This is the single highest-yield carousel annotation and is required for every carousel in the design system by default. (The web projection — status line, previous and next buttons, a live region that is silent while rotating — is in `components/carousel.md`.)
 
 ### 5. Focus container, merging, and traversal
 

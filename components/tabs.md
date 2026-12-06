@@ -108,7 +108,7 @@ The converged compound naming mirrors the ARIA roles: **`Tabs`** (root/state) / 
 ## 12. Related and alternative components
 
 - **Composes with:** TabList/Tab/TabPanel (the parts), Icon (tab icons — see icon), Badge (count), Button/Icon (the close affordance on closable tabs), the overflow Menu.
-- **Alternative to:** Segmented Control (value-in-place — see segmented-control), a row of Nav items (routing — the boundary; `aria-current`, not `role=tab`; see nav-item), Accordion (vertical/multi-open/mobile — see accordion), Stepper/Wizard (sequential), Carousel (auto-advancing peer content).
+- **Alternative to:** Segmented Control (value-in-place — see segmented-control), a row of Nav items (routing — the boundary; `aria-current`, not `role=tab`; see nav-item), Accordion (vertical/multi-open/mobile — see accordion), Stepper/Wizard (sequential), Carousel (an ordered sequence of similar items, possibly auto-advancing; a tabbed carousel borrows this brief's tablist contract for its picker — see carousel).
 - **Supersedes:** ad-hoc show/hide `<div>`s without the tablist ARIA; `role=tab` misused for routing (→ nav links).
 - **Superseded by:** Accordion on narrow viewports; a nav landmark when it is really routing.
 

@@ -26,7 +26,7 @@ Pagination chunks a bounded or open-ended result set and provides wayfinding bet
 - **Load-more** (a Button appending the next chunk) — for **chronological feeds and discovery** where order matters but depth is open-ended. Preserves keyboard access, footer reachability, scroll-back (prior items stay in the DOM), and user control over bandwidth. The safe default for feeds.
 - **Infinite scroll** (auto-load on scroll via an intersection observer) — a dangerous extreme to restrict severely: it strands keyboard users in an ever-growing DOM, makes the **footer permanently unreachable**, destroys the sense of position/total, and breaks history + scroll-restoration on back-navigation. Permissible *only* for casual, visually-heavy discovery feeds (touch/mobile), and even then it must degrade to a load-more button after a capped number of auto-appends.
 
-What it *isn't*: **Tabs** (a fixed small set of peer views, not chunks of one ordered set — see tabs), a **Stepper** (a linear flow with completion state — see breadcrumbs §boundaries), or a **Carousel** (paged *content*, not paged *results*). Why systems disagree: which model is default, how monolithic the numbered component is (Ant's all-in-one table pager vs. React Aria shipping *no* pagination UI at all), the truncation algorithm, link-vs-button, and focus/announcement on change.
+What it *isn't*: **Tabs** (a fixed small set of peer views, not chunks of one ordered set — see tabs), a **Stepper** (a linear flow with completion state — see breadcrumbs §boundaries), or a **Carousel** (paged *content*, not paged *results* — a carousel's "2 of 5" is a status, not a destination; see carousel). Why systems disagree: which model is default, how monolithic the numbered component is (Ant's all-in-one table pager vs. React Aria shipping *no* pagination UI at all), the truncation algorithm, link-vs-button, and focus/announcement on change.
 
 ## 2. Anatomy and parts
 
@@ -70,7 +70,7 @@ What it *isn't*: **Tabs** (a fixed small set of peer views, not chunks of one or
   - **Infinite scroll** **only** for casual endless discovery where the footer is irrelevant and position doesn't matter — and even then with a load-more fallback after capped auto-appends. **Never** for search results, tables, or anything with a footer the user needs (checkout, settings, contact). An accessibility liability by default.
 - **Enterprise-table pager vs. simple content pager** — a data table wants the **full pager** (page-size, range text, jump, numbers); an article/blog/short list wants the **minimal prev/next** (numbers add database-style noise). Match the archetype to the host.
 - **Placement & conditional render:** pagination sits at the **bottom** of the dataset (top placement forces the user past controls before they've seen content); and it **unmounts entirely when everything fits on one page** (don't render dead disabled controls).
-- **Don't use Pagination for:** a small fixed set of peer views (→ Tabs), a linear flow (→ Stepper), or paged marketing content (→ Carousel).
+- **Don't use Pagination for:** a small fixed set of peer views (→ Tabs), a linear flow (→ Stepper), or paged marketing content (→ Carousel — see carousel).
 
 ## 6. Accessibility
 
@@ -124,7 +124,7 @@ Pagination is an index — users expect snappy, immediate response, so motion is
 
 - **Stands on:** Link + the Breadcrumbs nav-landmark contract (page items + `aria-label` + `aria-current` — see link, breadcrumbs), Button (prev/next/load-more — see button), Select (rows-per-page — see select), Icon (chevrons — see icon).
 - **Hosted by:** Table / Data Grid (the primary host of the enterprise pager, coupling page state to sort/filter/offset — see table), List, search-results and gallery layouts.
-- **Alternative to / boundary with:** Tabs (fixed peer views — see tabs), Stepper (linear flow with completion — see breadcrumbs boundary), Carousel (paged content, not results), **infinite scroll** (the pattern pagination is the accessible alternative to), and **virtualized/windowed scrolling** (`useAsyncList` + DOM virtualization — performant for massive sets but with its own a11y costs: absolute-positioning/SR-cursor tracking and broken native find-in-page; a specialised alternative, not a replacement).
+- **Alternative to / boundary with:** Tabs (fixed peer views — see tabs), Stepper (linear flow with completion — see breadcrumbs boundary), Carousel (paged content, not results — see carousel), **infinite scroll** (the pattern pagination is the accessible alternative to), and **virtualized/windowed scrolling** (`useAsyncList` + DOM virtualization — performant for massive sets but with its own a11y costs: absolute-positioning/SR-cursor tracking and broken native find-in-page; a specialised alternative, not a replacement).
 
 (The most reuse-heavy brief so far — it invents almost nothing, standing on Link/Breadcrumbs (items + nav contract), Button (controls), and Select (page-size), and contributing the three-model decision, the window algorithm, the link-vs-button rule, and the focus-on-page-change discipline. See link/breadcrumbs for the nav contract, button for the controls, select for the page-size picker, table for the primary host. 03-component-library; 29 for the docs template.)
 
