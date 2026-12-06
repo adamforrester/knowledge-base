@@ -154,7 +154,7 @@ api:
     - stack          # 1D flex, owns gap (not yet briefed)
     - grid           # 2D, tracks/areas/gap (not yet briefed)
     - card           # a Box pre-binding bg/radius/padding tokens (the styled surface)
-    - section        # a semantic region (not yet briefed)
+    - section        # a semantic region (see section)
   props:
     - {name: asChild, type: boolean, default: false, required: false, description: "Radix Slot — render no div, merge props/style/handlers onto the consumer's child via cloneElement; the PRIMARY polymorphism mechanism (static type sig, sidesteps the as-explosion)"}
     - {name: as, type: ElementType, default: div, required: false, description: "render a different tag; a bounded convenience — the fully-generic form melts the TS compiler (use asChild)"}
