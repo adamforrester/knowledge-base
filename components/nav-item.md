@@ -134,7 +134,7 @@ Labels are **one to three words, noun-led, matching the destination's page title
 
 - **Page-to-page navigation doesn't slide.** The page reloads, so there is nothing to slide from; the indicator simply appears on the new page. SLDS bounces its context-bar indicator in (`navBounceIn`, 0.15s) and Fluent's Nav fades its pill in (field run §3.3); a short fade is the most a full-reload nav needs.
 - **A client-routed horizontal row may slide its indicator**, the way Tabs do (Material and Fluent tabs animate the indicator between items; see tabs §8). No source read settles whether a routed top nav should — it is allowed, not required, and it uses `transform`, not `left`/`width`, at Tabs' ~150–200ms.
-- **Hover and press** are short colour transitions, a text colour step with no fill (owner, 2026-12-06, #90; see link §8). **Expand/collapse** of a has-children row inherits Accordion's height animation (see accordion §8).
+- **Hover** is a short text colour step with no fill (owner, 2026-12-06, #90); **press** is a short colour or fill transition (see link §8). **Expand/collapse** of a has-children row inherits Accordion's height animation (see accordion §8).
 - Under `prefers-reduced-motion: reduce`, snap the indicator and the disclosure. (See 18-motion-foundations, 19-motion-implementation-web.)
 
 ## 9. Internationalization
