@@ -8,12 +8,12 @@ category: Navigation
 status: stable
 aliases: [sidebar, side-nav, nav, nav-list, navigation, navigation-rail, navigation-drawer]
 last-audited: 2026-06-16
-timestamp: 2026-12-05
+timestamp: 2026-12-06
 ---
 
 # Side Navigation
 
-> Side Navigation is an app's **primary persistent wayfinding** — a vertical column of navigation Links, pinned to the inline-start edge, present across route changes — and the most composition-heavy brief in the catalogue: it invents almost nothing, standing on **Link** (the items + the `nav[aria-label]` landmark + `aria-current="page"` contract), **Drawer** (its mobile/collapsed-overlay form), **Accordion/Disclosure** (collapsible sub-sections), and **Tooltip** (the collapsed-rail icon labels). It closes the Navigation category. The defining decision is **persistent structure vs. transient drawer + the responsive transform**: a side nav is a *persistent block in the layout grid* (reserving width, stable across routes) — not an overlay — and on narrow viewports it transforms into a modal Drawer behind a hamburger (the boundary Drawer set up from the other side). Three things are genuinely its own and recur as traps: the **collapsed-rail-vs-expanded** model (and the icon-only label requirement), the **multi-level Disclosure-not-`role=menu`** sub-nav (the nav-is-not-a-menu rule reaching nav in full — Ant's `role=menu`-for-nav is the documented anti-pattern), and the **SSR state-persistence / FOUC** problem (persist the collapse state in a cookie, not localStorage, or the page flashes on load).
+> Side Navigation is an app's **primary persistent wayfinding** — a vertical column of Nav items, pinned to the inline-start edge, present across route changes — and the most composition-heavy brief in the catalogue: it invents almost nothing, standing on **Nav item** (the items, in its vertical orientation, composing Link's semantics — see nav-item) and Link's `nav[aria-label]` landmark + `aria-current="page"` contract, **Drawer** (its mobile/collapsed-overlay form), **Accordion/Disclosure** (collapsible sub-sections), and **Tooltip** (the collapsed-rail icon labels). It closes the Navigation category. The defining decision is **persistent structure vs. transient drawer + the responsive transform**: a side nav is a *persistent block in the layout grid* (reserving width, stable across routes) — not an overlay — and on narrow viewports it transforms into a modal Drawer behind a hamburger (the boundary Drawer set up from the other side). Three things are genuinely its own and recur as traps: the **collapsed-rail-vs-expanded** model (and the icon-only label requirement), the **multi-level Disclosure-not-`role=menu`** sub-nav (the nav-is-not-a-menu rule reaching nav in full — Ant's `role=menu`-for-nav is the documented anti-pattern), and the **SSR state-persistence / FOUC** problem (persist the collapse state in a cookie, not localStorage, or the page flashes on load).
 
 ---
 
@@ -67,7 +67,7 @@ The field spans three API models: **monolithic** (a deep `items` JSON object —
 ## 6. Accessibility
 - **The nav landmark + unique label:** `<nav aria-label="Primary">` — a *unique* name (a page has multiple navs: header, footer, breadcrumb) so a screen-reader landmark list distinguishes it. Items are a `<ul>`/`<li>` list of Links (the list conveys "item N of M").
 - **`aria-current="page"`** on the active item (inherited Link — a visual `.active` class alone is insufficient). Multi-level: the active child is `aria-current="page"` and its ancestor group is expanded/indicated (the ancestor is not itself `aria-current`).
-- **The Disclosure pattern for sub-sections, NOT `role=menu`** (the most catastrophic, most common error): `role=menu`/`menuitem` is for *desktop-app command menus* — it makes AT expect Tab to *exit* and arrow-keys to navigate (roving tabindex/`aria-activedescendant`), breaking the Tab-through-links expectation. **Ant Design defaults its vertical nav to `role=menu` — the documented anti-pattern.** The correct pattern: a `button[aria-expanded]` + `aria-controls` revealing a nested `<ul>` of Links (the Accordion mechanics).
+- **The Disclosure pattern for sub-sections, NOT `role=menu`** (the most catastrophic, most common error): `role=menu`/`menuitem` is for *desktop-app command menus* — it makes AT expect Tab to *exit* and arrow-keys to navigate (roving tabindex/`aria-activedescendant`), breaking the Tab-through-links expectation. **Ant Design defaults its vertical nav to `role=menu` — the documented anti-pattern.** The correct pattern: a `button[aria-expanded]` + `aria-controls` revealing a nested `<ul>` of Nav items (the Accordion mechanics).
 - **The Disclosure Navigation Hybrid** — when a parent is *both* a routable landing page *and* an expand toggle, don't overload one element: render the **Link** (Enter navigates) + an **adjacent chevron `<button>`** (`aria-expanded`; Space/Enter expands the sub-menu). One element can't unambiguously be both.
 - **The keyboard model is TABBED, not roving** — a side nav is a *list of links*; Tab moves through them in order. It is **not** a roving-tabindex widget (not a menu/menubar/tree). The collapse toggle and group headers are `button`s.
 - **The collapsed-rail label requirement** — an icon-only rail item still needs an **accessible name** (visually-hidden label / `aria-label`) *and* a visible **Tooltip** on hover/focus (inherited Tooltip; the text labels left the DOM, so the icon alone is not a name).
@@ -128,7 +128,7 @@ identity:
   category: navigation
   status: stable
 description: >
-  Primary PERSISTENT wayfinding — a vertical column of nav Links in the app
+  Primary PERSISTENT wayfinding — a vertical column of Nav items in the app
   shell (a grid/flex column reserving width, present across routes), the
   current item aria-current=page; transforms into a modal Drawer on mobile.
   The most composition-heavy brief. NOT a transient Drawer (it's the
@@ -159,7 +159,7 @@ accessibility:
   wcag-criteria: ["4.1.2", "1.3.1", "2.4.1", "2.4.5", "2.4.8", "2.5.5", "2.5.8", "2.4.4", "1.4.13"]
   landmark: "nav[aria-label] UNIQUE (page has header/footer/breadcrumb navs); ul/li list of Links ('item N of M')"
   active: "aria-current=page on active item (visual class alone insufficient); multi-level: active child current + ancestor expanded (ancestor not itself current)"
-  disclosure-not-menu: "sub-sections = button[aria-expanded]+aria-controls + nested ul of Links (Accordion mechanics) — NOT role=menu (makes AT expect Tab-exits + arrow-nav; breaks Tab-through-links). Ant role=menu-for-nav = THE anti-pattern"
+  disclosure-not-menu: "sub-sections = button[aria-expanded]+aria-controls + nested ul of Nav items (Accordion mechanics) — NOT role=menu (makes AT expect Tab-exits + arrow-nav; breaks Tab-through-links). Ant role=menu-for-nav = THE anti-pattern"
   hybrid: "link-AND-disclosure parent: render Link (Enter navigates) + adjacent chevron button (aria-expanded; Space/Enter expands) — one element can't be both"
   keyboard: "TABBED through links, NOT roving (not a menu/menubar/tree); toggle + group headers are buttons"
   rail-label: "icon-only rail item needs accessible name (visually-hidden/aria-label) + visible Tooltip (icon != name)"

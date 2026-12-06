@@ -8,7 +8,7 @@ category: Navigation
 status: stable
 aliases: [tab-list, tab-panel, tab-group, tab-bar]
 last-audited: 2026-06-15
-timestamp: 2026-12-05
+timestamp: 2026-12-06
 ---
 
 # Tabs
@@ -112,7 +112,7 @@ The converged compound naming mirrors the ARIA roles: **`Tabs`** (root/state) / 
 - **Supersedes:** ad-hoc show/hide `<div>`s without the tablist ARIA; `role=tab` misused for routing (→ nav links).
 - **Superseded by:** Accordion on narrow viewports; a nav landmark when it is really routing.
 
-(The first Navigation brief; shares the roving-tabindex + sliding-indicator mechanics with segmented-control but owns panels — see segmented-control for the boundary from its side, button for the close affordance, icon/badge for tab adornments. 03-component-library; 29 for the docs template. Accordion (see accordion) is the vertical cousin; the routing `TabNav` is a horizontal group of Nav items, now briefed — see nav-item, which shares the container-drawn indicator and, by default, the indicator colour role.)
+(The first Navigation brief; shares the roving-tabindex + sliding-indicator mechanics with segmented-control but owns panels — see segmented-control for the boundary from its side, button for the close affordance, icon/badge for tab adornments. 03-component-library; 29 for the docs template. Accordion (see accordion) is the vertical cousin; the routing `TabNav` is a horizontal group of Nav items, now briefed — see nav-item, which shares the container-drawn indicator and may share the indicator colour role (a lean, open for the owner, #90).)
 
 ## 13. Field POV evolution
 
