@@ -38,7 +38,7 @@ The field has converged on a **composable, slot-based** anatomy (Radix/Ariakit/R
 - **surface** — the panel; `role="dialog"`/`alertdialog` + `aria-modal`.
 - **header** — the **title** (`<h2>`, the accessible name via `aria-labelledby`) + an optional **close button** (icon Button, "Close").
 - **body** — the content, an `overflow-y:auto` region distinct from the fixed header/footer (scrolls when tall — §11).
-- **footer** — the **action Buttons** (primary + secondary; inherits Button), order locale-sensitive (§9).
+- **footer** — the **action Buttons** (primary + secondary; inherits Button), order locale-sensitive (§9); in practice an end-aligned Button Group, which owns the order and the stacking (see button-group).
 
 The practice default exposes `Dialog.Header`/`Dialog.Body`/`Dialog.Footer` (composable) with a simplified wrapper for the standard case — so split-pane or wizard layouts drop into the body slot without fighting internal CSS.
 
@@ -107,7 +107,7 @@ Entry is easy (opacity + `transform: scale(0.95→1)`, ~150–300ms, backdrop fa
 ## 9. Internationalization
 
 - **RTL** mirrors the layout: the close button moves to the top-**leading** (left) edge, and the footer button order mirrors; logical properties handle most of it.
-- **The footer button order is itself contested and locale/platform-sensitive:** Windows places confirm-left/cancel-right; macOS/iOS place cancel-left/confirm-right. Pick one system convention and apply it consistently (Carbon: primary always right; the practice default for web favours **primary-right**, matching the western forward-progression model), mirrored under RTL — or flip by detected OS to reduce friction.
+- **The footer button order is itself contested and locale/platform-sensitive:** Windows places confirm-left/cancel-right; macOS/iOS place cancel-left/confirm-right. Pick one system convention and apply it consistently (Carbon: primary right in dialogs and wizards, left on full-page layouts since its 2026 guidance change; the practice default for web favours **primary-right**, matching the western forward-progression model), mirrored under RTL — or flip by detected OS to reduce friction. The Button Group brief since settles this for the web: the primary sits on the group's alignment edge, so an end-aligned footer puts it on the right, and the order is not flipped by OS (see button-group §3, §9).
 - **Text expansion** — titles/body/buttons expand substantially (German/Arabic can run far longer); use **fluid heights**, no fixed widths, and let the **footer wrap from a horizontal row to a stacked column** when labels collide rather than clipping. (See 13-internationalization-and-rtl.)
 
 ## 10. Naming
