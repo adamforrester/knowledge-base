@@ -3,7 +3,7 @@ type: practice-area
 title: Development Support
 description: Dev pipeline, Storybook, headless vs. opinionated, CI quality gates, MCP/AI integration, adoption enablement.
 tags: [phase, engineering, ci, mcp, adoption]
-timestamp: 2026-07-01
+timestamp: 2026-12-06
 ---
 
 # 05 — Development Support
@@ -62,7 +62,7 @@ Two patterns to choose between:
 
 **Headless UI components.** Tailwind Labs' Headless UI, Radix UI, React Aria. Functionality (focus management, keyboard nav, ARIA) encapsulated in unstyled components; styling applied via consumers' choice (styled-components, Tailwind, vanilla CSS, CSS-in-JS). Decoupling lets the UI library outlive any single design language. Mangialardi's recommendation, and the right answer for multi-framework or multi-brand orgs.
 
-Practice POV implication: for clients with multiple consuming frameworks (React + Vue + native), recommend headless. For clients with a single React stack and no theming complexity, opinionated is faster to ship. Discovery determines. The "native" leg of that decision — iOS/Android/Flutter — has its own component-architecture trade-offs that don't reduce to the headless-vs-opinionated axis. (See 11-mobile-and-cross-platform.)
+Practice POV implication: for clients with multiple consuming frameworks (React + Vue + native), recommend headless. For clients with a single React stack and no theming complexity, opinionated is faster to ship. Discovery determines. The "native" leg of that decision — iOS/Android/Flutter — has its own component-architecture trade-offs that don't reduce to the headless-vs-opinionated axis. (See 11-mobile-and-cross-platform.) So does the CMS leg: on platforms whose native component unit is a vanilla-JS file beside server-rendered markup — AEM Edge Delivery Services blocks, Drupal SDC — a headless library that peers on React cannot drive the component without shipping React onto the page, so "headless" there has to mean framework-free (`_research/_inbound/2026-08-12-component-output-targets/`, both passes). (See 10-cms-and-platform-integration.)
 
 ### 3. Storybook, docs site, and developer surfaces
 
