@@ -3,7 +3,7 @@ type: practice-area
 title: Development Support
 description: Dev pipeline, Storybook, headless vs. opinionated, CI quality gates, MCP/AI integration, adoption enablement.
 tags: [phase, engineering, ci, mcp, adoption]
-timestamp: 2026-07-01
+timestamp: 2026-12-06
 ---
 
 # 05 — Development Support
@@ -62,7 +62,7 @@ Two patterns to choose between:
 
 **Headless UI components.** Tailwind Labs' Headless UI, Radix UI, React Aria. Functionality (focus management, keyboard nav, ARIA) encapsulated in unstyled components; styling applied via consumers' choice (styled-components, Tailwind, vanilla CSS, CSS-in-JS). Decoupling lets the UI library outlive any single design language. Mangialardi's recommendation, and the right answer for multi-framework or multi-brand orgs.
 
-Practice POV implication: for clients with multiple consuming frameworks (React + Vue + native), recommend headless. For clients with a single React stack and no theming complexity, opinionated is faster to ship. Discovery determines. The "native" leg of that decision — iOS/Android/Flutter — has its own component-architecture trade-offs that don't reduce to the headless-vs-opinionated axis. (See 11-mobile-and-cross-platform.)
+Practice POV implication: for clients with multiple consuming frameworks (React + Vue + native), recommend headless. For clients with a single React stack and no theming complexity, opinionated is faster to ship. Discovery determines. Where the system ships as web components, one constraint sits under this choice: ID-based ARIA relationships do not cross a shadow root and cannot be polyfilled, so the interactive internals belong in the light DOM until Reference Target is unflagged in every engine, and the behaviour layer under them has to be framework-neutral for that output to stay portable (`_research/_synthesis/2026-08-13-component-output-targets.md`). (See 28-web-accessibility-implementation §1.) The "native" leg of that decision — iOS/Android/Flutter — has its own component-architecture trade-offs that don't reduce to the headless-vs-opinionated axis. (See 11-mobile-and-cross-platform.)
 
 ### 3. Storybook, docs site, and developer surfaces
 
