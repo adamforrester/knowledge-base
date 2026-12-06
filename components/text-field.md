@@ -8,7 +8,7 @@ category: Form
 status: stable
 aliases: [text-input, input, textbox, formfield]
 last-audited: 2026-06-14
-timestamp: 2026-06-14
+timestamp: 2026-12-06
 ---
 
 # Text Field
@@ -86,10 +86,10 @@ Two structural archetypes: **floating label** (label doubles as placeholder, ani
 | State | Trigger | Contract |
 | --- | --- | --- |
 | rest | default | base tokens |
-| hover | pointer over | subtle border/background shift; never the sole carrier |
+| hover | pointer over | a translucent wash over the field (a low-alpha overlay), never a solid fill swap, so it reads on any ground the field sits on; never the sole carrier (the owner's decision, December 2026; see below) |
 | focus-visible | keyboard or click focus | `:focus-visible` ring, ≥3:1 vs. surroundings (WCAG 1.4.11, 2.4.13) — the field is a primary focus target |
 | pressed | touch-down (mobile) | tactile feedback before the virtual keyboard animates up; largely a mobile concern (external — Material 3 Compose, Apple HIG) |
-| disabled | author / app state | native `disabled` — removed from tab order, not submitted, silent to AT; exempt from contrast |
+| disabled | author / app state | native `disabled` — removed from tab order, not submitted, silent to AT; exempt from contrast, so the 3:1 border rule below does not bind it |
 | read-only | author / app state | **distinct from disabled** — focusable, selectable/copyable, *submitted*, passes contrast (`readonly` attribute) |
 | loading | async validation / value | spinner replaces an adornment without reflow; `aria-busy`; don't block typing unless intended (external — Primer `loading`/`loaderPosition`) |
 | error | validation failure | `aria-invalid="true"` + `aria-describedby` → message; never colour-only; pair with an error icon |
@@ -99,6 +99,24 @@ Two structural archetypes: **floating label** (label doubles as placeholder, ani
 **read-only vs. disabled is the Text-Field-specific live edge** — the analogue of Button's disabled debate. `disabled` removes the field from the tab order and form submission and is silent to AT; `readOnly` keeps the value reachable, copyable, and submitted, and passes contrast. Blurring them strands data a screen-reader user cannot reach (both agents — Fluent and Carbon treat `readOnly` as a first-class distinct property). Use `readOnly` for values the user may need to read or copy but not edit (a generated API key); reserve `disabled` for fields irrelevant in the current state — and consider the focusable-inactive pattern (see Button §4, and 28) where the *reason* for disablement matters.
 
 **Intentional variants** (author-chosen): `size` {small, medium, large} × density {comfortable, compact — Carbon adds a borderless "fluid" variant for fields flush against toolbars/grid cells (external)} × an appearance axis some systems expose (outline / underline / filled — Material's and Fluent's split). **The practice default is a single bordered (outline) style at three sizes**; filled and underline are theming choices, not API variants (both agents recommend limiting container variation and bulletproofing runtime states across sizes instead).
+
+**What fills the outline, and what the border must clear (the owner's decision, December 2026).** The practice's default field fill is **transparent**, and the border is the field boundary. That border must clear WCAG 1.4.11's 3:1 non-text contrast against the **darkest ground the field is permitted to sit on**, not only the default page. Hover is a translucent wash over the field, not a solid fill swap. Disabled stays exempt, because 1.4.11 exempts inactive controls: a solid disabled fill (Prism3's choice) and an alpha or opacity treatment (most of the field) are both permitted. This is the owner's decision on KB issue #38 (December 2026), adopting the rule the Prism3 engine shipped (prism3 #1341, #1342, PR #1452). It is our position, not field consensus.
+
+**Why transparent, and why the darkest ground.** A page-coloured opaque fill looks identical to a transparent one on the default page and breaks everywhere else. On a tinted, inverse or brand ground it paints a white box off the register of the surface around it, and the systems that keep an opaque fill re-skin the field per ground to avoid that: Carbon pairs a field token and a border token per layer, and Cloudscape re-skins the input in its top navigation. A transparent fill takes on whatever the field sits on, so the border carries the whole boundary, and W3C's Understanding document for 1.4.11 names the external background as the adjacent colour for a bordered input. The ground is what the border is measured against, so the rule names the worst ground the field is allowed on. The field's own numbers show why the margin matters. The systems that clear 3:1 with a mid-grey border measure 3.2–3.5:1 against white (Atlassian 3.24, Cloudscape 3.34, Polaris 3.45) and drop toward 3.0 on an off-white ground (Polaris 3.06 on its own #f1f1f1 page, Carbon 3.02 against its field). One step darker and they fail. None of the thirteen systems surveyed publishes a worst-case-ground rule; Carbon's per-layer pairs come closest. Ours is stricter than any of them.
+
+**The field split** (thirteen systems, read from shipped tokens and component source, `_research/_inbound/2026-12-06-form-field-fill/`):
+
+- **Border around a page-coloured fill: 9.** Fluent 2, Atlassian, Polaris, Primer, Spectrum 2, GOV.UK, USWDS, Cloudscape and Radix. GOV.UK and USWDS declare no background, so they render the browser's default field colour (inferred from source); Radix fills at 85% white.
+- **Filled container: 2.** Material 3 (filled is the Compose default; the web docs list filled and outlined as peers) and Carbon.
+- **Transparent fill: 1.** shadcn/ui, whose border sits at 1.26:1 against white.
+- **No boundary: Apple.** UIKit's default text field draws none and relies on placement in a list or form.
+- **Underline: none** as a default.
+
+Four of the thirteen sit below 3:1 at rest with no stated alternative cue: Primer (1.43:1), Spectrum 2 (1.40), shadcn (1.26) and Radix (1.57). "Everyone uses a light border" is not evidence that the light border passes. The pairing we adopt, a transparent fill with a guaranteed 3:1 border, is one no system in the set ships; shadcn has the fill and not the border.
+
+**The usability evidence is narrower than it is usually quoted.** Material's iOS documentation records that Google's research found the outlined and filled styles "perform the best by a large margin", and that the underline style "tested poorly in Material Research's user testing" (Material Components for iOS, TextFields README, v69.0.0). That supports an enclosed field over an underline. It does not separate filled from outlined, and it did not test a transparent fill against a white one, so it neither supports nor counts against this decision. The Google Design write-up of the underlying studies has not been captured (the run could not fetch it), so its participant numbers stay out of this brief until it is.
+
+**The recorded alternative, not the default.** Where a full 3:1 border reads too heavy for a brand, other systems already ship a lighter shape: a light outline with a 3:1 bottom edge carrying the boundary. Fluent 2's outline runs 1.53:1 on three sides and 6.19:1 on the bottom; Carbon's forthcoming v12 field (behind a release flag) pairs a light outline with a strong bottom edge; Material's filled field takes its boundary from the indicator line, not the fill. It meets 1.4.11 on one edge. We record it as the option for a specific brand, with the bottom edge held to the same darkest-ground rule. The default stays the full border.
 
 A frontier note: Carbon ships an **"AI Presence"** variant — a gradient + AI iconography signalling that content was AI-generated or that the field prompts an agent, doubling as an explainability-popover trigger (external). This is a single-system frontier pattern, not a practice default; we flag it as a signal for the four-layer AI stack (see 15-ai-in-ds and GLOSSARY) rather than adopting it, and revisit if it spreads.
 
@@ -127,7 +145,8 @@ The theory is in 14-accessibility, 17-accessibility-annotation-contract, and 28-
 - **The character counter is the hardest a11y problem in the component.** A naive live-updating count machine-guns the screen reader on every keystroke ("100 remaining… 99… 98…"), rendering the field unusable (external). The established fix (GOV.UK and USWDS field research): the *visual* counter updates instantly but is `aria-hidden="true"`; a *separate* visually-hidden node with `aria-live="polite"` announces the count only when the user pauses typing (external). This bifurcated pattern is the practice default for any counted field.
 - **Required.** Set `required`/`aria-required`; don't rely on the asterisk alone — it is a visual-only cue unless the label text or `aria-required` carries it (both agents).
 - **Error timing.** Validate on blur, re-validate on input *after* the first error, announce politely, move focus to the first invalid field on submit, and surface an error summary for long forms (Claude; see 28).
-- **High Contrast Mode.** In Windows HCM the field must adopt system colours — border matching button-text colour at rest, switching to button-border colour on hover/focus (external — Spectrum). Carbon enforces a 3:1 non-text contrast for the field boundary itself so the hit area is identifiable before focus (external).
+- **High Contrast Mode.** In Windows HCM the field must adopt system colours — border matching button-text colour at rest, switching to button-border colour on hover/focus (external — Spectrum). Carbon enforces a 3:1 non-text contrast for the field boundary itself so the hit area is identifiable before focus (external); it measures that 3:1 against the field it bounds, and clears it by 0.02 (`_research/_inbound/2026-12-06-form-field-fill/`).
+- **Boundary contrast against the darkest permitted ground.** With the practice's transparent fill the border is the boundary, so it clears 3:1 (1.4.11) against the darkest ground the field may sit on, not only the page; disabled is exempt (§4, the owner's decision, December 2026).
 - **Target size.** The input and any interactive affix (reveal / clear) meet the target-size minimum (SC 2.5.8), and those affixes carry accessible names (both agents).
 - **WCAG SCs the field participates in:** 1.3.5 Identify Input Purpose, 1.3.1 Info and Relationships, 3.3.1 Error Identification, 3.3.2 Labels or Instructions, 3.3.3 Error Suggestion, 1.4.3 Contrast, 1.4.11 / 2.4.13 (focus and boundary contrast), 4.1.2 Name/Role/Value, 2.5.8 Target Size, and — for login/checkout fields specifically — 3.3.7 Redundant Entry and 3.3.8 Accessible Authentication (WCAG 2.2) (Claude; external supplied 1.3.1/1.4.3/3.3.1/3.3.2/4.1.2 and missed the 1.3.5 and 2.2-auth set).
 
@@ -195,7 +214,8 @@ Field-leader systems, conservative version dates (the external pass supplied mor
 
 - Shopify Polaris — `TextField` (bundled label/helpText/error, prefix/suffix, clearable); the (unverified) Web Components split into `<s-text-field>`/`<s-number-field>`/`<s-email-field>` (Polaris, 2025).
 - Adobe Spectrum / React Aria — `TextField`, `NumberField`, `SearchField`, the composed `Field` model, native Constraint Validation integration, React 19 `action`/`FormData` support, High Contrast Mode behaviour (Spectrum, 2024–2025).
-- Google Material 3 — filled / outlined text fields, floating-label motion (Material 3, 2024).
+- Google Material 3 — filled / outlined text fields, floating-label motion (Material 3, 2024); the outlined-and-filled-beat-underline research finding (Material Components for iOS, TextFields README, v69.0.0).
+- Field fill and boundary contrast across thirteen systems — shipped tokens and component source, contrast ratios computed from the published hex values (`_research/_inbound/2026-12-06-form-field-fill/`, December 2026).
 - IBM Carbon — `TextInput`, size px mapping (32/40/48), fluid variant, warning state, locale-aware `NumberInput`, 3:1 boundary contrast, AI-presence variant (Carbon, 2024–2026).
 - GitHub Primer — `TextInput` / `FormControl`, Context-driven `aria-describedby` stitching, `leadingVisual`/`trailingVisual` vs. `TextInput.Action`, `loading`/`loaderPosition`, `layout="horizontal"`, `forwardRef` to input (Primer, 2024–2025).
 - Atlassian Design System — `Textfield` / `Field`, `InlineEditableTextfield` (Atlassian, 2024).
@@ -314,14 +334,19 @@ states:
   optional: [warning]            # contested; many systems fold into helper/error
   notes:
     read-only-vs-disabled: "readOnly submits + is copyable + passes contrast; disabled does none and is silent to AT"
+    hover: "translucent wash over the field (low-alpha overlay), not a solid fill swap"
+    disabled-fill: "exempt from 1.4.11; solid or alpha both permitted"
 variants:
   size: [small, medium, large]
   density: [comfortable, compact, fluid]
   style: [outline]               # default; filled/underline are theming, not API
+  fill: transparent              # owner decision, Dec 2026 (KB #38); the border is the boundary
+  recorded-alternative: "light outline + 3:1 bottom edge (Fluent 2, Carbon v12, Material filled); not the default"
   frontier: [ai-presence]        # Carbon-only; not a practice default
 accessibility:
   wcag-criteria: ["1.3.5", "1.3.1", "3.3.1", "3.3.2", "3.3.3", "1.4.3", "1.4.11", "2.4.13", "4.1.2", "2.5.8", "3.3.7", "3.3.8"]
   label-association: "native <label for>/wrapping; placeholder is NOT a label"
+  boundary-contrast: "border >=3:1 (1.4.11) against the DARKEST permitted ground, not only the page; disabled exempt"
   aria-attributes:
     - aria-invalid        # on error
     - aria-describedby    # helper + error ids, auto-stitched
@@ -365,8 +390,10 @@ notes:
   unverified:
     - polaris-web-components-migration (needs _source-text backing; shared with button brief)
     - external-supplied precise version numbers
+    - google-design-field-study-participant-numbers (article not captured; kept out of the prose)
+    - m3-material-io-guideline-wording (pages unreadable to the run)
 ```
 
 ---
 
-*Provenance: dual-agent research run, `_research/_inbound/2026-06-14-component-text-field/` (14 June 2026). Both agents converged on the spine — the monolithic-vs-composite encapsulation tension resolving to a hybrid (bundled props + composed slots), placeholder-is-not-a-label, the static top-label default, read-only ≠ disabled as the component's live edge, the decorative-adornment vs. interactive-action slot split, the `aria-describedby` helper+error chain auto-wired via generated ids, the GOV.UK/USWDS polite-live-region character counter, first-class `clearable` with focus return, `NumberField` as a genuinely separate component, `TextField` as the naming default, logical-property RTL with no-fixed-width expansion and locale-aware number parsing, the ~100–150ms reduce-motion transition contract, and a real `<input name>` for Server-Actions/FormData. The practice's graduated typed-family split (NumberField/SearchField/PasswordField separate; email/url/tel as `type`+attributes) is the chosen middle between the external pass's argued full deprecation of the `type` multiplexer and a single polymorphic component. External-agent contributions: the Carbon size px mapping / fluid / warning / AI-presence variants, the Fluent `contentBefore`/`contentAfter` slot polymorphism, the Primer Context-driven id-stitching and `forwardRef`-to-input trap, the native-attribute pass-through vs. strict-ARIA divergence, the Windows High Contrast behaviour, the Atlassian inline-edit pattern, the Apple-HIG minimise-text-entry guidance, and the (unverified) Polaris Web Components migration. Claude-pass contributions: the text-field-vs-combobox boundary as the key adjacency trap, `autocomplete` as the SC 1.3.5 obligation and the WCAG 2.2 auth SCs (3.3.7/3.3.8) — both omitted by the external pass's criteria list, the validation-timing framework, the controlled/uncontrolled React traps, `dir="auto"` for content-vs-UI direction and the IME-composition validation guard, and the autofill-styling note. Version numbers are held conservatively per §14; the Polaris Web Components migration and external-supplied precise version numbers are flagged unverified pending `_source-text/` backing. The §15 schema is free-form per the catalogue design spec and will be formalised after ~5 briefs.*
+*Provenance: dual-agent research run, `_research/_inbound/2026-06-14-component-text-field/` (14 June 2026). Both agents converged on the spine — the monolithic-vs-composite encapsulation tension resolving to a hybrid (bundled props + composed slots), placeholder-is-not-a-label, the static top-label default, read-only ≠ disabled as the component's live edge, the decorative-adornment vs. interactive-action slot split, the `aria-describedby` helper+error chain auto-wired via generated ids, the GOV.UK/USWDS polite-live-region character counter, first-class `clearable` with focus return, `NumberField` as a genuinely separate component, `TextField` as the naming default, logical-property RTL with no-fixed-width expansion and locale-aware number parsing, the ~100–150ms reduce-motion transition contract, and a real `<input name>` for Server-Actions/FormData. The practice's graduated typed-family split (NumberField/SearchField/PasswordField separate; email/url/tel as `type`+attributes) is the chosen middle between the external pass's argued full deprecation of the `type` multiplexer and a single polymorphic component. External-agent contributions: the Carbon size px mapping / fluid / warning / AI-presence variants, the Fluent `contentBefore`/`contentAfter` slot polymorphism, the Primer Context-driven id-stitching and `forwardRef`-to-input trap, the native-attribute pass-through vs. strict-ARIA divergence, the Windows High Contrast behaviour, the Atlassian inline-edit pattern, the Apple-HIG minimise-text-entry guidance, and the (unverified) Polaris Web Components migration. Claude-pass contributions: the text-field-vs-combobox boundary as the key adjacency trap, `autocomplete` as the SC 1.3.5 obligation and the WCAG 2.2 auth SCs (3.3.7/3.3.8) — both omitted by the external pass's criteria list, the validation-timing framework, the controlled/uncontrolled React traps, `dir="auto"` for content-vs-UI direction and the IME-composition validation guard, and the autofill-styling note. Version numbers are held conservatively per §14; the Polaris Web Components migration and external-supplied precise version numbers are flagged unverified pending `_source-text/` backing. The §15 schema is free-form per the catalogue design spec and will be formalised after ~5 briefs. **December 2026 amendment:** §4 states the default fill (transparent), the boundary rule (border ≥3:1 against the darkest permitted ground), the hover wash and the disabled exemption, on the owner's decision for KB issue #38, with the field split from a single-agent thirteen-system scan (`_research/_inbound/2026-12-06-form-field-fill/`, 6 December 2026).*
