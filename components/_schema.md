@@ -4,7 +4,7 @@ type: schema
 title: Component Brief §15 Schema
 description: The locked shape for the agent-consumable schema embedded as section 15 of every component brief. Formalised after the first six briefs (Button, Text Field, Textarea, Divider, Icon, Select) once the free-form shape had stabilised through real use. Keys and ordering are locked; values stay free-form prose. The practice's opinionated default `.ai.json` projection of a component brief.
 tags: [components, schema]
-timestamp: 2026-07-06
+timestamp: 2026-12-06
 ---
 
 # Component Brief §15 Schema
@@ -27,15 +27,17 @@ The keys mirror the prose spine, so the schema reads as a clean projection of it
 2. **`description`** — ALWAYS. One-paragraph "what it is / what it isn't / the boundaries it holds." (≈ §1 framing.)
 3. **`anatomy`** — SCALES. Structural/geometric model where it carries weight (e.g. Icon's grid/stroke/optical metrics). (≈ §2.)
 4. **`api`** — ALWAYS. The prop surface. May open with `inherits:` (the substrate it stands on — see below), `delivery`/`data-model`, then `props:` (each: `name`, `type`, `default`, `required`, `deprecated?`, `description`). (≈ §3.)
-5. **`states`** — ALWAYS. `runtime:` (list); may carry `inherits:` and a component-specific list; `[]` for non-interactive primitives. (≈ §4.)
-6. **`variants`** — ALWAYS. `size` plus the component's intentional axes. (≈ §4.)
-7. **`accessibility`** — ALWAYS. `wcag-criteria` (list), `aria-attributes`, `keyboard-model`, `focus-behavior`; may carry `inherits:`. (≈ §6.)
-8. **`content`** — ALWAYS. `label-pattern`, `error-pattern`, `empty-pattern`, plus component-specific patterns. (≈ §7.)
-9. **`motion`** — SCALES. `enter`/`exit`, `reduce-motion`, platform notes. Omit for static primitives. (≈ §8.)
-10. **`i18n`** — SCALES. `rtl`, locale concerns; may carry `inherits:`. (≈ §9.)
-11. **`implementation`** — SCALES. Delivery, framework gotchas, the headless-vs-opinionated substrate. (≈ §11.)
-12. **`composition`** — ALWAYS. `composes-with`, `alternative-to`, `supersedes`, `superseded-by` (each a list, or `null`). (≈ §12.)
-13. **`notes`** — ALWAYS. `contested:` (list — the live decisions); optional `unverified:` (claims lacking `_source-text/` backing), `evolution`, `trap`, `emerging`, `inherited`. (≈ §13.)
+5. **`slots`** — SCALES. Added December 2026 for composed components (See 36-composition-tiers-and-sections). One entry per named slot: `name`; `allowed` (an allow-list of catalogue ids — the slot's permitted fillers, failing closed); `min` / `max` (the count — repeating-item slots default to `min: 1`); `repeat` (whether it holds repeating items); and a `default-content` note. **Default content is an example, not part of the contract** — no consumer may depend on it (Curtis, *Component Examples as Data*, May 2026, `_source-text/ext-curtis-component-examples-as-data.txt`). Record the Figma projection where it differs: since slots went GA on 10 Jun 2026, Figma carries preferred instances and min/max layer counts natively, but they warn rather than block, so the contract stays the source of truth (`_source-text/ext-figma-slots-ga-changelog.txt`). Omit for components with no slot that accepts other catalogue components; a plain text or icon content prop is `api`, not a slot. (≈ §2 + §3.)
+6. **`subcomponents`** — SCALES. The named parts a composed component ships as their own exports or documented children (`Card.Header`, `Tabs.Tab`, a date picker's field and calendar), each marked **configuration** (set through the parent's props) or **composable** (placed by the consumer), with the constraints the parent imposes on them — quantities, pairings, ordering. Name the subcomponent; if it is briefed in its own right, reference its slug rather than re-deriving it. (≈ §2.)
+7. **`states`** — ALWAYS. `runtime:` (list); may carry `inherits:` and a component-specific list; `[]` for non-interactive primitives. (≈ §4.)
+8. **`variants`** — ALWAYS. `size` plus the component's intentional axes. (≈ §4.)
+9. **`accessibility`** — ALWAYS. `wcag-criteria` (list), `aria-attributes`, `keyboard-model`, `focus-behavior`; may carry `inherits:`. (≈ §6.)
+10. **`content`** — ALWAYS. `label-pattern`, `error-pattern`, `empty-pattern`, plus component-specific patterns. (≈ §7.)
+11. **`motion`** — SCALES. `enter`/`exit`, `reduce-motion`, platform notes. Omit for static primitives. (≈ §8.)
+12. **`i18n`** — SCALES. `rtl`, locale concerns; may carry `inherits:`. (≈ §9.)
+13. **`implementation`** — SCALES. Delivery, framework gotchas, the headless-vs-opinionated substrate. (≈ §11.)
+14. **`composition`** — ALWAYS. `composes-with`, `alternative-to`, `supersedes`, `superseded-by` (each a list, or `null`). (≈ §12.)
+15. **`notes`** — ALWAYS. `contested:` (list — the live decisions); optional `unverified:` (claims lacking `_source-text/` backing), `evolution`, `trap`, `emerging`, `inherited`. (≈ §13.)
 
 ---
 
@@ -48,6 +50,6 @@ The keys mirror the prose spine, so the schema reads as a clean projection of it
 
 ## Conformance
 
-All six launch briefs conform to this shape (retrofitted at formalisation). New briefs adopt it from the start. When a genuinely new key proves necessary across multiple components, add it here first (with an ALWAYS/SCALES designation and a spine mapping), then use it — the schema is itself versioned discipline, not an ad-hoc accretion.
+All six launch briefs conform to this shape (retrofitted at formalisation). New briefs adopt it from the start. When a genuinely new key proves necessary across multiple components, add it here first (with an ALWAYS/SCALES designation and a spine mapping), then use it — the schema is itself versioned discipline, not an ad-hoc accretion. **`slots` and `subcomponents` were added this way in December 2026**, both SCALES, from the blocks-and-tiers promotion: the composed tier (button group, card, date picker, carousel, tabs, avatar group) needed a place to state a slot's allowed fillers and count, which `api` and `composition` could not hold without prose. Existing briefs are not retrofitted in one pass; a brief adopts the keys when it is next revised, and new composed-component briefs carry them from the start. The tier definitions and the slot clause's grounding are in 36-composition-tiers-and-sections. Curtis's *Subcomponents* (2022) is the field source for the configuration-versus-composable split, read from snippets only and so unverified.
 
 A note on strictness: should the catalogue later need machine-validation, this file is where a typed schema (enums, required flags, controlled vocabularies) would be specified. That tightening is deferred deliberately — the current value is a consistent, readable shape across the catalogue, not a validator.

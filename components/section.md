@@ -8,7 +8,7 @@ category: Layout
 status: stable
 aliases: [Container, Region, PageLayout, Layout.Section, Panel, ContentBlock, Band]
 last-audited: 2026-06-16
-timestamp: 2026-06-16
+timestamp: 2026-12-06
 ---
 
 # Section
@@ -62,7 +62,7 @@ The recurring systemic failure is **over-application of `<section>`** — equati
 - **A major navigable region with a thematic shift and a distinct heading (a screen-reader user would want to jump to it — "Billing history", "Security settings")?** → **Section** (named, `role=region`).
 - **Just a layout wrapper for spacing/alignment/background?** → **Box/`<div>`**. Don't use `<section>` to apply padding or a background token (see box).
 - **vs the specific landmarks** — `<main>` (one per page), `<nav>` (→ see side-navigation), `<aside>` (complementary), `<header>`/`<footer>` (banner/contentinfo): `<section>`/`region` is the *generic* labelled landmark for anything that isn't one of those.
-- **The don't-over-landmark rule (the load-bearing one):** every named Section is appended to the landmark navigation list. A marketing page with twelve product benefits each wrapped in a named `<section>` creates **twelve landmarks** — severe landmark noise. The correct structure is **one** named `<section>` ("Product benefits") containing a **Grid of twelve generic `<div>`s/Cards**. (The inverse over-semantic trap, cf. Divider's decorative-by-default and Banner's static-vs-dynamic role.)
+- **The don't-over-landmark rule (the load-bearing one):** every named Section is appended to the landmark navigation list. A marketing page with twelve product benefits each wrapped in a named `<section>` creates **twelve landmarks** — severe landmark noise. The correct structure is **one** named `<section>` ("Product benefits") containing a **Grid of twelve generic `<div>`s/Cards**. (The inverse over-semantic trap, cf. Divider's decorative-by-default and Banner's static-vs-dynamic role.) **A page assembled by picking page sections produces the twelve-landmark page by construction**, so the rule is enforced one tier up as well: the section contract's landmark and heading clause makes each section's band declare whether it is a named region or a generic container, with its fillers generic inside it (See `sections/_schema.md` and 36-composition-tiers-and-sections).
 - **The visual-band / semantics decoupling** — when a full-bleed band visually alternates content but is *not* a thematic shift, render it `as="div"`: decouple the visual band from the landmark weight (§11).
 - **The heading-level discipline** — every Section heading at the right level (h2 → h3, no skips); nesting deepens the level. Use the heading-level context so this is automatic (§11).
 

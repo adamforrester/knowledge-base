@@ -8,7 +8,7 @@ category: Layout
 status: stable
 aliases: [Tile, Panel, Well, Surface, ClickableTile, SelectableTile, ExpandableTile, CardView]
 last-audited: 2026-06-16
-timestamp: 2026-06-16
+timestamp: 2026-12-06
 ---
 
 # Card
@@ -121,7 +121,7 @@ Card has **no implicit role by default** — a generic container (inherits Box's
 - **Composes (the Foundations cluster — the convergence):** **Avatar** (the author — see avatar), **Badge** (a status — see badge), **Tag** (categories — see tag), **Skeleton** (the loading card — see skeleton), **Button** (footer actions — see button), **Heading/Text** (title/body), **Image/Media** (the cover). The brief where the Foundations work pays off.
 - **The cell of:** a **Grid** gallery (the auto-grid RAM pattern; equal-height via subgrid — see grid).
 - **Relates to (interactivity):** **Link** (the stretched-link is a block-link — see link) and **Button** (the link-vs-button-on-a-card decision — see button).
-- **Boundary with:** **Dialog/Popover** (overlay surfaces — same elevation vocabulary, different layer; Card is in-flow — see dialog, popover), **Section** (a semantic region, not a visual surface — not yet briefed), and a **list/table row** (dense comparable records — see table; the responsive stacked-table row is a Card).
+- **Boundary with:** **Dialog/Popover** (overlay surfaces — same elevation vocabulary, different layer; Card is in-flow — see dialog, popover), **Section** (a semantic region, not a visual surface — not yet briefed), and a **list/table row** (dense comparable records — see table; the responsive stacked-table row is a Card). A **card grid** — a repeating collection of cards with a heading and an action, Carbon for IBM.com's Card group or EDS's Cards block — is a page **section**, not a Card variant; domain cards (product, promo, metric) stay Cards with a content model (See 36-composition-tiers-and-sections).
 - **Alias:** IBM Carbon's **Tile** (the same component, split by interactivity); React Aria's **CardView** (the selectable-collection form).
 
 (The first styled surface — where Box's neutrality ends and the Foundations cluster meets Layout. It stands on Box (the surface) + Stack (the body), composes Avatar/Badge/Tag/Skeleton/Button/Text/Media, and is the cell of a Grid gallery. See box/stack for the substrate, avatar/badge/tag/skeleton/button for the composed contents, grid for the gallery + subgrid equal-height, link for the stretched-link, dialog/popover for the overlay-surface boundary, section for the semantic-region boundary. 03-component-library; 29 for the docs template.)

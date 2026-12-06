@@ -4,7 +4,7 @@ type: schema
 title: Pattern Brief Schema
 description: The flexible spine for a pattern brief — the patterns-layer counterpart to the component catalogue's locked §15 schema. A pattern is an opinionated, goal-contextual composition of components solving a problem, so the spine encodes the PROBLEM, the COMPOSITION (typed references into the component catalogue), and the DECISION RULES (machine-resolvable where they can be) — not a thing's props. Unlike the component spine (keys locked, values prose), the pattern spine is a RECOMMENDED spine that bends to the pattern's tier — Composition, Flow, or Layout & Shell — and carries a GOAL facet (the GOV.UK-style user intent) for task-based lookup. A small ALWAYS core plus tier-conditional SCALES sections. Sets the convention for the patterns layer the way components/_schema.md set it for the catalogue.
 tags: [patterns, schema]
-timestamp: 2026-06-18
+timestamp: 2026-12-06
 ---
 
 # Pattern Brief Schema
@@ -27,6 +27,8 @@ A pattern is reached for when a problem recurs across an engagement but the answ
 - **is goal-contextual** (it carries an opinion about *what the user is trying to do* — captured in its `goal` facet — where a component is intentionally goal-neutral).
 
 **Importability is a signal, not the test.** Modern systems routinely *do* ship a pattern packaged as a macro-component — Ant Design's `ProForm`/`ProTable`, a `<Wizard>`, a shipped `AppShell`, a command palette. That does not demote the pattern to a component; the **pattern brief documents the decisions, orchestration, and goal regardless of whether one instantiation happens to ship as code**. The discriminator is opinionation, not packaging.
+
+**The pattern-vs-section boundary.** A page region keyed to **page role** rather than a user goal — a hero, a feature band, a product grid — is a **section**, not a pattern, and lives in its own layer (See `sections/_schema.md`; the owner's decision of 2026-12-06, issue #10). A hero resolves no user goal, and its contract — regions with counts, a layout-option enum, presets, a content model — has no keys here. Where a pattern is realised *as* a section (newsletter signup realised by an email-capture section), the pattern names the section in `realised-by` and owns the goal, the copy and the lintable rules; the section owns the regions and layout. (See 36-composition-tiers-and-sections.)
 
 **The already-briefed-as-component guard.** Where the catalogue already briefs something as a component (Empty State, Table, the Search *field*), the *pattern* is the **orchestration around it**, never a re-brief: the pattern is "empty/loading/error state orchestration across a view," "the sortable/filterable/paginated data-grid experience," "the search experience (typeahead + results + scope + no-results)" — not the surface the component already owns. When a candidate has a stable, goal-agnostic prop surface and nothing to orchestrate, it's a component; promote it to `components/`.
 
@@ -77,6 +79,8 @@ Like the component briefs, every pattern ends with a fenced YAML block — the s
 - **`problem`** — the one-line problem statement + when-it-applies / when-it-doesn't.
 - **`composition`** — the **typed, resolvable** component references (`requires: [form, table, ...]`, ids that map to `components/<slug>.md`) + how they assemble. The pattern's defining field; an agent fetches the named components' own schemas before generating, so the ids must be real catalogue slugs.
 - **`decision_rules`** — the resolved forks, **machine-resolvable wherever the rule genuinely has a threshold**: prefer `{ if, use }` form (`{ if: "options <= 4", use: "radio-group" }`, `{ if: "options > 4", use: "select" }`) over interpretive prose, so an agent can execute the choice without a judgement leap. Keep prose only for genuinely "it depends" axes that cannot be reduced to a condition. The pattern's value lives here.
+- **`rules`** — the pattern's rules, **split in two** (added December 2026; See 36-composition-tiers-and-sections). **`lintable`** rules can be checked against a rendered instance — "the error summary precedes the first field and receives focus on submit", "never more than one primary action", the declared step order. They are the pattern's contract proper, and each names how it is checked. **`judgement`** rules cannot — "ask only for what you need" — and are the pattern's guidance. The split is Curtis's verifiability test applied to patterns: a contract arbitrates, a description informs (`_source-text/ext-curtis-contracts-and-schemas.txt`). Keep the lintable list honest: **if a pattern's rules can be machine-verified beyond "the examples validate against the component contracts and the declared order holds", the thing is probably a section or a composed component filed in the wrong layer.** `decision_rules` that resolve to a condition are lintable by construction.
+- **`realised-by`** — SCALES (expected wherever an instantiation exists; added December 2026). The composed components, sections or templates that instantiate the pattern, by id — catalogue slugs in `components/`, section slugs in `sections/`, or a template name. A pattern sits **beside** the size ladder of component → section → template rather than on it, and can be realised at any scale: GOV.UK's Dates pattern is realised by a component choice, a sign-in pattern by a Form composition, an auth section and a sign-in template. This key is what keeps a pattern machine-addressable without forcing it onto a rung. Distinct from `composition.requires`, which lists the components the pattern assembles; `realised-by` lists the artefacts that ship it whole.
 - **`flow`** — SCALES. The step/state sequence (`flow` tier).
 - **`layout`** — SCALES. The regional skeleton (`layout-and-shell` tier).
 - **`accessibility_orchestration`** — the cross-component focus/landmark/live-region contract the pattern owns.
@@ -84,10 +88,10 @@ Like the component briefs, every pattern ends with a fenced YAML block — the s
 - **`variants`** — SCALES. Including responsive transforms.
 - **`anti_patterns`** — the recurring traps.
 - **`reference_instantiations`** — SCALES. The "go look at this live" pointers (system + where).
-- **`relations`** — `composes` (components), `relates-to` / `composed-of` (patterns), `boundary` (the pattern-vs-component line this pattern holds).
+- **`relations`** — `composes` (components), `relates-to` / `composed-of` (patterns), `boundary` (the pattern-vs-component line this pattern holds, and the pattern-vs-section line where a section realises it).
 - **`notes`** — `contested`, `unverified` (the standing home for unbacked claims — same discipline as the catalogue), `secondary-tier`.
 
-Values stay free-form prose **except `decision_rules` and `requires`, which lean structured** for agent execution. The discipline is structural consistency within the flexibility, not a rigid type system — but the machine-resolvable fields are where the patterns layer earns its MCP keep.
+Values stay free-form prose **except `decision_rules`, `rules.lintable`, `requires` and `realised-by`, which lean structured** for agent execution. The discipline is structural consistency within the flexibility, not a rigid type system — but the machine-resolvable fields are where the patterns layer earns its MCP keep.
 
 ---
 
