@@ -2,7 +2,7 @@ Source: https://baymard.com/research-articles/ecommerce-navigation-best-practice
 Title: Homepage and Category Navigation UX 2026: 10 Pitfalls and Best Practices (64% of Sites Have Mediocre-to-Poor Performance)
 Author: Edward Scott, Research Lead
 Publisher: Baymard Institute (e-commerce usability research)
-Published: 2024-08-06 (datePublished in page metadata); updated 2026-10-13 (dateModified in page metadata, also shown on the page as "Last updated")
+Published: 2024-08-06 (datePublished in page metadata); updated 2026-10-13 (dateModified in page metadata, also shown on the page as "Updated Oct 13, 2026")
 Captured: 2026-12-06 via curl (HTTP 200), text extracted from the page HTML; PARTIAL. Only section 4 of the ten pitfalls is captured below, verbatim, with images replaced by their alt text. The other nine sections and the article's introduction were not captured.
 
 The figure, verbatim (last sentence of section 4):
