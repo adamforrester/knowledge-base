@@ -394,6 +394,14 @@ Inline cross-references added from 10's new sections to 03 / 04 / 13 / 17 / 24 /
 - **Also unresolved.** The lane is unrun: no engagement has produced a number, so there are no thresholds for any of its metrics. It measures one model family. Whether either matters less than the three dimensions above is itself undecided.
 - **Status:** open. Connects to §1.12 (AI-readiness as commercial default), §3.5 (the same, as a POV gap) and §5.13 (DS for AI-native products).
 
+### 1.44 A form field's default fill and the ground its boundary is measured against — CLOSED
+
+- **The gap (intake 2026-12-06, KB issue #38, from prism3).** `components/text-field.md` set an outline default and never said what fills the outline: a page-coloured fill or a transparent one. It cited Carbon's 3:1 field boundary as an external note and said nothing on which ground the 3:1 is measured against, whether hover is a wash or a solid swap, or what disabled does. The Prism3 engine had already shipped an answer (prism3 #1341, #1342, PR #1452): a transparent default fill, a border that clears 3:1 against the darkest permitted ground, a translucent hover and an exempt disabled fill.
+- **The evidence.** A single-agent scan of thirteen systems' shipped tokens and component source, run 2026-12-06 and cited in components/text-field §4. Nine ship a border around a page-coloured fill, two ship a filled container (Material 3, Carbon), one ships a transparent fill (shadcn/ui, with a 1.26:1 border) and Apple's UIKit default draws no boundary. Four sit below 3:1 at rest (Primer, Spectrum 2, shadcn, Radix). None publishes a worst-case-ground rule.
+- **Closed by components/text-field §4, §6 and §15**, on the owner's decision of 2026-12-06 adopting Prism3's rule: transparent default fill; the border is the boundary and clears 1.4.11's 3:1 against the darkest ground the field may sit on; hover is a translucent wash; disabled stays exempt. The brief marks it as our position, not field consensus. The lighter shape the field already ships (a light outline with a 3:1 bottom edge: Fluent 2, Carbon v12, Material filled) is recorded there as an alternative, not the default. Textarea, Select, Combobox and Date Picker inherit the field state set from Text Field and needed no change.
+- **Still open, deliberately.** Nothing compares a transparent fill with a white one for usability; the one primary finding (Material's, via its iOS README) separates enclosed fields from underlines only. The Google Design write-up of those studies and the m3.material.io guideline wording are uncaptured, so neither is quoted.
+- Connects to 14 (non-text contrast) and 31-color-systems (surface context: the tinted and inverse grounds the rule is written for).
+
 ---
 
 ## 2. Temporal gaps
