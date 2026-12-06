@@ -1,0 +1,65 @@
+Source: https://developer.wordpress.org/themes/patterns/registering-patterns/
+Title: Registering Patterns (Theme Handbook, Patterns chapter)
+Publisher: WordPress.org Developer Resources
+Published: first published 30 April 2024; last updated 15 July 2024 (page footer)
+Captured: 2026-12-06 via curl (HTTP 200), text extracted from HTML. PARTIAL capture: the pattern file-header keys and the default pattern categories. PHP/markup code samples and the sections on PHP registration, conditional registration, unregistering patterns and registering/unregistering categories are omitted; omissions marked [...].
+
+----------------------------------------------------------------
+
+# Registering Patterns
+
+[...]
+
+## Registering patterns
+There are two methods for registering block patterns in WordPress:
+- By placing files with block markup in them into the /patterns folder in your theme.
+- By manually calling the register_block_pattern() function.
+The most straightforward route is the first. You’ll learn how to do both in the next sections, but this handbook will recommend using the /patterns folder except in some edge cases.
+### Using the /patterns directory to register patterns
+WordPress will recognize any pattern file placed in your theme’s /patterns folder, and it will automatically register it for you, provided that it has a valid pattern file header.
+A file header is PHP-commented code with a list of key + value pairs at the top of a file. WordPress parses this information to gather metadata. In this case, the metadata is used to register a block pattern.
+For pattern file headers, these are the keys that you can set:
+- Title: A human-readable title that can be translated.
+- Slug: A namespaced slug that is unique to your pattern in the form of namespace/pattern-name.
+- Categories: A comma-separated list of categories in which the pattern belongs.
+- Description: The long description of the registered pattern. Only shown to screen readers.
+- Viewport Width: The width of the <iframe> viewport when previewing the pattern (in pixels).
+- Inserter: Whether to show the pattern in the inserter. Defaults to true.
+- Keywords: A comma-separated list of keywords related to the pattern. Used when a user searches in the inserter.
+- Block Types: A comma-separated list of block types to associate the pattern with (e.g., core/cover, core/post-content).
+- Post Types: A comma-separated list of post types in which to limit the pattern (e.g., post, page). Defaults to all post types.
+- Template Types: A comma-separated list of template types the pattern fits with (e.g., home, single).
+For most patterns, you should at least add the Title, Slug, and Categories fields. Pattern files should look like this:
+
+[...]
+
+## Pattern categories
+WordPress has several block pattern categories that it registers by default:
+- featured
+- about
+- audio (added in WordPress 6.4)
+- banner
+- buttons
+- call-to-action
+- columns
+- contact
+- footer
+- gallery
+- header
+- media
+- portfolio
+- posts
+- query (use posts instead)
+- services
+- team
+- testimonials
+- text
+- video (added in WordPress 6.4)
+It’s generally best to use these default categories for your theme. This keeps a consistent UI that users will be accustomed to. But there are times when you may want to add your own categories or even remove those that are already registered.
+
+[...]
+
+First published
+April 30, 2024
+Last updated
+July 15, 2024

@@ -1,0 +1,95 @@
+Source: https://bradfrost.com/blog/post/the-design-system-ecosystem/
+Title: The Design System Ecosystem
+Author: Brad Frost
+Published: 21 September 2023
+Captured: 2026-12-06 via curl (HTTP 200), text extracted from HTML. PARTIAL capture: the opening, "Anatomy of a design system ecosystem" (the layer list and the asset-type list) and the full "Recipe layer (optional)" section, plus the opening of "Smart component layer (optional)". The core design system, technology-specific, product-layer and closing sections are omitted; omissions marked [...]. Diagrams are not captured; lines standing alone after a paragraph are image captions or pull quotes, kept as served. Code samples in the recipe section are kept as served.
+
+----------------------------------------------------------------
+
+The Design System Ecosystem
+21 September 2023
+Brad Frost
+The Design System Ecosystem
+What does a mature, end-to-end design system look like in a big, complex organization? What are all the moving pieces, and how do they hang together as a well-considered architecture? What's required and what's optional? Hold onto your butts, because we're going to go deep on this one.
+Let's start here: a design system's relationship to digital products can be boiled down like so:
+There's a design system. Products use the design system. The design system informs and influences the products, and in turn the products inform and influence what's in the design system.
+While this depiction is true, it ignores the complexities many organizations wrestle with day in and day out. Over the years, the digital product landscape has become vastly more complex, the responsibilities of design systems have grown substantially, tooling has evolved and matured, and processes & organizational structures for managing digital products have grown up.
+In order to account for this complex reality, it's important to paint a more nuanced picture of a design system ecosystem that can power an enterprise's portfolio of digital products. The design system ecosystem of a complex organization takes the form of a delicious-yet-dense layer cake. Call it a devil cake: the devil's in the details, and the devil can end up looking something more like this:
+And to really show it in all of its terrifying detail:
+Wow, that looks overwhelming huh!? Before you freak out, it's important to stress a few things.
+First of all, nearly all of these layers are optional and don't necessarily apply to every organization. Instead, this is a visualization of a complete, mature enterprise design system. It's informed by our work helping some of the world's largest companies successfully establish and evolve their design systems. We know companies start seeing value after implementing only a fraction of what’s shown here.
+Second, Gall's Law is extremely relevant here:
+A complex system that works is invariably found to have evolved from a simple system that worked. A complex system designed from scratch never works and cannot be patched up to make it work. You have to start over with a working simple system.
+Gall's Law
+All to say, it's critical for a design system architecture to be only as complex as it needs to be, and add additional layers or complexity only when real needs arise. Growing a design system is a gradual process. (And if it seems overwhelming, well, we’re happy to help. Get in touch to hire us to help plan, build, or evolve your design system.)
+In this article we'll get down to the gory details of what makes up a successful, sophisticated, and mature design system ecosystem. We'll break down what the capital-E Enterprise folks call the "end-to-end experience" for deploying user interfaces at scale. This is tricky, nuanced work, but that's the nature of the beast for digital organizations managing several/dozens/hundreds/thousands of products and people.
+Alright, let's dive in!
+
+## Anatomy of a design system ecosystem
+We're going to detail this diagram, which describes the various UI assets and the relationships between them. While the diagram looks intimidating, the crux of the ecosystem can be broken down like so:
+- 
+Core design system layer - which contains the common, organization-wide UI building blocks for both design and development.
+- 
+Optional technology-specific layer - which contains framework-specific and native implementations of those common UI components.
+- 
+Optional recipe layer - which contains composed UI components to be used consistently across specific contexts (like a product or product family), but aren't reusable across the entire organization.
+- 
+Optional smart components layer - which contains UI components wrapped in logic, functionality, or other smarts to make the integration of common components and services easier for product developers.
+- 
+Product layer - the actual websites and apps that we ship to customers (aka the whole reason we're doing all of this!)
+If those are the broad layers of a UI ecosystem, here's a breakdown of the types of assets that go into those layers:
+- 
+Design library - Figma team library or similar
+- 
+Design file - Figma project file or similar
+- 
+Code repository - the source code home - GitHub or similar
+- 
+Front-end workshop - a tool like Storybook to build, view, test, review and document coded UI components
+- 
+Code package - a code library packaged up and published (on npm or similar) in order to be consumed as a dependency by other applications.
+- 
+Reference website - Zeroheight or similar
+With all of that table setting out of the way, let's dig into the anatomy of the core design system!
+
+[...]
+
+## Recipe layer (optional)
+We often encounter design system teams who are frantically trying to keep up with every UI-related product decision happening across their organization. The (often small-and-scrappy) team runs from meeting to meeting, captures other product teams' UI needs in their already-crowded backlog, and then gets to work implementing those requests. This road leads to bottlenecks and burnout.
+There’s a better way. The design system doesn’t have to own, include, or oversee every bit of UI across a company's product landscape. It just needs to provide a core set of ingredients—and support/encourage teams to build recipes with those ingredients.
+When we introduce the concept of a recipe component layer to these frazzled teams, you can almost see the weight lift from their shoulders. The recipe layer serves as an important pressure release valve for the UI ecosystem. With recipes, product designers are able to own their product-specific UI components and work at a relatively fast pace, while design system designers carry on working on the core component ingredients at a slower, more considered pace.
+The recipe layer proves to be a really crucial layer in the ecosystem for many teams, and an essential layer for massive organizations managing many business units or sub-brands. This article by Robin Cannon explains why IBM's Carbon Design System team leaned into this concept of recipes:
+Business units needed extra capability to tailor how the design system was going to be consumed in their domain.
+Robin Cannon
+This layer provides individual business units, sub-brands, product families, or products with important agency and autonomy over their domain while still adhering to the standards defined by the core design system.
+What are recipes, exactly? As the name suggests, recipes combine ingredients to create UI experiences that are complex, delicious, nutritious. The design system's core components are the ingredients stocked in the pantry. Other product designers then take those ingredients to create product-specific compositions that meet their product needs.
+A design system's core component library might contain a card, button, button group, heading, text passage, badge, and key-value table.
+Out of those ingredients, different product teams can create their own compositions to be used consistently across their digital products. The e-commerce team can compose a product card recipe, the marketing team can compose a promo card recipe, and the analytics team can compose a customer data card recipe.
+A demonstration of product-level recipes: a product card recipe to be used on an e-commerce site's product listing page, a promo card recipe to used on a homepage or marketing experience, and a customer data card detailing customer info for use in an admin experience. All use the same underlying design system components but compose them to meet their needs.
+The cool thing is that the design system team can monitor these recipes and decide to "graduate" a recipe component into the core design system if it proves to be super successful. While not every recipe is a core design system candidate, it's cool that the recipe layer provides a little design system component incubator.
+#### Recipe design libraries
+Think of recipe design libraries as cookbooks. They are Figma libraries that contain product- or discipline-specific components and compositions. Recipe libraries subscribe to both the design system foundations and core UI component libraries. Designers working in these libraries create composite components out of core design system components that are meant to be used consistently across their product or product family, but may not be abstract enough or broadly used enough (yet?) to include in the core design system.
+Product design teams maintain and publish their own recipe libraries, and downstream product designers subscribe to them in order to use recipe components in individual product files.
+#### Recipe repositories
+Recipe code repositories contain the coded corollaries to the recipe Figma libraries. These repositories contain the source code for component compositions meant to be used consistently across a product or product family. A product's website header is a great example of a recipe: the specific header composition is reusable across one product family, but likely distinct from other headers in other product families:
+<site-header></site-header>
+Specific card recipes can be created so downstream developers don't have to assemble raw design system ingredients for every product card instance:
+<product-card
+heading="Kids Sloth T-Shirt"
+price="$18" 
+imgSrc="path/to/image.jpg"
+imgAlt="Purple t-shirt with smiling sloth illustration graphic" 
+href="path/to-product">
+</product-card> 
+Developers can create reusable recipes as Web Components, React/Angular/Vue/etc components, or native components. Because recipes are product-specific, they can be written in whatever language is practical for the team and technical architecture.
+#### Recipe Storybooks
+We've discussed how important it is for design system teams to be able to view, review, test, and document core UI components, and the same holds true for coded recipe components. Each recipe repository ought to maintain and publish a Storybook for the recipes used in a product or product family. Any recipe Storybook should mirror the corresponding recipe Figma library.
+#### Recipe code packages
+In order for recipes to be consumable to downstream products developers, they need to be published on a software registry.
+#### Recipe reference websites
+Think of this as a product-specific style guide. If YouTube uses Google’s Material Design System, the YouTube reference site would detail the YouTube-specific components and recipes built on top of Material. It's important to provide guidelines, rationale, and examples for recipes. How should designers and developers use that product card recipe? What are the configurations? The gotchas?
+## Smart component layer (optional)
+Design system UI components are intentionally dumb. This is by design! In order to be as portable and interoperable as possible, design system components (and many recipes) don't contain business logic and aren't wired up to any backend services; they strictly handle a component's presentation and basic functionality (e.g. an accordion opens and closes on click).
+However, these components actually need to work eventually! Enter the smart component layer. If core design system components are strictly front-of-front-end, then smart components introduce the back-of the-front-end. This is is a place where the dumb design system components and recipes get wrapped in logic in order to provide downstream development teams with drop-in, ready-to-use functional components and services.
+
+[...]

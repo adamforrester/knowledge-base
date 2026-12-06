@@ -1,0 +1,179 @@
+Source: Adobe Experience Manager (AEM) Edge Delivery Services developer documentation, aem.live (two pages)
+Publisher: Adobe
+Published: undated documentation pages (no publication or update date shown)
+Captured: 2026-12-06 via curl (HTTP 200), text extracted from HTML.
+  Page 1 (Block Collection) captured in full minus site navigation; the sidekick-library tiles are flattened to "Name / kind / one-line description" lines as served.
+  Page 2 (Markup) is a PARTIAL capture: the "Structure of a Document", "Sections", "Blocks" and "Block Options" passages. The "DOM vs. Markup", "Default Content" and "Auto Blocking" sections and the markup code samples (except the block-options ones) are omitted; omissions marked [...].
+
+Page 1: Block Collection — https://www.aem.live/developer/block-collection
+Page 2: Markup, Sections, Blocks, and Auto Blocking — https://www.aem.live/developer/markup-sections-blocks
+
+================================================================
+1. BLOCK COLLECTION
+================================================================
+
+# Block Collection
+This is a collection of blocks considered a part of the AEM product and are recommended as blueprints for blocks in your project.
+Note that these are all content blocks — components that add form and function to content an author writes into a document. If you're looking to build a self-contained, application-like piece of functionality instead (a form, search results, a calculator), that's a widget, not a block, and doesn't belong in this collection.
+These blocks come from real production AEM projects. To be a part of this collection, a block needs to have a high use across a number of projects and provide enough abstract functionality and be general enough so it can be reused without having to change the underlying content model.
+As the needs and designs of websites change, the block collection will change as well. Additions will be made to reflect emerging needs of projects, but blocks that are not used frequently enough will also be removed (deprecated).
+There are few technical principles for the blocks in the collection:
+- Intuitive: Content structure that’s intuitive and easy to author
+- Useable: No dependencies, compatible with boilerplate
+- Responsive: Works across all breakpoints
+- Context Aware: Inherits CSS context such text and background colors
+- Localizable: No hard-coded content
+- Fast: No negative performance impact
+- SEO and A11y: SEO friendly and accessible
+All of the blocks can be considered as a basis for your own block development. It is very likely that you will change all the .css and .js code to meet your own project needs. The primary value of these blocks is the content structure they provide.
+Considering that the code of your block will be fully adapted to your project, there is no intent for the blocks in the collection to be backwards compatible to their respective older versions or to make them upgradable.
+## Boilerplate
+The most commonly used blocks (as well as default content types) are curated in the AEM Boilerplate and are a part of every AEM project. For a block to become a part of boilerplate it has to be used by the vast majority of all AEM projects.
+The code base for all the blocks in AEM Boilerplate is open-source and can be found on GitHub adobe/aem-boilerplate
+Blocks in AEM Boilerplate can be discovered using the sidekick library below, use the copy button to copy the corresponding content structure into your clipboard and paste into a document to see the content structure.
+Headings
+Default Content
+Different levels of headings provide the semantic backbone of your document
+Text
+Default Content
+Body text or copy with rich semantic formatting options
+Images
+Default Content
+Pictures bring your content alive
+Lists
+Default Content
+Ordered and unordered lists wherever they are needed
+Links
+Default Content
+Reference other websites or your own content
+Buttons
+Default Content
+Call-to-action buttons and more
+Code
+Default Content
+Highlight preformatted code snippets in your content
+Sections
+Default Content
+Group content on your page into sections
+Icons
+Default Content
+Make your content more interesting with icons
+Hero
+Block
+Hero treatment at the top of a page
+Columns
+Block
+Flexible way to handle multi-column layouts in a responsive way
+Cards
+Block
+List of cards with or without images and links
+Header
+Block
+Flexible header and navigation example
+Footer
+Block
+Simple extensible footer block
+Metadata
+Add metadata to your page where needed
+Section Metadata
+Highlight or structure all the content in a section
+## Block Collection
+The block collection contains blocks that are commonly-used, but are not so common to be considered boilerplate. As a rule-of-thumb, to be included in the block collection a block must be used on more than half of all AEM projects.
+The block collection can be the entry path into boilerplate code. Likewise if a block in the boilerplate is no longer used as much, it can be moved to this collection.
+The code base for all the blocks in AEM Block Collection is open-source and can be found on GitHub adobe/aem-block-collection
+Blocks in AEM Block Collection can be discovered using the sidekick library below, use the copy button to copy the corresponding content structure into your clipboard and paste into a document to see the content structure.
+Embed
+Block
+A simple way to embed social media content into AEM pages
+Fragment
+Block
+Share pieces of content across multiple pages
+Table
+Block
+A way to organize tabular data into rows and columns
+Video
+Block
+Display and playback videos directly from AEM
+Accordion
+Block
+A stack of descriptive labels that can be toggled to display related full content
+Breadcrumbs
+Block Add-on
+A list of page titles and relevant links showing the location of the current page in the navigational hierarchy
+Carousel
+Block
+A dynamic display tool that smoothly transitions through a series of images with optional text content
+Modal
+Autoblock
+A popup that appears over other site content
+Quote
+Block
+A display of a quotation or a highlight of specific passage (or “pull quotes”) within a document
+Search
+Block
+Allows users to find site content by entering a search term
+Tabs
+Block
+Segment information into multiple labeled (or “tabbed”) panels
+Form
+Block (Deprecated)
+A set of input controls grouped together that enables users to submit information
+The block collection is continually evolving based on the feedback from the AEM community. If you think that there is a block that should be included in the block collection please speak to your AEM contact. Current candidates for inclusion in the block collection include:
+- Consent Banner
+If you have immediate need of a block that is not yet part of the collection, it is relatively easy to find AEM projects on GitHub that have example implementations for all of the above candidates.
+## Block Party
+The Block Party is a place for the AEM developer community to showcase what they have built on AEM sites. It also allows others to avoid reinventing the wheel and reuse these blocks / code snippets / integrations built by the community and tweak the code as necessary to fit their own projects. See Block Party for everything it has to offer.
+Note: While we love and support our AEM developer community, Adobe is not responsible for maintaining or updating the code that is showcased in Block Party. Please use the code at your own discretion.
+
+================================================================
+2. MARKUP, SECTIONS, BLOCKS, AND AUTO BLOCKING (partial)
+================================================================
+
+# Markup, Sections, Blocks, and Auto Blocking
+To design websites and create functionality, developers use the markup and DOM that is rendered dynamically from the content. The markup and DOM are constructed in a way that allows flexible manipulation and styling. At the same time it provides out-of-the-box functionality so the developer does not have to worry about some of the aspects of modern websites.
+## Structure of a Document
+The single most important aspect when structuring a document is to make it simple and intuitive for authors who will contribute the content.
+This means that it is strongly recommended to involve authors very early in the process. In many cases it is good practice to just let authors put the content that needs to go on to a page into a Google Doc or Word document without having any notion of blocks and section, and then try to make small structural changes and introduce sections and blocks only where necessary.
+A document follows the following structure in the abstract.
+A page as authored in Word or a Google Doc document uses the well-understood semantic model like headings, body text, lists, images, links, etc. that is shared between HTML, markdown, and Google Doc / Word. We call this default content. In an ideal situation one would leave as much of the content authored as default content as possible, since this is the natural way for authors to treat documents.
+In addition to default content, we have a concept of page sections, separated by horizontal rules or --- to group certain elements of a page together. There may be both semantic and design reasons to group content together. A simple case could be that a section of a page has a different background color.
+In addition to that there is concept of blocks which are authored as a table with a heading as the first row that identifies the type of block. This concept is the easiest approach to componentize your code.
+Sections can contain multiple blocks. Blocks should never be nested as it makes things very hard to use for authors.
+
+[...]
+
+## Sections
+Sections are a way to group default content and blocks by the author. Most of the time section breaks are introduced based on visual differences between sections such as a different background color for a part of a page.
+From a development perspective, there is usually not much interaction with sections beyond CSS styling.
+Sections can contain a special block called Section Metadata, which results in data attributes to a section. The names of the data attributes can be chosen by the authors, and the only well-known section metadata property is Style which will be turned into additional CSS classes added to the containing section element.
+Blocks and default content are always wrapped in a section, even if the author doesn’t specifically introduce section breaks.
+
+[...]
+
+## Blocks
+Most of the project-specific CSS and JavaScript lives in blocks. Authors create blocks in their documents and developers write the corresponding code that styles the blocks with CSS and/or decorates the DOM to take the markup of a block and transform it to the structure that’s needed or convenient for desired styling and functionality.
+The block name is used as both the folder name of a block as well as the filename for the CSS and JavaScript files that are loaded by the block loader when a block is used on a page. The block name is also used as the CSS class name on the block to allow for intuitive styling.
+The JavaScript is loaded as a Module (ESM) and exports a default function that is executed as part of the block loading.
+All block level CSS should be scoped to the block to make sure that there are no side-effects for other parts of your project, which means that all selectors in a block should be prefixed with the corresponding block class. In certain cases it makes sense to use the block’s wrapper or containing section for the selector as well.
+There is a balance of DOM manipulation in JavaScript and complexity of the CSS selectors. Complex brittle CSS selectors are not recommended and at the same time adding classes to every element makes your code more complex and disregards the semantics of elements.
+One of the most important tenets of a project is to keep things simple and intuitive for authors. Complicated blocks make it hard to author content, so it is important that developers absorb the complexity of translating an intuitive authoring experience into the DOM that is needed for layout or application logic. It is often tempting to delegate complexity to the author. Instead, developers should make sure that blocks do not become unwieldy to create for authors. An author should always be able to simply copy/paste a block and intuitively understand what it is about.
+A simple example is the Columns Block. It adds additional classes in JavaScript based on how many columns are in the respective instance created by the author. This allows it to be able to use flexible styling of content that is in two columns vs. three columns.
+Blocks can be very simple or quite involved, giving the developer a way to componentize their codebase into small chunks of code that can be managed easily and loaded onto the web pages as needed. For a self-contained, application-like piece of functionality that an author drops in with just a link rather than authored content — a form, search results, a calculator — reach for a widget instead, which lives in its own /widgets folder alongside /blocks.
+A block’s content is rendered into the markup as nested <div> tags for the rows and columns that the author entered. In the simplest case, a block has only a single cell.
+<div class=”blockname”>
+<div>
+<div>
+<p>Hello, World.</p>
+</div>
+</div>
+</div>
+Authors can add blocks to their pages in an ad-hoc manner by simply adding a table with the block name in the first row or table heading. Some blocks are also loaded automatically. header and footer blocks that need to be present on every page of a site are a good example of that.
+### Block Options
+If you need a block to look or behave slightly differently based on certain circumstances, but not different enough to become a new block in itself, you can let authors add block options to blocks in parentheses. These options add modified classes to the block. For example Columns (wide) in a table header will generate the following markup.
+<div class=”columns wide”>
+Block options can also contain multiple words. For example Columns (super wide) will be concatenated using hyphens.
+<div class=”columns super-wide”>
+If block options are comma-separated, such as Columns (dark, wide), they will be added as separate classes.
+<div class=”columns dark wide”>
+
+[...]
