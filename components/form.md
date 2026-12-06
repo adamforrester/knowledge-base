@@ -129,7 +129,7 @@ Form is where the catalogue's field-level a11y work composes into a whole-form c
 ## 12. Related and alternative components
 - **Composes:** **all the form controls** — Text Field, Textarea, Select, Combobox, Checkbox, Radio, Switch, Slider, Date Picker, File Upload (the orchestrator they plug into — see text-field, select, combobox, checkbox, radio, switch, slider, date-picker, file-upload) — plus **Button** (the submit/reset + the pending lock — see button) and **Inline Message** / **Banner** (the field error + the form-level message — see inline-message, banner).
 - **Builds on:** **Inline Message** (the field-level error *is* Inline Message; the form-level error summary is the **surviving form-level live region** Inline Message pointed to — see inline-message) and **Text Field** (the field-stack / `aria-describedby` chain generalised to the FormField wrapper — see text-field).
-- **Borders (the component-vs-pattern boundary):** the **Forms-as-a-system pattern** (see patterns/forms-as-a-system) — the multi-field form as a system, *not* this component; it graduates into the **multi-step wizard** (its sibling `flow` pattern — routing + global state) for the long multi-section flow and save-and-resume, while the Form governs each step; the **Filter set** (fields applied without a submit — the Filtering pattern).
+- **Borders (the component-vs-pattern boundary):** the **Forms-as-a-system pattern** (see patterns/forms-as-a-system) — the multi-field form as a system, *not* this component; it graduates into the **multi-step wizard** (its sibling `flow` pattern — routing + global state) for the long multi-section flow and save-and-resume, while the Form governs each step; the **Filter set** (the Filtering pattern: instant apply in a persistent panel, explicit apply with a result-count CTA in a modal or drawer).
 - **Closes:** the **Form category** (the controls + Inline Message + the Form orchestrator).
 - **Alternative to:** a single auto-saving control (no submit), a Filter set (no submit/summary).
 
@@ -246,7 +246,7 @@ composition:
   composes: [text-field, textarea, select, combobox, checkbox, radio, switch, slider, date-picker, file-upload, button, inline-message, banner]
   builds-on: [inline-message, text-field]
   closes: "the Form category (the controls + Inline Message + the Form orchestrator)"
-  borders: ["the Forms-as-a-system PATTERN (the multi-step wizard / long multi-section flow / save-and-resume — forward-referenced to the patterns layer, NOT this component; the wizard owns routing + global state, the Form governs each step)", "the Filter set (fields applied without a submit — the Filtering pattern)"]
+  borders: ["the Forms-as-a-system PATTERN (the multi-step wizard / long multi-section flow / save-and-resume — forward-referenced to the patterns layer, NOT this component; the wizard owns routing + global state, the Form governs each step)", "the Filter set (the Filtering pattern — instant apply in a persistent panel, explicit apply with a result-count CTA in a modal or drawer)"]
   alternative-to: ["a single auto-saving control (no submit)", "a Filter set (no submit/summary)"]
   supersedes: null
   superseded-by: null
