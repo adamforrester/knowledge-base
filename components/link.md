@@ -57,7 +57,7 @@ States: rest / hover (pointer cursor; standalone reveals its underline) / focus-
 - **Inline** — in running body text; **persistent underline at rest** (the affordance); no icons.
 - **Standalone** — isolated (nav rails, footers, beside controls); underline may be **revealed on hover/focus** because placement supplies the interactivity cue; icons allowed.
 - **Quiet/subtle** — `tone: neutral` + `standalone`: the surrounding text role's colour, no underline at rest; only where the macro-layout guarantees interactivity (footer lists, breadcrumbs, dense tables).
-- **Inverse/static-colour** — forced white/black over imagery/dark backgrounds, ignoring theme tokens, for guaranteed contrast. This is a static treatment in Spectrum's sense, fixed across appearance; it is not the same thing as a link on an inverse ground that flips with light and dark, which takes the system's inverse link role where one exists (`_research/_inbound/2026-08-23-inverse-surface-context-encoding/`; see 31-color-systems §1, *Inverse and on-fill*).
+- **Inverse/static-colour** — forced white/black over imagery/dark backgrounds, ignoring theme tokens, for guaranteed contrast. This is a static treatment in Spectrum's sense, fixed across appearance; it is not the same thing as a link on an inverse ground that flips with light and dark, which takes the system's inverse link role where one exists for the interactive tone, while a neutral link takes the inverse text role (§3) (`_research/_inbound/2026-08-23-inverse-surface-context-encoding/`; see 31-color-systems §1, *Inverse and on-fill*).
 - **Navigation** — superseded. A row in a header, side nav, drawer or page nav is a Nav item, not a Link variant (see nav-item). Footer link lists with no current state stay Link, `tone: neutral` + `standalone`.
 
 ## 5. Usage guidance
@@ -218,6 +218,7 @@ notes:
   unverified:
     - "Polaris Web-Components migration (cross-brief claim; needs _source-text)"
     - "external-supplied 2026 version numbers; Atlassian AppProvider perf-at-scale claim"
+    - "neutral-link text-role reuse: one single-agent scan; no system's stated contrast contract for its neutral link was read (KB #86)"
   evolution: "onClick-div purged; asChild/Slot converged; aria-current=page standardised; new-tab rel=noopener default; Web-Components migration"
 ```
 
