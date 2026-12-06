@@ -3,7 +3,7 @@ type: practice-area
 title: Accessibility Annotation Contract
 description: What designers specify in Figma so engineers can implement accessibility faithfully. Per-concern annotation spec across mobile (iOS, Android, Flutter, Compose, RN) and web (ARIA, forced-colors, prefers-reduced-motion, landmark, headingLevel, inert).
 tags: [extension, accessibility, a11y, figma, handoff, mobile, web, aria]
-timestamp: 2026-06-13
+timestamp: 2026-12-06
 ---
 
 # 17 — The Accessibility Annotation Contract
@@ -174,7 +174,7 @@ Five fields the mobile contract does not need; the web contract does. All derive
 
 **What the designer specifies.** For components where ARIA relationships are part of the contract: which trigger controls which region (`aria-controls`), which message provides the description (`aria-describedby`), which message provides the error (`aria-errormessage`, with the hybrid `aria-describedby` fallback per 28 §6).
 
-**What the engineer implements.** ARIA attributes pointing at DOM IDs (or, for web components, IDREF reflection via `ElementInternals` IDREF properties — see 28 §1).
+**What the engineer implements.** ARIA attributes pointing at DOM IDs (or, for web components, IDREF reflection via `ElementInternals` IDREF properties, which can point out of a shadow root but not into one — see 28 §1 on the cross-root limit).
 
 **Annotation location.** A "relationships" diagram per component using arrows to indicate the linked elements. Designers draw the connections; engineering wires the IDREFs.
 
