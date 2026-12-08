@@ -115,7 +115,7 @@ The control is universally **`Radio`** / `RadioButton`; the group **`RadioGroup`
 - **Supersedes:** a set of checkboxes misused for an exclusive choice; a bare `<input type=radio>` set without a group label.
 - **Superseded by:** Select when the option count grows past ~5–7; Segmented Control when the presentation should be compact/toggle-like.
 
-(Inherits the selection-control decomposition and nesting POV from checkbox; Switch refines it further — *no* group. See select for the exposed-vs-collapsed boundary; 03-component-library; 29 for the docs template.)
+(A star Rating's input is a RadioGroup of ordered, glyph-presented options — see rating. Inherits the selection-control decomposition and nesting POV from checkbox; Switch refines it further — *no* group. See select for the exposed-vs-collapsed boundary; 03-component-library; 29 for the docs template.)
 
 ## 13. Field POV evolution
 
