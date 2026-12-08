@@ -104,7 +104,7 @@ The a11y model **hinges entirely on the genre** (§1) — the most technically d
 
 ## 9. Internationalization
 - **RTL — the column order mirrors automatically** under `dir="rtl"` (native with `<table>` markup, or via logical properties — `margin-inline-start` not `margin-left` — inherited from Box; see box): the first column on the right, sort indicators + the frozen row-header column flip to the inline-start. Numeric columns align to the logical start edge.
-- **Number / date / currency formatting** — via **`Intl.NumberFormat`/`DateTimeFormat`** for locale digits, grouping, decimal separators, and date order (no hardcoded string manipulation).
+- **Number / date / currency formatting** — via **`Intl.NumberFormat`/`DateTimeFormat`** for locale digits, grouping, decimal separators, and date order (no hardcoded string manipulation). Money in a cart or order table is a Price per cell, with tabular numerals (see price §9 for the currency rules).
 - **Header + caption translation** — column headers/caption localize; translations run **30–50% longer** (German/Russian), so the column-sizing algorithm (`minmax()` / TanStack's grow-collapse sizing) must adapt to expansion without forcing isolated-column horizontal scroll or breaking the UI — variable header/row height.
 
 ## 10. Naming

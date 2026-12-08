@@ -85,7 +85,7 @@ Inherits the substrate (label association, describedby — see text-field §6). 
 
 ## 7. Content guidelines
 
-- **Label** the dimension ("Volume", "Price range"); **value formatting** carries units/currency/% via `Intl.NumberFormat` (locale-aware — `5,000` vs `5.000`) and feeds `aria-valuetext`. **Min/max end labels** orient the scale where helpful. Range shows two labelled values.
+- **Label** the dimension ("Volume", "Price range"); **value formatting** carries units/currency/% via `Intl.NumberFormat` (locale-aware — `5,000` vs `5.000`; currency fraction digits and symbol placement as in price §9) and feeds `aria-valuetext`. **Min/max end labels** orient the scale where helpful. Range shows two labelled values.
 - **Finger occlusion** is the touch-specific content trap: a thumb tooltip directly above the thumb is hidden by the user's own finger — offset it **32–48px** above the thumb on touch so the live value clears the fingertip. Don't rely on a transient tooltip as the *only* readout of the committed value.
 
 ## 8. Motion and transition
