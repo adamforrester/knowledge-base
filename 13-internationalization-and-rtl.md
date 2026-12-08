@@ -257,7 +257,7 @@ The DS should also document **complementary signals** for status that don't rely
 Formatting is application concern, full stop. The DS's job is to define the **component slot** that holds formatted output, not the formatting logic.
 
 - A `DateDisplay` component takes a formatted string as a prop and lays it out — it doesn't take a `Date` object and format it internally.
-- A `Currency` component takes the formatted currency string and styles it; the application uses `Intl.NumberFormat` to produce the string per locale.
+- A `Currency` component takes the formatted currency string and styles it; the application uses `Intl.NumberFormat` to produce the string per locale. (See `components/price.md` §3 and §11: the commerce Price holds this boundary by default (a held owner decision) against four of seven implementations that format inside the component, and §9 lists the formatting rules.)
 - A `PhoneNumber` component takes the formatted number and applies the visual treatment; the application validates and formats per ITU/E.164 rules and locale conventions (typically via libphonenumber).
 
 This separation means the DS doesn't need to ship a localization runtime, doesn't track every market's formatting rules, and doesn't break when a new locale is added. **The DS provides the visual contract; the application provides the data.**
