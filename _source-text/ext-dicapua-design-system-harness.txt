@@ -1,0 +1,23 @@
+A design system harness
+
+Author: Robin Di Capua
+Published: 7 November 2026
+Source: excerpt pasted by the owner, 2026-12-08. No URL given; the article has
+not been fetched or verified.
+Captured: 2026-12-08, copied as pasted. The text below is the owner's excerpt,
+unedited. Lines in quotation marks are the article's own words, with elisions
+("...") as pasted; the bullets without quotation marks are the owner's summary.
+The article's Katie Dill (Stripe) quote was not pasted; only its attribution is
+recorded. The Brad Frost line is the article quoting Frost, not Frost at first
+hand.
+
+----------------------------------------------------------------
+
+## 2. Robin Di Capua, "A design system harness" (7 November 2026)
+- "A harness is the scaffolding that lets AI agents work reliably with your design system: answering questions about it, building on-system UI, and reviewing work against it. The design system provides the what ... The harness provides the how."
+- "Solid engineering makes a system machine-ready ... But readiness is not judgment."
+- Two mechanisms: progressive disclosure (manages context) and guardrails (manage constraint).
+- Parts: AGENTS.md and index files = the map; skills = the recipes; structured data = the ingredients; tools and hooks = the equipment.
+- Two tiers of verification: deterministic checks in the session; evals against team baselines over time.
+- Names Design System Doc Spec and Spectacular as structured-spec initiatives. Quotes Brad Frost ("the official story of how an organization designs and builds digital products") and Katie Dill (Stripe) on point of view.
+

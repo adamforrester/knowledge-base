@@ -1,0 +1,45 @@
+Teaching agents your design system (blog post; companion repo "design-system-harness")
+
+Author: not given in the excerpt
+Source: excerpt pasted by the owner, 2026-12-08. No URL given; the post and the
+companion repo have not been fetched or verified.
+Captured: 2026-12-08, copied as pasted. The text below is the owner's excerpt,
+unedited. It is a condensed summary of the post rather than a transcription:
+lines in quotation marks are the post's own words, the rest is the owner's
+paraphrase. The results tables are as pasted.
+
+The post follows Robin Di Capua, "A design system harness" (7 November 2026;
+see ext-dicapua-design-system-harness.txt) and credits Kaelig
+Deloumeau-Prigent's State of AI in Design Systems (see
+ext-deloumeau-prigent-state-of-ai-ds-2026.txt).
+
+----------------------------------------------------------------
+
+## 1. "Teaching agents your design system" (blog post; companion repo "design-system-harness")
+It follows Robin Di Capua's "A design system harness" and credits Kaelig Deloumeau-Prigent's State of AI in Design Systems. It names five techniques:
+1. Make the system machine readable. A generated llms.txt indexes the per-component docs, the full exports list and a "Not exported" section ("Box does not exist. Use Stack."). The docs are generated from source by a build script, never edited by hand.
+2. Start with a small instructions file. AGENTS.md is kept under 60 lines as a router, not a manual. It has five rules, including "A task is not complete until ds check passes.", and links to per-task skills (progressive disclosure). Tests: the build fails at 60 lines, the exact completion sentence must be present, and known hallucinations must not be exported while their replacements must be.
+3. Add a retrieval path: a tiny `ds` CLI (docs get, docs search, exports, tokens list). It redirects known hallucinations. The CLI comes first; an optional MCP server shares the same library functions.
+4. A generate → check → fix loop. Scaffolding comes from `ds add`. The check is deterministic (TypeScript, ESLint, audits, no LLM) and runs from an edit hook after each file edit.
+5. Evals establish the baseline. evals/tasks/*.json hold a prompt, a target and intent checks. Each run builds a workspace at a harness variant (none → docs → CLI → AGENTS.md and skills → full with hook), runs `claude -p`, and scores ds check plus intent. A task passes only if the agent exited cleanly, the target exists, check is clean and every intent is met. --save-baseline flags REGRESSED or improved by more than one run in n.
+
+Results (8 tasks × 5 runs):
+
+| Model | Without harness | With harness | Cost per run (without / with) |
+|---|---|---|---|
+| Haiku 5.5 | 26/40 | 36/40 | $0.007 / $0.006 |
+| Sonnet 5.5 | 35/40 | 40/40 | $0.09 / $0.09 |
+| Opus 5.5 | 32/40 | 40/40 | $0.18 / $0.16 |
+
+Haiku, one layer at a time:
+
+| Layer | Passed | Median turns |
+|---|---|---|
+| none | 26/40 | 11 |
+| docs | 35 | 10 |
+| docs-cli | 34 | 11 |
+| docs-cli-agents | 38 | 8 |
+| full | 36 | 8 |
+
+The docs accounted for most of the gain. The CLI did not help until AGENTS.md and the skills directed the agent to it. The hook caught nothing, because the runs were already clean.
+
