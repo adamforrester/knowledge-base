@@ -2,7 +2,7 @@
 okf_version: "0.1"
 type: decision-log
 title: Component Schema Decisions
-description: The architectural decision records for the component §15 schema in `components/_schema.md`. One numbered file per decision that changes the schema's shape, each stating the version bump it drives. 0001 to 0003, backfilled on 2026-12-08, record the decisions that took the schema to 1.1.0.
+description: The architectural decision records for the component §15 schema in `components/_schema.md`. One numbered file per decision that changes the schema's shape or the rule that versions it, each stating the version bump it drives. 0001 to 0003, backfilled on 2026-12-08, record the decisions that took the schema to 1.1.0; 0004 refines the bump rule, a PATCH to 1.1.1.
 tags: [index, components, schema, decisions]
 timestamp: 2026-12-08
 ---
@@ -20,14 +20,15 @@ A brief records what a component *is*. This log records why the schema every bri
 | [0001](0001-keys-locked-values-prose.md) | Keys locked, values prose | 2026-06-15 | baseline | 1.0.0 |
 | [0002](0002-button-vocabulary-reconciliation.md) | Button vocabulary reconciliation: values reconcile downstream, keys do not move | 2026-07-06 | PATCH | 1.0.1 |
 | [0003](0003-slots-and-subcomponents.md) | `slots` and `subcomponents` added as SCALES keys | 2026-12-06 | MINOR | 1.1.0 |
+| [0004](0004-bump-rule-classification.md) | The bump rule classifies every shape change: designation, order, named sub-fields | 2026-12-08 | PATCH | 1.1.1 |
 
-All three were written on 2026-12-08 from the commits and PRs that made the decisions. Each says so in its opening line.
+0001 to 0003 were written on 2026-12-08 from the commits and PRs that made the decisions, and each says so in its opening line. 0004 was recorded the day it was decided.
 
 ---
 
 ## When a decision needs a record
 
-Any change that moves the schema's shape gets an ADR, in the same PR as the change, and the PR bumps `schema-version` in `components/_schema.md`. Removing or renaming a key is MAJOR, adding one is MINOR, and a clarification that changes no shape is a PATCH if it states a rule a consumer relies on, otherwise no bump (ADR-0002; DSDS bumps nothing for docs-only edits, `_source-text/ext-onori-dsds.txt`). A brief's own content changes, and a downstream implementation's choice of values, are not schema decisions and get no ADR here; ADR-0002 is the record of why.
+Any change that moves the schema's shape gets an ADR, in the same PR as the change, and the PR bumps `schema-version` in `components/_schema.md`. The bump class follows one test: a change that makes an existing conforming brief non-conforming, or removes a name a consumer may read, is MAJOR; a change that adds or rearranges without doing either is MINOR; and a clarification that changes no shape is a PATCH if it states a rule a consumer relies on, otherwise no bump (ADR-0004). `components/_schema.md` applies the test to each kind of shape change, adding, removing, renaming, reordering, redesignating, and changing a named sub-field, and is the one place that list lives. A brief's own content changes, and a downstream implementation's choice of values, are not schema decisions and get no ADR here; ADR-0002 is the record of why.
 
 ## Format
 
