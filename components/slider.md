@@ -116,7 +116,7 @@ Sliders are notoriously trap-laden; the recurring ones (both agents):
 ## 12. Related and alternative components
 
 - **Composes with:** the field substrate (label/helper/error), a paired **NumberField** (the precision composite, sharing validation/step logic — see text-field), a value **Tooltip** (see Tooltip when briefed), ticks/marks.
-- **Alternative to:** NumberField (precise entry — see text-field §3), Stepper/SpinButton (very small ranges, e.g. 1–5), Radio/Segmented (a small discrete textual set — see radio, segmented-control), Switch (on/off), a Rating component (discrete stars).
+- **Alternative to:** NumberField (precise entry — see text-field §3), Stepper/SpinButton (very small ranges, e.g. 1–5), Radio/Segmented (a small discrete textual set — see radio, segmented-control), Switch (on/off), Rating (a short discrete scale of stars, a radio group up to seven points — see rating).
 - **Supersedes:** a bare `<input type="range">` for *rendering* (retained only as the hidden a11y/form node); a drag-only custom slider with no keyboard.
 - **Superseded by:** NumberField when precision matters more than range-visibility; Segmented/Radio when the values are a small discrete set.
 
