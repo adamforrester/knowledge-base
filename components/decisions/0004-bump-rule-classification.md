@@ -23,8 +23,8 @@ The bump rule as PR #145 set it classified three cases: removing or renaming a k
 
 We classify by one test. **A change that makes an existing conforming brief non-conforming, or removes a name a consumer may read, is MAJOR. A change that adds or rearranges without doing either is MINOR.** The PATCH and no-bump cases for clarifications are unchanged (ADR-0002). Applied to the three open cases:
 
-- **Designation.** Promoting a key from SCALES to ALWAYS is MAJOR: a brief that omitted the key conformed before and does not after. Adding a new key as ALWAYS is MAJOR for the same reason. Demoting a key from ALWAYS to SCALES is MINOR, as the same test's consequence: every brief that carried the key still conforms, and no name goes.
-- **Order.** Reordering existing keys is MINOR. No name is removed, and a consumer reads keys by name; one that reads by position was already outside the contract (ADR-0003).
+- **Designation.** Promoting a key from SCALES to ALWAYS is MAJOR: a brief that omitted the key conformed before and does not after. Adding a new key as ALWAYS is MAJOR for the same reason. Demoting a key from ALWAYS to SCALES is MINOR: every brief that carried the key still conforms, and no key is removed from the schema; consumers that assumed it was always present should check (see Consequences).
+- **Order.** Reordering existing keys is MINOR. No name is removed, and a consumer reads keys by name; one that reads by position was already outside the contract (ADR-0001, ADR-0003). Conformance is judged on which keys a brief carries and how it names them; key order is an authoring rule (ADR-0001), so a brief in the earlier order stays conforming and is reordered when next revised.
 - **Named sub-fields.** A sub-field that `components/_schema.md` names under a key (`slots.allowed`, `min` / `max`, `accessibility.wcag-criteria`) is a name a consumer may read, so it is treated the same as a key: adding one is MINOR, removing or renaming one is MAJOR. What a sub-field holds stays prose, under ADR-0001.
 
 ## Consequences
