@@ -4,7 +4,7 @@ type: practice-area
 title: Component Briefs
 description: Field-truth studies of individual components — how the leading systems handle them, where they converge, where they diverge, and the practice's defaults. Upstream of the per-component docs page (29) and the practice's POV on the component model (03).
 tags: [index, components]
-timestamp: 2026-12-06
+timestamp: 2026-12-08
 ---
 
 # Component Briefs
@@ -25,7 +25,7 @@ A flat catalogue of per-component field-truth briefs. Each brief is a single com
 
 **Promotion.** When a brief lands: update its entry in this index from "not yet briefed" to a link with one-line hook and status flag; add inline cross-references from the numbered files where the component is now relevant (03 always; 14 / 17 / 28 / 16 / 18 / 13 / 04 / 25 / 30 conditionally); leave the `_inbound/` folder in place as audit record.
 
-**The §15 schema.** Section 15 of every brief is a fenced YAML block — the practice's opinionated default `.ai.json` shape for the component. The schema is a structured projection of the prose, not a parallel artefact; if section 3 says `tone: neutral | critical | success`, the schema says the same thing in machine-consumable form. The first six briefs used free-form YAML so the shape could stabilise through real use; it has now been **formalised** — see `_schema.md` for the locked key order, the ALWAYS/SCALES rule, and the `inherits:` / `notes.unverified` conventions, to which every brief conforms. Keys and ordering are locked; values stay free-form prose.
+**The §15 schema.** Section 15 of every brief is a fenced YAML block — the practice's opinionated default `.ai.json` shape for the component. The schema is a structured projection of the prose, not a parallel artefact; if section 3 says `tone: neutral | critical | success`, the schema says the same thing in machine-consumable form. The first six briefs used free-form YAML so the shape could stabilise through real use; it has now been **formalised** — see `_schema.md` for the locked key order, the ALWAYS/SCALES rule, and the `inherits:` / `notes.unverified` conventions, to which every brief conforms. Keys and ordering are locked; values stay free-form prose. The schema carries a version, stated once in `_schema.md`, and every change to its shape is recorded as a numbered decision in [`decisions/`](decisions/index.md) in the same PR that makes it.
 
 **Intake.** Engagement need pulls a brief forward. The seed target list below covers ~40 components across the seven categories. The list is the discipline; the order is the flexibility. Components without briefs are listed with a `scope:` note describing what the brief will cover.
 
