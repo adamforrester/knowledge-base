@@ -3,7 +3,7 @@ type: practice-area
 title: Per-Component Documentation Template
 description: The shape of a single component's documentation page — sectional spine, per-section depth, four-audience entry points, generation-vs-authoring seam, tooling decisions, anti-patterns, the version-zero schema the practice ships in week one.
 tags: [extension, documentation, components, mdx, storybook, ai-json, mcp]
-timestamp: 2026-08-13
+timestamp: 2026-12-08
 ---
 
 # 29 — The Per-Component Documentation Template
@@ -442,7 +442,7 @@ The portable authoring layer above is currently a house format in every engageme
 
 **Our position, measured to its maturity.** Apply the procurement test we apply to DTCG and to `design.md` (see 15): a draft is an architectural commitment; a stable spec is a procurement commitment. DSDS is **v0.15.2, draft, not endorsed by a standards body** (captured 2026-08-02 — re-verify, it moves), so it does not belong in an SOW as a named standard. But the shape is right and the cost of alignment is low: **author the portable layer so it could map onto DSDS's block vocabulary, watch it toward 1.0, and don't invent a competing block taxonomy in the meantime.** The same adopt-internally-and-track posture `design.md` earned.
 
-**The part worth stealing immediately, regardless of adoption.** DSDS governs *its own schema* with the discipline the practice has just admitted it lacks: a single source of truth for the version number, a release policy where patch = new optional fields and minor/major = breaking, **scripted migrations per version bump**, AJV validation in CI, and an editorial lint that warns on quality gaps like "guidelines without rationale" without failing the build. That is a concrete worked example of the evolvable-contract principle Curtis argues for — and a direct answer to the schema-governance gap in 09 §1.35, which currently has the problem named and no mechanism. It also follows Adobe's Spectrum Design Data in separating **structural rules enforced in the schema** from **quality rules in a catalogue with stable IDs**, which is a distinction our own `.ai.json` doesn't yet make.
+**The part worth stealing immediately, regardless of adoption.** DSDS governs *its own schema* with the discipline the practice has just admitted it lacks: a single source of truth for the version number, a release policy where patch = new optional fields and minor/major = breaking, **scripted migrations per version bump**, AJV validation in CI, and an editorial lint that warns on quality gaps like "guidelines without rationale" without failing the build. That is a concrete worked example of the evolvable-contract principle Curtis argues for — and a direct answer to the schema-governance gap in 09 §1.35, now closed by the decision records in `components/decisions/` (See 03-component-library). We adopt DSDS's discipline but bump a new key as MINOR, not a patch. It also follows Adobe's Spectrum Design Data in separating **structural rules enforced in the schema** from **quality rules in a catalogue with stable IDs**, which is a distinction our own `.ai.json` doesn't yet make.
 
 *(Source capture: `_source-text/ext-onori-dsds.txt` — a synthesised capture from the spec site and repo README rather than a verbatim dump, flagged as such in the file. Surfaced via Curtis's "Component Contracts and Schemas," which names DSDS as a parallel effort.)*
 

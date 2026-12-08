@@ -27,7 +27,7 @@ All three were written on 2026-12-08 from the commits and PRs that made the deci
 
 ## When a decision needs a record
 
-Any change that moves the schema's shape gets an ADR, in the same PR as the change, and the PR bumps `schema-version` in `components/_schema.md`. Removing or renaming a key is MAJOR, adding one is MINOR, and a clarification that changes no shape is a PATCH or no bump. A brief's own content changes, and a downstream implementation's choice of values, are not schema decisions and get no ADR here; ADR-0002 is the record of why.
+Any change that moves the schema's shape gets an ADR, in the same PR as the change, and the PR bumps `schema-version` in `components/_schema.md`. Removing or renaming a key is MAJOR, adding one is MINOR, and a clarification that changes no shape is a PATCH if it states a rule a consumer relies on, otherwise no bump (ADR-0002; DSDS bumps nothing for docs-only edits, `_source-text/ext-onori-dsds.txt`). A brief's own content changes, and a downstream implementation's choice of values, are not schema decisions and get no ADR here; ADR-0002 is the record of why.
 
 ## Format
 
