@@ -1,0 +1,357 @@
+State of AI in Design Systems — July 2026: Validation loop (31 techniques)
+
+Author: Kaelig Deloumeau-Prigent
+Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit as
+"State of AI in Design Systems — July 2026, Kaelig Deloumeau-Prigent" with the
+page URL; individual claims should cite each technique's own Source line.
+Source: https://state-of-ai-in-design-systems.netlify.app/techniques/validation-loop.md
+Captured: 2026-12-08 via curl (HTTP 200), raw markdown as served (generated
+2026-12-07T03:30:34Z; data collected 2026-07-26/28). Text below is verbatim.
+
+PARTIAL capture. The page is 774 lines, most of them verbatim code and prose
+snippets quoted from each system's files. Kept: the page header, all 31
+technique headings, each technique's system line, its full descriptive
+paragraph (where the findings and numbers sit) and its Source line. Omitted:
+every quoted snippet (44 fenced blocks), each marked [verbatim snippet
+omitted]. A snippet is the upstream file's text, reachable from the Source line.
+Companion capture: ext-deloumeau-prigent-state-of-ai-ds-2026.txt (overview,
+findings, systems table).
+
+----------------------------------------------------------------
+
+---
+title: "Validation loop — 31 techniques"
+description: "Linters, type checks and audit tools the agent is told to run, turning “follow the system” into a feedback loop with failures it has to fix."
+url: "https://state-of-ai-in-design-systems.netlify.app/techniques/validation-loop.md"
+canonical: "https://state-of-ai-in-design-systems.netlify.app/techniques/validation-loop.md"
+type: "technique-category"
+id: "validation-loop"
+technique_count: 31
+system_count: 21
+data_collected: "2026-07-26/28"
+generated: "2026-12-07T03:30:34Z"
+report: "State of AI in Design Systems — July 2026"
+author: "Kaelig Deloumeau-Prigent"
+license: "CC-BY-4.0"
+citation: "Deloumeau-Prigent, K. (2026). State of AI in Design Systems. https://state-of-ai-in-design-systems.netlify.app/techniques/validation-loop.md"
+---
+
+> Snapshot of 2026-07-28. Every claim below links to the source URL it was taken from. Check the source before citing.
+
+# Validation loop
+
+31 of the 165 techniques in this study, across 21 of the 21 design systems. Read when asked how to make a design system's rules enforceable.
+
+Linters, type checks and audit tools the agent is told to run, turning “follow the system” into a feedback loop with failures it has to fix.
+
+Systems represented here: [Ant Design](https://state-of-ai-in-design-systems.netlify.app/systems/ant-design.md), [Astryx](https://state-of-ai-in-design-systems.netlify.app/systems/astryx.md), [Atlassian Design System](https://state-of-ai-in-design-systems.netlify.app/systems/atlassian-design-system.md), [Carbon Design System](https://state-of-ai-in-design-systems.netlify.app/systems/carbon-design-system.md), [Chakra UI](https://state-of-ai-in-design-systems.netlify.app/systems/chakra-ui.md), [Cloudscape Design System](https://state-of-ai-in-design-systems.netlify.app/systems/cloudscape-design-system.md), [Coinbase Design System (CDS)](https://state-of-ai-in-design-systems.netlify.app/systems/coinbase-cds.md), [daisyUI](https://state-of-ai-in-design-systems.netlify.app/systems/daisyui.md), [Microsoft Fluent UI](https://state-of-ai-in-design-systems.netlify.app/systems/fluent-ui-microsoft.md), [HeroUI](https://state-of-ai-in-design-systems.netlify.app/systems/heroui.md), [Mantine](https://state-of-ai-in-design-systems.netlify.app/systems/mantine.md), [Material UI (MUI)](https://state-of-ai-in-design-systems.netlify.app/systems/material-ui.md), [Nord Design System](https://state-of-ai-in-design-systems.netlify.app/systems/nord-design-system.md), [Nuxt UI](https://state-of-ai-in-design-systems.netlify.app/systems/nuxt-ui.md), [PatternFly](https://state-of-ai-in-design-systems.netlify.app/systems/patternfly.md), [Primer](https://state-of-ai-in-design-systems.netlify.app/systems/primer-github.md), [React Spectrum / Spectrum 2 (S2)](https://state-of-ai-in-design-systems.netlify.app/systems/react-spectrum-s2.md), [Salesforce Lightning Design System](https://state-of-ai-in-design-systems.netlify.app/systems/salesforce-slds.md), [shadcn/ui](https://state-of-ai-in-design-systems.netlify.app/systems/shadcn-ui.md), [Shopify Polaris](https://state-of-ai-in-design-systems.netlify.app/systems/shopify-polaris.md), [U.S. Web Design System (USWDS)](https://state-of-ai-in-design-systems.netlify.app/systems/uswds.md)
+
+## Mandatory post-edit lint loop (`antd lint`)
+
+Ant Design · full record: https://state-of-ai-in-design-systems.netlify.app/systems/ant-design.md
+
+Key Rule 5 requires the agent to run `antd lint` on changed files after every write or modification, specifically to catch deprecated API usage. Combined with `antd doctor` (project config diagnosis) and `antd env` (environment snapshot), this gives the agent a closed verification loop that does not depend on the host project having any antd-aware linting configured.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/ant-design/ant-design-cli/main/skills/antd/SKILL.md
+
+## A self-check pass measured to cut escapes fourfold
+
+Astryx · full record: https://state-of-ai-in-design-systems.netlify.app/systems/astryx.md
+
+The generated agent file ends by making the model re-read its own output and replace any `className=`, inline style, raw layout element, imported CSS or hardcoded value. The rule is there because it was tested: the code comment beside it records that rules alone still leave raw CSS in 11-13% of runs on complex UIs, and that the re-read pass cuts that roughly fourfold at negligible token cost. It is also the arm that won a three-way trial: a control that appends nothing, a one-paragraph re-read, and a four-step mandatory audit opening “STOP — MANDATORY SELF-AUDIT”. The cheap middle arm shipped, not the forceful one. `doctor` and `validate-integration` give the same loop a CI-safe exit code.
+
+[verbatim snippet omitted]
+
+Source: https://github.com/facebook/astryx/blob/main/packages/cli/foundation/agent-docs/agent-docs.mjs
+
+## axe-core validation loop with capability-scoped tools
+
+Atlassian Design System · full record: https://state-of-ai-in-design-systems.netlify.app/systems/atlassian-design-system.md
+
+A three-step loop is baked into the tool graph: `ads_analyze_a11y` (JSX string → heuristic/axe findings) → `ads_suggest_a11y_fixes` (violation string → ADS-biased ‘recipe map’ fixes) → `ads_get_a11y_guidelines` (topic guidance). The descriptions are unusually honest about their own limits: ‘not every finding maps to a specific ADS component fix’, ‘Does not replace testing in a real browser with assistive technologies’, which reduces false confidence. The live-browser variant `ads_analyze_localhost_a11y` is gated by deployment: ‘it is **only exposed when this MCP runs locally**, not in the remote MCP deployment.’ The package depends on axe-core, @axe-core/playwright and @axe-core/puppeteer to back this.
+
+[verbatim snippet omitted]
+
+Source: https://unpkg.com/@atlaskit/ads-mcp@1.7.1/dist/esm/tools/analyze-a11y/list-analyze-a11y-tool.js
+
+## Published head-to-head context-delivery evals
+
+Atlassian Design System · full record: https://state-of-ai-in-design-systems.netlify.app/systems/atlassian-design-system.md
+
+Atlassian ran an eval (agents generating a login screen) comparing four context strategies and published token usage, wall time, and turn counts: no context ~5% tokens / 4m19s / 43 turns; ADS MCP ~80% / 5m01s / 35.1 turns; ADS Skill ~80% / 5m23s / 36 turns; DESIGN.md ~30% / 6m46s / 45.3 turns. They report DESIGN.md consumed ‘92% more tokens’ than MCP with ‘2.7x the variance in token consumption between runs’, and (the most useful negative finding in the study) that DESIGN.md ‘frequently caused agents to re-create components rather than use the existing system’, because it is ‘a guide on how to re-implement’ rather than ‘an instruction manual to using the existing design system’. Separate blog figures for the structured-content/MCP work: ‘52% accuracy improvement in AI calls’, ‘34% faster on average across ADS specific tasks’.
+
+[verbatim snippet omitted]
+
+Source: https://www.atlassian.com/blog/how-we-build/atlassians-design-md-is-here-what-we-learned-testing-portable-design-context-in-practice
+
+## Self-check validation list of known silent failures
+
+Carbon Design System · full record: https://state-of-ai-in-design-systems.netlify.app/systems/carbon-design-system.md
+
+A ‘Result Validation — Critical Items’ checklist framed as ‘the non-obvious failures that slip through most often’. It is a post-generation lint pass the model runs against itself. It names exact response fields (use `example_clean`, not `example`), forbids a specific wrong remediation (stub variant → use `requery_hint`, never increase `size`), and encodes silent-failure knowledge like IBM Products’ `pkg.component.X = true` flags and DataTable being absent from the code index.
+
+[verbatim snippet omitted]
+
+Source: https://carbondesignsystem.com/developing/carbon-mcp/files/carbon-builder.zip
+
+## Migration validation loop: codemod dry-run → typecheck → lint → build → grep for leftovers
+
+Chakra UI · full record: https://state-of-ai-in-design-systems.netlify.app/systems/chakra-ui.md
+
+The strongest enforcement mechanism Chakra ships to consumers. The migrate skill ends with a checkbox list the agent must work through, closing with a literal grep it has to run to prove no v2 imports survive. That converts ‘did the migration work’ from a model judgment into a shell command with an observable exit condition.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/chakra-ui/chakra-ui/HEAD/skills/chakra-ui-migrate/SKILL.md
+
+## Publishing the eval that justifies the skill
+
+Coinbase Design System (CDS) · full record: https://state-of-ai-in-design-systems.netlify.app/systems/coinbase-cds.md
+
+The skill’s README carries its own benchmark, iteration 4 dated 2026-07-22. Of a 10-task suite it reports the 8 coding and review tasks separately, at 100% with the skill against 75.0% without, and the widest per-task gaps are a deprecated-component trap at 17% and illustration sizing at 40%. AGENTS.md requires the numbers be written back after any eval run, and the token column is marked unavailable rather than quietly dropped. The grader is Anthropic’s skill-creator, vendored into the repo and pinned in `skills-lock.json` by a recorded content hash.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/coinbase/cds/8a553e592884490f47365f0feafba6d5e5971f79/skills/cds-code/README.md
+
+## Named the failure mode: “Your LLM ignores the instructions and skills”
+
+daisyUI · full record: https://state-of-ai-in-design-systems.netlify.app/systems/daisyui.md
+
+daisyUI’s marketing is an unusually explicit, receipts-first critique of the skill/rules paradigm every other system in this study relies on, complete with a mocked-up log of a model reading SKILL.md, truncating two reference files at ‘Lines 1 to 120’, partially ignoring four more and skipping quality-checks.md entirely. It is the clearest articulation in the dataset of *why* prohibition-style instruction files under-perform, and it is used to justify moving enforcement from prose into tool boundaries.
+
+[verbatim snippet omitted]
+
+Source: https://daisyui.com/blueprint/
+
+## Builder-side: mandate an external MCP as the anti-hallucination source of truth
+
+daisyUI · full record: https://state-of-ai-in-design-systems.netlify.app/systems/daisyui.md
+
+On the maintainer side, daisyUI’s own Copilot instructions do not ask the model to be careful; they redirect it to a tool. Context7 MCP is named twice as the required lookup path for syntax and package information, paired with ‘do not make up answers’ and ‘Do not guess, do not hallucinate’. Workspace rules add hard directory prohibitions and a dependency-approval gate.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/saadeghi/daisyui/HEAD/.github/instructions/workspace.instructions.md
+
+## Hook-enforced validation loop on every edit
+
+HeroUI · full record: https://state-of-ai-in-design-systems.netlify.app/systems/heroui.md
+
+Rather than asking the agent to remember to lint, .claude/hooks.mjs runs prettier check pre-edit and `pnpm lint --fix` + `tsc --noEmit --skipLibCheck` post-edit, feeding results back into the transcript; a denylist throws outright for protected files. Deterministic enforcement outside the model’s discretion.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/heroui-inc/heroui/HEAD/.claude/hooks.mjs
+
+## Scaffolding-first + validation-loop checklist for contributor agents
+
+Nuxt UI · full record: https://state-of-ai-in-design-systems.netlify.app/systems/nuxt-ui.md
+
+AGENTS.md hands the agent a copy-able progress checklist whose first step is the CLI scaffolder (so structure is generated, not invented) and whose last three steps are the three commands that must pass. The same triad is repeated in ‘Before Submitting’. Contributor agents therefore cannot declare done without running lint, typecheck and tests.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/nuxt/ui/v4/AGENTS.md
+
+## Eval-gated skills with a 1.0 no-false-positive gate
+
+PatternFly · full record: https://state-of-ai-in-design-systems.netlify.app/systems/patternfly.md
+
+The strongest technique found in this study so far: ai-helpers ships an eval harness (`eval//eval.yaml` + case workspaces with fixture .tsx/.scss files and `annotations.yaml`) run by the `Skill Evals` GitHub Action on any PR touching `plugins/*/skills/**`. Judges are Python `check` blocks; thresholds are explicit. Two judges demand a perfect 1.0 pass rate: `routes_to_subskills` and `gate_skip_non_pf`, the latter failing the build if the router mentions any `pf-*` skill inside a non-PatternFly project. MCP is explicitly denied during evals (`deny: mcp__*`) so the harness measures the prompt’s own influence, not retrieval.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/patternfly/ai-helpers/main/eval/pf-assist/eval.yaml
+
+## Deterministic grep commands instead of model judgment
+
+PatternFly · full record: https://state-of-ai-in-design-systems.netlify.app/systems/patternfly.md
+
+Audit skills hand the model exact regexes and ripgrep invocations rather than asking it to ‘look for problems’. pf-import-check ships three `rg` commands targeting the specific import mistakes PF’s packaging invites (charts must come from `/victory`, chatbot and component-groups from `dist/dynamic/*`), plus the corrected import lines verbatim. pf-color-scan specifies HEX/RGB/HSL regexes, the 148-name X11 list, a property filter, and an exception carve-out so token *definitions* are not flagged.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/patternfly/ai-helpers/main/plugins/react/skills/pf-import-check/SKILL.md
+
+## ERROR/WARN severity report contract with fix strings
+
+PatternFly · full record: https://state-of-ai-in-design-systems.netlify.app/systems/patternfly.md
+
+pf-component-check enumerates ~13 families of structural violations as a lookup table (e.g. `` direct under ``, `` without ``, `` without dataLabel = WARN) and pins the output to a lint-like format with severity, path:line, found, and fix. It also constrains autonomy: only unambiguous structural fixes may be applied; anything design-affecting must be reported and asked about.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/patternfly/ai-helpers/main/plugins/react/skills/pf-component-check/SKILL.md
+
+## Hard tool-gated validation loop (“REQUIRED FINAL STEP”)
+
+Primer · full record: https://state-of-ai-in-design-systems.netlify.app/systems/primer-github.md
+
+The Primer MCP server ships Stylelint as an MCP tool and writes the tool description as a completion precondition, not a suggestion: the agent is told it literally cannot finish a CSS task without a passing `lint_css` run. The server runs Stylelint with `--fix`, returning autofixed output on success and an explicit ‘❌ Errors without autofix remaining’ block on failure, giving the model a repair signal to loop on. `find_tokens` reinforces it from the other end: ‘After identifying tokens and writing CSS, you MUST validate the result using lint_css.’
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/primer/react/HEAD/packages/mcp/src/server.ts
+
+## Build-toolchain validation loop before declaring done
+
+React Spectrum / Spectrum 2 (S2) · full record: https://state-of-ai-in-design-systems.netlify.app/systems/react-spectrum-s2.md
+
+The S2 skill closes with a compulsory verification section that exploits the style macro being a build-time construct, so a typecheck/build run doubles as a design-system linter. Console warnings are promoted to hard failures. The migration skill repeats the pattern as its Step 7.
+
+[verbatim snippet omitted]
+
+Source: https://react-spectrum.adobe.com/.well-known/skills/react-spectrum-s2/SKILL.md
+
+## Deterministic scoring rubric with anti-vibe language
+
+React Spectrum / Spectrum 2 (S2) · full record: https://state-of-ai-in-design-systems.netlify.app/systems/react-spectrum-s2.md
+
+The audit skill removes model judgment from the final number: fixed severity weights, a closed-form per-category formula, fixed category weights, and an instruction forbidding estimation. Paired with a citation-integrity rule.
+
+[verbatim snippet omitted]
+
+Source: https://react-spectrum.adobe.com/.well-known/skills/spectrum-audit/references/scoring-rubric.md
+
+## Verify Before You Use — no artifact without a registry lookup
+
+Salesforce Lightning Design System · full record: https://state-of-ai-in-design-systems.netlify.app/systems/salesforce-slds.md
+
+The single strongest anti-hallucination construct found in SLDS. The apply skill names the failure mode (agents inventing hook names by interpolating patterns), then bans emission of any hook, utility, blueprint class, or icon that a bundled search script hasn’t confirmed. A whole section, ‘Hook Naming Traps’, enumerates families where the numbering intuition breaks.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/forcedotcom/sf-skills/main/skills/design-systems-slds-apply/SKILL.md — Path in tarball: package/skills/design-systems-slds-apply/SKILL.md
+
+## Mandatory linter-first migration workflow
+
+Salesforce Lightning Design System · full record: https://state-of-ai-in-design-systems.netlify.app/systems/salesforce-slds.md
+
+The SLDS 1→2 migration skill opens with an all-caps non-negotiable: the agent must run `slds-linter --fix .` as step 1 before any reasoning, so deterministic autofix handles the mechanical cases and the model only spends judgment on the residue (mostly color-hook selection, which the skill explicitly flags as context-dependent).
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/forcedotcom/sf-skills/main/skills/design-systems-slds2-migrate/SKILL.md — Path in tarball: package/skills/design-systems-slds2-migrate/SKILL.md
+
+## Scored compliance gate with an explicit degradation formula
+
+Salesforce Lightning Design System · full record: https://state-of-ai-in-design-systems.netlify.app/systems/salesforce-slds.md
+
+The validate skill turns ‘is this on-system?’ into a number: Linter Compliance = 100 − (violations × 10), combined with Theming, Accessibility, Code Quality, and Component Usage. It even specifies a renormalized weighting for when the linter can’t run (no Node, CI sandbox), so the agent can’t silently skip verification and still claim a passing grade; it must mark ‘Linter not run’ in the report header. Step 3 is a ‘Required manual review gate’.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/forcedotcom/sf-skills/main/skills/design-systems-slds-validate/SKILL.md — Path in tarball: package/skills/design-systems-slds-validate/SKILL.md
+
+## MCP-side audit checklist as a post-generation validation loop
+
+shadcn/ui · full record: https://state-of-ai-in-design-systems.netlify.app/systems/shadcn-ui.md
+
+The MCP server exposes a tool whose whole purpose is to make the agent self-review after generating code. The tool description is written as an instruction to the model (‘Make sure to run the tool after all required steps have been completed’), and the returned payload is a markdown checkbox list that pushes the agent into lint/typecheck/browser verification, including chaining to Playwright MCP.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/shadcn-ui/ui/main/packages/shadcn/src/mcp/index.ts
+
+## Committed eval suite for the skill (rule-level assertions)
+
+shadcn/ui · full record: https://state-of-ai-in-design-systems.netlify.app/systems/shadcn-ui.md
+
+skills/shadcn/evals/evals.json holds prompt → expectations pairs where each expectation is a restatement of a Critical Rule (‘Uses gap-* instead of space-y-*’, ‘No manual dark: color overrides’). This turns the coercion rules into a regression-testable contract on model output, which is rare among design systems.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/shadcn-ui/ui/main/skills/shadcn/evals/evals.json
+
+## Compiler-in-the-loop validation with bounded retry
+
+Shopify Polaris · full record: https://state-of-ai-in-design-systems.netlify.app/systems/shopify-polaris.md
+
+Generated code is typechecked against bundled Polaris .d.ts files in a virtual TypeScript filesystem. On failure the agent must re-search for the named type rather than guess, fix exactly the reported error, and re-validate, up to 3 attempts. This is the strongest anti-hallucination construct found in any system in this study: the agent literally cannot emit a component prop that does not exist in the type declarations.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/Shopify/shopify-ai-toolkit/HEAD/skills/shopify-polaris-app-home/SKILL.md
+
+## Teaching the agent the CI check it will otherwise fail
+
+Cloudscape Design System · full record: https://state-of-ai-in-design-systems.netlify.app/systems/cloudscape-design-system.md
+
+The only ‘Conventions to watch’ entry in the main AGENTS.md is the PR-title lint, spelled out with the exact allowlist, the exact workflow file that enforces it, an explicit failing example (`feat(table): …` fails), and a substitution rule (‘use chore: for documentation and tooling changes’). Pre-emptive loop-closing: rather than letting the agent discover the failure from CI, the enumerated grammar is stated up front. Weak form, though: nothing instructs agents to run lint/tests themselves before proposing changes.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/cloudscape-design/components/HEAD/AGENTS.md
+
+## Mandatory verification loop + cross-vendor agent-reviews-agent handoff
+
+Mantine · full record: https://state-of-ai-in-design-systems.netlify.app/systems/mantine.md
+
+AGENTS.md/CLAUDE.md gate “done” behind a fixed command sequence (typecheck, oxlint on changed files, format, build, targeted jest, conditional stylelint for CSS changes, conditional syncpack for dependency changes). The unusual part is the tail: the agent must shell out to detect a second AI tool and hand its own uncommitted diff over for review. A Claude session is instructed to route its work through OpenAI’s Codex CLI as reviewer before finalizing. Capability-probed with `command -v`, so it degrades gracefully when absent.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/mantinedev/mantine/master/AGENTS.md
+
+## Mandatory contributor validation loop (7-step pre-PR checklist incl. a prose linter)
+
+Material UI (MUI) · full record: https://state-of-ai-in-design-systems.netlify.app/systems/material-ui.md
+
+Builder-side. The root AGENTS.md ends with an ordered gauntlet the agent must run before proposing a PR: prettier, eslint, tsc, unit tests, then conditional regeneration steps, `pnpm proptypes && pnpm docs:api` if the API changed, `pnpm docs:typescript:formatted` if demos changed (demos must be authored in TypeScript, JS is generated), and `pnpm vale` for prose. CI independently fails if generated a11y JSON is stale (‘CI fails if any are stale’), so the loop is enforced, not advisory.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/mui/material-ui/HEAD/AGENTS.md
+
+## Effort-tiered review skill with precision/recall bias switching
+
+Material UI (MUI) · full record: https://state-of-ai-in-design-systems.netlify.app/systems/material-ui.md
+
+Builder-side. MUI’s shared pr-review skill goes well past ‘review the diff’. It exposes five named effort levels that change subagent fan-out AND the model’s error preference: medium is a precision bias (‘every finding actionable’), high/xhigh/max deliberately flip to recall (‘missed bug ships’), with max adding verifier subagents for surviving candidates. It also instructs finders not to self-censor: ‘Finders that silently drop half-believed candidates bypass verify step — dominant cause of misses.’
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/mui/mui-public/HEAD/.agents/skills/pr-review/SKILL.md
+
+## Lint-rule → fix-recipe table, with re-run verification per file
+
+Microsoft Fluent UI · full record: https://state-of-ai-in-design-systems.netlify.app/systems/fluent-ui-microsoft.md
+
+The `/lint-check` skill turns the repo’s custom `@fluentui/*` ESLint rules into a machine-readable remediation table (rule name → what it catches → how to fix), then mandates a per-file verify step: apply the fix, re-run lint on that file, repeat. This is the enforcement arm behind AGENTS.md’s prohibitions: the prose bans `React.FC`, and `@fluentui/no-global-react` makes it fail CI, and the skill teaches the agent how to close the loop.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/microsoft/fluentui/master/.agents/skills/lint-check/SKILL.md
+
+## Visual verification loop: per-component Storybook + Playwright screenshot
+
+Microsoft Fluent UI · full record: https://state-of-ai-in-design-systems.netlify.app/systems/fluent-ui-microsoft.md
+
+`/visual-test` closes the see-what-you-built loop. It pins an exact tool version (`npx -y @playwright/cli@0.1.1`) so nothing is installed globally, and hard-constrains the agent to boot only the per-component stories package via the nx `storybook` target, because the full Storybook would drag in 74 packages. It even encodes a temporal caveat about workspace snapshots older than April 2026, and an explicit stop-and-ask branch when the stories package doesn’t exist.
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/microsoft/fluentui/master/.agents/skills/visual-test/SKILL.md
+
+## Auto-fixable codemod rule as a migration lever (deterministic, not AI)
+
+Nord Design System · full record: https://state-of-ai-in-design-systems.netlify.app/systems/nord-design-system.md
+
+`@nordhealth/no-legacy-classes` ships in the recommended config but disabled by default; consumers enable it, optionally scoped to categories, run `eslint --fix`, then turn it off. A genuine machine-checked convergence loop toward Tailwind v4 + Nord tokens, but framed as a human migration tool, never wired into the skill as something the agent must run.
+
+[verbatim snippet omitted]
+
+Source: https://nordhealth.design/llms-full.txt
+
+## Mandatory validator loop before finalizing output
+
+U.S. Web Design System (USWDS) · full record: https://state-of-ai-in-design-systems.netlify.app/systems/uswds.md
+
+Community uswds-mcp’s skill forbids the agent from declaring done until its own MCP validator tools return clean. This is the strongest coercion mechanism in the USWDS ecosystem, and it is unofficial. Two validators are gated: `validate_uswds_markup` (DOM/class/ARIA/token drift) and `validate_uswds_project_setup` (import paths, CDN usage, global CSS blast radius).
+
+[verbatim snippet omitted]
+
+Source: https://raw.githubusercontent.com/bibekpdl/uswds-mcp/HEAD/.agents/skills/uswds/SKILL.md
