@@ -3,7 +3,7 @@ type: practice-area
 title: Per-Component Documentation Template
 description: The shape of a single component's documentation page — sectional spine, per-section depth, four-audience entry points, generation-vs-authoring seam, tooling decisions, anti-patterns, the version-zero schema the practice ships in week one.
 tags: [extension, documentation, components, mdx, storybook, ai-json, mcp]
-timestamp: 2026-12-08
+timestamp: 2026-12-12
 ---
 
 # 29 — The Per-Component Documentation Template
@@ -41,7 +41,7 @@ A template that surfaces each audience without forcing them to read the whole pa
 
 The minimum viable set, in shipping order:
 
-1. **Header** — name, brand-system version where the component was added or last meaningfully changed, status (stable / beta / deprecated), category (Foundations / Layout / Form / Navigation / Feedback / Data / Overlay).
+1. **Header** — name, brand-system version where the component was added or last meaningfully changed, status (stable / beta / deprecated), category (Foundations / Layout / Form / Navigation / Feedback / Data / Overlay / Commerce).
 2. **Summary card** — one-sentence purpose; primary use case; "see also" alternatives surfaced in the first paragraph rather than buried at the bottom.
 3. **Live example** — the canonical configuration, interactive in Storybook, with a "view code" affordance. Examples-before-specs is the discipline.
 4. **Purpose** — the intent layer; one or two paragraphs of declarative prose covering *what the component is for*.
