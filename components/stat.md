@@ -64,7 +64,7 @@ Ours:
 - **`label`** — string. Required.
 - **`order`** — `metric | headline`, default `metric`. Chooses the reading order (§2). Held with the identity question (§13).
 - **`unit`** — string, optional, rendered in the value's text run.
-- **`change`** — optional object: `{ text, direction, sentiment }`.
+- **`change`** — optional object: `{ text, direction, sentiment, comparison }`.
   - `text` — the visible change, formatted: "+12.4%", "−0.8 pts".
   - `direction` — `up | down | none`. Drives the arrow and the hidden direction word.
   - `sentiment` — `positive | negative | neutral`, **default `neutral`**. Drives colour only, and only if the owner keeps trend colour (§13).
@@ -101,7 +101,7 @@ Stat has **no interactive state**. When a whole metric tile is a link (GOV.UK's 
   - for many figures compared across rows → **Table** (see table);
   - for a status → **Badge** (see badge);
   - for a figure in a sentence → **Text**.
-- **Three to four across, never a wall.** The blocks-and-tiers witnesses lay stats out "2–4 across". Past four, nobody reads them as headlines; that is a table.
+- **Two to four across, never a wall.** The blocks-and-tiers witnesses lay stats out "2–4 across". Past four, nobody reads them as headlines; that is a table.
 - **A change needs a comparison or it is noise.** "+12%" says nothing; "up 12% from last month" says what moved and against what. Analysis Function: "explain the overall trend and highlight specific areas of interest". If there is no meaningful comparison, leave the change out.
 - **Marketing figures need a source.** A public claim of a number is an objective claim. The UK CAP Code requires marketers to "hold documentary evidence to prove claims that consumers are likely to regard as objective", and says qualifications "must not mislead by not being presented clearly" (CAP Code, rules 3.7 and 3.10). The Stat carries a footnote marker; the source note sits with the block (§7). What other markets require is unread (09 §1.49).
 - **Round headline figures.** A headline is a takeaway, not a ledger: "1.2 million", "about one-third (32%)". The exact figure belongs in the table or report the Stat summarises.
@@ -118,7 +118,7 @@ Stat is static text, so the whole of its accessibility is reading order, the wor
 - **Red and green are the same colour to many readers.** Simulating deuteranopia on Ant's demo colours (`#3f8600` up, `#cf1322` down) gives two olive browns 1.03:1 apart (Machado et al. 2009 matrix; indicative, scan §3). Colour can add to the direction word and arrow; it cannot replace them.
 - **Change text meets 4.5:1.** It is text, usually small. Chakra's `fg.success` (`#16a34a`) is 3.30:1 on white and Mantine's light-scheme green (`#2b8a3e`) 4.37:1, below 4.5:1 for normal text; Ant's `#3f8600` passes at 4.54:1 (computed). Use checked status-foreground tokens, never a raw palette step (See 31-color-systems).
 - **No live region on a Stat.** A dashboard that refreshes twelve Stats with `aria-live` reads twelve numbers at the user. When a refresh matters, the region announces once — "Figures updated 10:42" — through the toast live-region pattern (see toast); 4.1.3 asks for status messages to be programmatically determinable, not for every value to speak.
-- **Count-up animation and assistive technology.** A count-up library writes each frame's number into the DOM. countup.js (2.10.1) also **replaces the server-rendered value with its start value, 0**, the moment it is constructed, so a screen reader that reaches the figure before the animation runs, a crawler, and a page whose script fails all get "0" (scan §4). Mantine's `RollingNumber` avoids this: the root is `role="img"` named with the final value and every rolling digit is `aria-hidden`. This is one more reason for our no-animation default (§8).
+- **Count-up animation and assistive technology.** A count-up library writes each frame's number into the DOM. countup.js (2.10.1) also **replaces the server-rendered value with its start value, 0**, the moment it is constructed, so a screen reader that reaches the figure before the animation runs, a crawler, and a page whose script fails all get "0" (scan §4). Mantine's `RollingNumber` avoids this: the root is `role="img"` named with the final value and every rolling digit is `aria-hidden`. Its `withLiveRegion` opt-in turns the root into `role="status"`; leave it off, since a Stat carries no live region. This is one more reason for our no-animation default (§8).
 - **Abbreviations need their expansion.** "1.2M", "192.1k" and "12L" are abbreviations; WCAG 3.1.4 (AAA) asks for "a mechanism for identifying the expanded form", and how screen readers say "1.2M" is unverified. Our default (§9), held for the owner (§13), is the long form in headline order ("1.2 million") and the short form only in dense metric rows, with the exact figure reachable in the table or report the row summarises.
 - **Linked tiles.** When a whole metric is one link (GOV.UK, Polaris), the link's accessible name is the whole Stat: keep it short. GOV.UK underlines the label rather than the number. Never nest a second link (an info link, a source footnote) inside the tile link; move the footnote outside.
 - **Labels wrap, values never truncate.** Mantine truncates the label with an ellipsis; a truncated label is a value with no meaning at 320px or at 200% text (1.4.10, 1.4.4). Mantine's docs already say "Values and deltas are never truncated"; the label needs the same rule.
@@ -144,10 +144,10 @@ Stat is static text, so the whole of its accessibility is reading order, the wor
 
 Formatting rules for whatever produces the string — the application under our default (§3), or the component if the owner moves formatting inside (§13). Outputs from Node v22.23.5 (ICU 78.3, CLDR 48.0):
 
-- **Grouping and decimals come from the locale.** Ant's formatter groups every locale by threes with "," and "." unless the author passes separators, so `en-IN` gets 1,234,567 rather than 12,34,567 (scan §3). Use `Intl.NumberFormat` (See 13-internationalization-and-rtl).
+- **Grouping and decimals come from the locale.** Ant's formatter groups every locale by threes. Its separator props change only the characters, so `en-IN` gets 1,234,567 rather than 12,34,567 unless the author supplies a `formatter` (scan §3). Use `Intl.NumberFormat` (See 13-internationalization-and-rtl).
 - **Compact notation is locale data, not a suffix.** 1,234,567 is "1.2M" in `en-US`, "1.2m" in `en-GB`, "1,2 Mio." in `de-DE`, "123万" in `ja-JP` and `zh-CN`, "12L" in `en-IN`, "١٫٢ مليون" in `ar-EG`. 1,500 is "1.5K" in `en-US` but "1500" in `de-DE`, which does not compact thousands. Appending "K" or "M" to a divided number is wrong in most of these. `compactDisplay: "long"` gives the spoken form: "1.2 million", "1,2 Millionen", "12 lakh".
 - **Significant figures move with the grouping.** `ja-JP`'s 万 is ten thousand, so "123万" keeps three significant figures where `en-US` keeps two; a layout sized for "1.2M" must allow for that.
-- **Signs and percentages through `signDisplay` and `style: "percent"`**: "+12.4%" in `en-US`, "+12,4 %" in `de-DE` (a no-break space before the sign).
+- **Signs and percentages through `signDisplay` and `style: "percent"`**: "+12.4%" in `en-US`, "+12,4 %" in `de-DE` (a no-break space before the percent sign).
 - **Direction of the change in RTL.** Wrap the change figure in `<bdi>` (Mantine uses `<bdi dir="ltr">`) so "+12%" is not reordered in an RTL label. The arrow means up and down, not forward and back, so it does not mirror (See 13-internationalization-and-rtl on icon directionality).
 - **Colour meaning varies by market.** In mainland China "Green means down; red, the favorite Chinese color, means up" (Linly Lin, *The rules governing the Chinese stock market*, Marketplace, 15 Jul 2015); a Western green-up mapping reads backwards there. This is why sentiment is data and colour, if kept, maps from semantic tokens that a market can remap (13: "never name a color token after a connotation").
 - **Digits.** `ar-EG` defaults to Arabic-Indic digits; Carbon for IBM.com forces Latin digits for every locale with `numberingSystem: 'latn'`. Which one a market shows is the locale's choice (`-u-nu-latn`), not the component's.
@@ -191,7 +191,7 @@ The field: `Stat` (Chakra, Mantine), `Statistic` (Ant, Primer Brand), `Metric` (
 - **Count-up animation.** Our default: never. The alternative: allowed once, under one second, only under `prefers-reduced-motion: no-preference`, from a final value already in the HTML and the accessible name (§8).
 - **Abbreviated display.** Our default: long compact form ("1.2 million") in headline order, short form ("1.2M") only in dense metric rows with the exact figure reachable elsewhere. The alternative: short form everywhere (Chakra's "192.1k", GOV.UK's "1M").
 - **Formatting boundary.** Our default: values arrive formatted, as 13 says and as Price holds by default (see price, held there too). The alternative: Stat takes a number and a locale and formats with `Intl` (Mantine and Ant format inside, with separator strings).
-- **Catalogue placement.** Filed under Data here, beside Price; the alternative is a content or marketing heading, which the catalogue does not have.
+- **Catalogue placement.** Filed under Data here, beside Table, List and Tree (Price sits under Commerce, owner decision 2026-12-12, #158); the alternative is a content or marketing heading, which the catalogue does not have.
 
 ## 14. Sources cited
 
@@ -288,7 +288,7 @@ accessibility:
   reading-order: "value and label one phrase in visual order (GOV.UK 'single dictation'); value inline-block, label block, a hidden space between"
   semantics: "lone Stat: text in a div; group in metric order: one dl, div per Stat; headline strip: ul; value never a heading; label a heading only when it titles a card holding more"
   change: "visible direction word + amount + comparison by default; compact '+12.4%' only with a hidden direction word; arrow aria-hidden; figure in <bdi>"
-  colour: "never the only carrier; red/green collapse under deuteranopia (Ant demo 1.03:1 simulated); change text >= 4.5:1 via checked status tokens (Chakra fg.success 3.30:1, Mantine green-9 4.37:1 fail)"
+  colour: "never the only carrier; red/green collapse under deuteranopia (Ant demo 1.03:1 simulated, indicative); change text >= 4.5:1 via checked status tokens (Chakra fg.success 3.30:1, Mantine green-9 4.37:1 fail)"
   live-updates: "Stat never announces; the region announces one refresh message via the toast live-region pattern"
   abbreviations: "short compact forms are abbreviations (3.1.4 AAA); long form in headline order; exact figure reachable for dense rows"
   reflow: "labels wrap, values never truncate"
@@ -309,7 +309,7 @@ motion:
 i18n:
   formatting: "Intl.NumberFormat: grouping, decimals, digits from the locale; never separator strings (Ant groups every locale by threes)"
   compact: "locale data: en-US 1.2M, en-GB 1.2m, de-DE 1,2 Mio. (and 1500 uncompacted), ja/zh 123万, en-IN 12L, ar-EG ١٫٢ مليون; compactDisplay long for the spoken form"
-  signs: "signDisplay exceptZero; percent style; de-DE '+12,4 %'"
+  signs: "signDisplay exceptZero; percent style; de-DE '+12,4 %' (no-break space before the percent sign)"
   bidi: "change figure in <bdi>; the up/down arrow does not mirror"
   colour-meaning: "mainland China red = up, green = down; sentiment is data and colour maps through remappable semantic tokens"
   expansion: "labels and change text wrap below the value"
@@ -335,7 +335,7 @@ notes:
     - "count-up animation: never (practice default) vs allowed once, under 1s, reduced-motion-gated, from a final value already in the HTML (Mantine RollingNumber, NumberFlow, Ant's react-countup demo, Primer Brand animate) — HELD for owner"
     - "abbreviated display: long compact form in headline order, short in dense rows (practice default) vs short everywhere (Chakra docs, GOV.UK '1M') — HELD for owner"
     - "formatting boundary: values arrive formatted (practice default; 13, as Price) vs Stat formats (Mantine, Ant with separator strings) — HELD for owner"
-    - "catalogue placement: Data (default, beside Price) vs a content or marketing heading — HELD for owner"
+    - "catalogue placement: Data (default, beside Table, List and Tree; Price is under Commerce per #158) vs a content or marketing heading — HELD for owner"
     - "markup: lone Stat as text, group as one dl with div wrappers (practice; Tremor Blocks, Cloudscape dl) vs a dl per Stat (Chakra) vs plain divs throughout (Mantine, Ant) vs heading labels (Polaris)"
     - "change wording: fully visible direction word and comparison (practice) vs compact sign with hidden direction word (Mantine) vs sign and colour only (Tremor Blocks, Ant demo)"
   unverified:
