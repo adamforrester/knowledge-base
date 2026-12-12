@@ -122,7 +122,7 @@ The two passes counted different witness sets — the first seven marketing, fou
 - **Second wave:** carousel band, testimonial, contact, blog list, recommendations, promo and incentives.
 - **SaaS-genre, on demand:** pricing, stats, logo wall, bento, team.
 
-The first wave implies component briefs the catalogue lacked — Carousel, Button group, Rating, Price and a swatch or variant picker (all since briefed; see `components/carousel.md`, `components/button-group.md`, `components/rating.md`, `components/price.md` and `components/swatch-picker.md`) — and the later waves add Stat, Logo and Quote (tracked as issue #67).
+The first wave implies component briefs the catalogue lacked — Carousel, Button group, Rating, Price and a swatch or variant picker (all since briefed; see `components/carousel.md`, `components/button-group.md`, `components/rating.md`, `components/price.md` and `components/swatch-picker.md`) — and the later waves add Stat (since briefed; see `components/stat.md`, which holds for the owner whether the stats strip's big number and the metric card's figure are one component), Logo and Quote (tracked as issue #67).
 
 ## Facet or layer — decided
 

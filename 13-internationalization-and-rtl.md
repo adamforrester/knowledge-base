@@ -3,7 +3,7 @@ type: practice-area
 title: Internationalization and RTL
 description: i18n, l10n, and RTL as DS architecture. Logical properties, text expansion, multi-script typography, locale-aware tokens, RTL component mirroring.
 tags: [extension, i18n, l10n, rtl, multi-script]
-timestamp: 2026-12-05
+timestamp: 2026-12-12
 ---
 
 # 13 — Internationalization, Localization, and RTL
@@ -296,7 +296,7 @@ The pattern for display components:
 <NumberDisplay value={formatNumberForLocale(value, locale)} />
 ```
 
-The component receives a string and styles it. The locale-aware formatting is application work using `Intl.*` APIs. **This keeps the component free of locale knowledge and makes new locales additive — no DS changes needed.**
+The component receives a string and styles it. The locale-aware formatting is application work using `Intl.*` APIs. **This keeps the component free of locale knowledge and makes new locales additive — no DS changes needed.** (See `components/stat.md` §9: compact notation is locale data, not a suffix — 1,234,567 is "1.2M" in `en-US`, "1,2 Mio." in `de-DE`, "123万" in `ja-JP` and "12L" in `en-IN`; Stat holds the same formatting boundary as Price by default, held for the owner.)
 
 ### Navigation patterns in RTL
 
