@@ -433,6 +433,13 @@ Inline cross-references added from 10's new sections to 03 / 04 / 13 / 17 / 24 /
 - **Likely path: usability evidence, not more field reading** — a Baymard Premium read if an engagement licenses it, or a moderated test of top-down versus symmetric availability on a two-option apparel product in the first commerce engagement that ships the picker.
 - **Status:** open. Connects to §1.47 (the other commerce display question the first-wave briefs raised) and 31-color-systems (the disabled-state contrast line the unavailable marks must meet).
 
+### 1.49 Statistical claims in marketing blocks — substantiation, sourcing and footnote conventions
+
+- **The gap (surfaced 2026-12-12 by the Stat brief, issue #67).** A stats strip on a marketing page makes objective claims in its largest type ("+25% increase in developer speed", "1.2 million customers"), and the practice has no sourced position on what such a claim must carry: a source, a date, a sample, the basis of a comparison, where the qualification sits and how prominent it must be. components/stat §5 and §7 rest on one primary source: the UK CAP Code requires marketers to "hold documentary evidence to prove claims that consumers are likely to regard as objective" and says qualifications "must not mislead by not being presented clearly" (CAP Code, non-broadcast, rules 3.7 and 3.10). The US FTC's rules, the EU's unfair-commercial-practices regime and the UK Statistics Authority's reporting standards were not read: the scan did not reach the FTC or EU rules, and the UK Statistics Authority page returned 403 (`_research/_inbound/2026-12-12-component-stat/claude-scan.md` §14).
+- **Why it matters to the component, not only to legal.** The brief already assumes the answer's shape: a footnote marker on the value linking to a source note inside the block, never a tooltip, and never inside a linked tile. Whether that is enough — whether a market needs the qualification beside the figure rather than below the block, or a date on every claim — decides the content model of the stats strip section, and an agency will be asked on its first regulated client.
+- **Likely path: a primary-source read of the FTC and EU rules alongside the CAP Code in the first engagement that ships a stats strip, with the client's counsel, then a short addendum to components/stat §7.** Not legal advice; a checklist of what the component and its section must be able to express.
+- **Status:** open. Connects to §1.47 (the other display question where the law shapes a component's content model) and §5.17 (compliance-first products).
+
 ---
 
 ## 2. Temporal gaps

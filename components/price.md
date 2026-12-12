@@ -157,7 +157,7 @@ The field: `Money` and `ProductPrice` (Hydrogen), `DisplayPrice` with `CurrentPr
 - **Composes with:** Text (every part is text set in the ramp — see text). Price places no other catalogue component.
 - **Hosted by:** the product card (a domain card; see card), Table and List for cart and order lines (see table, list), the carousel rail of recommendations (see carousel), the product detail buy box and the cart (the blocks-and-tiers run's buy box and cart regions; See 36-composition-tiers-and-sections).
 - **Sits beside:** Badge ("Sale", "Sold out" — placed by the host; see badge), Inline Message (why a price is unavailable; see inline-message).
-- **Alternative to:** Text, for an amount in prose; a money field, for an editable amount.
+- **Alternative to:** Text, for an amount in prose; a money field, for an editable amount; Stat, for a money figure reported rather than charged — revenue on a dashboard, a figure in a stats strip (one component by default, held — see stat §13).
 - **Supersedes:** hand-built "was/now" markup per template; `{{ symbol }}{{ amount }}` string concatenation.
 - **Superseded by:** nothing in the catalogue.
 
