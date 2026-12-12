@@ -60,7 +60,7 @@ The field has **overwhelmingly converged on the compound-component pattern** for
   - **density:** comfortable / compact.
 
 ## 5. Usage guidance
-- **Use a Card for:** grouping related content into a **bounded, in-flow surface** — a product/article tile (its rating line is a rating display — see rating; its price, sale markup and "From" qualifier are the Price component's — see price; its colour swatches are the variant picker's — see swatch-picker), a profile, a dashboard widget, a settings group, a media preview. The signal: the content forms a *unit* that benefits from a visual boundary and often tiles alongside peers.
+- **Use a Card for:** grouping related content into a **bounded, in-flow surface** — a product/article tile (its rating line is a rating display — see rating; its price, sale markup and "From" qualifier are the Price component's — see price; its colour swatches — see swatch-picker, which holds whether they are the picker's own card mode), a profile, a dashboard widget, a settings group, a media preview. The signal: the content forms a *unit* that benefits from a visual boundary and often tiles alongside peers.
 - **Card vs the alternatives (the boundaries):**
   - **vs Box** — the boundary is *visual chrome*: if the container needs a border/background/shadow to demarcate it from the canvas → Card; if it purely orchestrates spacing/alignment → **Box/Stack** (see box).
   - **vs Section** — the boundary is *semantics and flow*: a **Section** is a semantic document landmark spanning the layout width; a Card is an in-flow *object/entity* (a profile, an article preview). See section for the semantic-region side of the boundary.
