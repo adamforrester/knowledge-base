@@ -277,7 +277,7 @@ states:
   notes:
     sold-out: "exists, not available: practice default selectable, strike + 'sold out' in name; HELD for owner"
     non-existent: "no such combination: practice default native disabled + strike; HELD for owner"
-    hidden: "not offered — values never disappear based on the current selection (Hydrogen guidance)"
+    hidden: "not offered — values never disappear based on the current selection (Hydrogen guidance), unless the owner opts into `nonExistent: hidden` (held, §13)"
     default-selection: "practice default: preselect colour, leave size unset; alternatives first-available (Shopify) or none — HELD for owner"
     single-value: "rendered as text ('Material: Cotton'); whole picker hidden when no option has two or more values"
     availability-model: "top-down, adjacent (Shopify) or symmetric (Hydrogen; in our reading adjacent extended to unset options) — engine setting; the picker renders what it is given"
