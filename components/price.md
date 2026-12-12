@@ -161,7 +161,7 @@ The field: `Money` and `ProductPrice` (Hydrogen), `DisplayPrice` with `CurrentPr
 - **Supersedes:** hand-built "was/now" markup per template; `{{ symbol }}{{ amount }}` string concatenation.
 - **Superseded by:** nothing in the catalogue.
 
-(Tier 1 in 36's model. The commerce families it fills — listing, product detail, cart — are in 36 and the blocks-and-tiers run; locale formatting is 13's; the swatch and rating briefs that will sit beside it in a buy box are not yet written.)
+(Tier 1 in 36's model. The commerce families it fills — listing, product detail, cart — are in 36 and the blocks-and-tiers run; locale formatting is 13's; Rating and the swatch / variant picker sit beside it in the buy box — see rating and swatch-picker, whose selection drives which amount Price shows.)
 
 ## 13. Field POV evolution
 

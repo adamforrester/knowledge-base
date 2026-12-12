@@ -3,7 +3,7 @@ type: practice-area
 title: Gaps and Open Questions
 description: Practice gaps and unanswered questions across the corpus. Sourced inventory of what we don't yet have a POV on.
 tags: [gaps, open-questions]
-timestamp: 2026-12-08
+timestamp: 2026-12-12
 ---
 
 # 09 — Gaps & Open Questions
@@ -425,6 +425,13 @@ Inline cross-references added from 10's new sections to 03 / 04 / 13 / 17 / 24 /
 - **Why it matters to the component, not only to legal.** The brief's API already assumes the answer's shape: the reference price carries a `kind` (previous, lowest-recent, recommended) supplied by the commerce engine, and a lowest-recent or recommended reference is labelled visibly. Whether those three kinds are the right set, which wording each market requires, and whether unit price or a tax-inclusive label is mandatory per market are open, and an EU commerce engagement will be asked.
 - **Likely path: a primary-source read of the directive and its national transpositions in the first EU commerce engagement, with the client's counsel, then a short addendum to components/price.** Not a practice-wide legal position; a checklist of what the component must be able to express.
 - **Status:** open. Connects to §5.17 (compliance-first products) and 13-internationalization-and-rtl (per-market configuration).
+
+### 1.48 Variant availability — which combinations a shopper should see as unavailable, and when
+
+- **The gap (surfaced 2026-12-12 by the swatch / variant picker brief, issue #67).** When a product has two options, "unavailable" depends on how the engine reads the current selection, and the practice has no evidence for which reading shoppers understand. Shopify names two models: "top-down", where an option value is available "if any part of the subtree is purchasable", and "adjacent", where it is available only if that exact combination is (*Support high-variant products*, shopify.dev). Shopify's Hydrogen guidance adds a third, symmetric: "Selecting a later option can make earlier option values unavailable" (`@shopify/hydrogen` 2026.10.4, `skills/hydrogen-variant-form`). Baymard's apparel testing asks that unavailable colours be marked once a size is chosen, on the listing and the product page, and found shoppers "rarely will consider alternative sizes" (Olah, *New Apparel & Accessories UX Research*, Baymard, 30 Oct 2024), but it compares no models (`_research/_inbound/2026-12-12-component-swatch-picker/claude-scan.md` §3, §4, §9).
+- **Why it matters to the component.** components/swatch-picker §4 renders whatever the engine computes, and its held default for unavailable values (sold out selectable, non-existent disabled) only makes sense if the engine's model marks the right values. An engagement will have to choose the model in the commerce configuration, and the practice cannot yet say which.
+- **Likely path: usability evidence, not more field reading** — a Baymard Premium read if an engagement licenses it, or a moderated test of top-down versus symmetric availability on a two-option apparel product in the first commerce engagement that ships the picker.
+- **Status:** open. Connects to §1.47 (the other commerce display question the first-wave briefs raised) and 31-color-systems (the disabled-state contrast line the unavailable marks must meet).
 
 ---
 

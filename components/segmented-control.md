@@ -113,7 +113,7 @@ Two visual models, two distinct implementation challenges (external):
 - **Supersedes:** a radio group misused where a compact immediate switcher is wanted; a row of ad-hoc buttons with hand-rolled active state and no group semantics.
 - **Superseded by:** Tabs when selecting switches whole panels; Select/ActionMenu when the option count grows past ~5; a Toolbar of independent toggles when the options aren't a mutually-related set.
 
-(Built on the Toggle Button atomic (toggle-button) and the ToggleButtonGroup primitive; for single-select it draws on Radio but **diverges on the a11y model** — see radio §5/§6 and the refinement note there. Tabs owns the panel-switching boundary from its side (see tabs §1, §5). See 03-component-library; 29 for the docs template.)
+(Built on the Toggle Button atomic (toggle-button) and the ToggleButtonGroup primitive; for single-select it draws on Radio but **diverges on the a11y model** — see radio §5/§6 and the refinement note there. Tabs owns the panel-switching boundary from its side (see tabs §1, §5). A product option chosen as swatches or size buttons is a radio-group form input, not a segmented control — see swatch-picker. See 03-component-library; 29 for the docs template.)
 
 ## 13. Field POV evolution
 
