@@ -4,11 +4,11 @@ type: component-brief
 title: Rating
 description: The star rating, studied as the two components the field ships under one name — an input that sets a score and a display that reports an average. A single-agent brief from the blocks-and-tiers first wave. By default it splits the input (a native radio group of whole stars, a slider past seven choices) from the display (one image with a complete name, the number and the count beside it), refuses half-star input, never shows five empty stars for "no ratings", carries filled-versus-empty by shape and 3:1 contrast rather than hue, and draws star glyphs from the icon set per glyph.
 tags: [components, form, commerce]
-category: Form
+category: Commerce
 status: stable
 aliases: [rate, star-rating, rating-group, rating-display, review-stars, stars]
 last-audited: 2026-12-08
-timestamp: 2026-12-08
+timestamp: 2026-12-12
 ---
 
 # Rating
@@ -190,7 +190,8 @@ The field uses `Rating` (MUI, Fluent, Spectrum CSS, Atlassian labs), `Rate` (Ant
 - **Identity:** two components, `Rating` and `RatingDisplay` (our default, after Fluent), or one `Rating` with a display mode (MUI, Ant, Ark, Chakra, Base Web). And the display's name: `RatingDisplay` (Fluent), `StarRating` (Carbon for IBM.com, Base Web), or `RatingSummary`.
 - **Star colour:** neutral foreground (Fluent's `neutral` default, Dawn), brand colour, or the yellow convention (MUI, Ant, Atlassian). The evidence fixes the floor — 3:1 for the filled star, by its fill or its outline, and shape carrying state — not the hue. The yellow convention stays viable with a 3:1 outline (Understanding 1.4.11, Figure 6), so the question is genuinely open.
 - **Clearing an optional rating:** an explicit Clear button (our default) or no way back to unset (the APG example's behaviour).
-- **Catalogue placement:** filed under Form here because the input is a form control; the display lives mostly on commerce surfaces, and the catalogue has no commerce category yet.
+
+**Decided:** catalogue placement is Commerce (owner decision, 2026-12-12, #158). The brief had filed Rating under Form, because the input is a form control, while noting that the display lives mostly on commerce surfaces.
 
 ## 14. Sources cited
 
@@ -223,7 +224,7 @@ identity:
   id: rating
   name: Rating
   aliases: [rate, star-rating, rating-group, rating-display, review-stars, stars]
-  category: form
+  category: commerce
   status: stable
 description: >
   A fixed scale of identical symbols (default five stars). Practice default:
@@ -346,4 +347,4 @@ notes:
 
 ---
 
-*Provenance: single-agent field scan, `_research/_inbound/2026-12-08-component-rating/claude-scan.md` (8 December 2026; Claude only — no `external-agent.md`, so no second agent has checked any claim here), issue #67. Path B: straight from the raw scan to this brief, no synthesis file. The scan read primary sources only — documentation pages, published package source on jsDelivr at the versions named, Shopify theme source on GitHub, and the W3C, Google and Shopify reference pages — each on 2026-12-08. Many accessibility claims are source readings and are marked so; nothing was tested with a screen reader, in forced colours or in RTL, and those claims are in `notes.unverified`. Contrast ratios were computed from shipped hex values. The tier placement and the three block families that host Rating come from 36 and the blocks-and-tiers run (`_research/_inbound/2026-11-18-blocks-and-tiers/`). Practice positions, argued from the sources rather than read off any one of them: the input/display split (held for the owner, §13); whole-star input with the APG seven-choice rule deciding radio versus slider; no click-again-to-clear; a complete display name with value, scale, count and noun; nothing for an unrated product; filled-versus-empty by shape with a 3:1 filled star; nearest-half rounding by clipping; glyphs per glyph from the icon set. Four design calls are held for the owner in §13: the component identity and names, the star colour, the clear affordance, and catalogue placement. Conformant to `components/_schema.md`; it uses `subcomponents` and has no `slots`, because no part accepts another catalogue component as a filler. A tier-1 brief carries `subcomponents` here because `Rating.Item` is a named part the parent generates, one per point on the scale, and `Rating.Clear` a Button it renders, both configuration rather than composable. A dual-agent second pass is worth running before the half-star and identity positions harden in an engagement.*
+*Provenance: single-agent field scan, `_research/_inbound/2026-12-08-component-rating/claude-scan.md` (8 December 2026; Claude only — no `external-agent.md`, so no second agent has checked any claim here), issue #67. Path B: straight from the raw scan to this brief, no synthesis file. The scan read primary sources only — documentation pages, published package source on jsDelivr at the versions named, Shopify theme source on GitHub, and the W3C, Google and Shopify reference pages — each on 2026-12-08. Many accessibility claims are source readings and are marked so; nothing was tested with a screen reader, in forced colours or in RTL, and those claims are in `notes.unverified`. Contrast ratios were computed from shipped hex values. The tier placement and the three block families that host Rating come from 36 and the blocks-and-tiers run (`_research/_inbound/2026-11-18-blocks-and-tiers/`). Practice positions, argued from the sources rather than read off any one of them: the input/display split (held for the owner, §13); whole-star input with the APG seven-choice rule deciding radio versus slider; no click-again-to-clear; a complete display name with value, scale, count and noun; nothing for an unrated product; filled-versus-empty by shape with a 3:1 filled star; nearest-half rounding by clipping; glyphs per glyph from the icon set. Three design calls are held for the owner in §13: the component identity and names, the star colour and the clear affordance. Catalogue placement, first held with them, is decided: Commerce (owner decision, 2026-12-12, #158). Conformant to `components/_schema.md`; it uses `subcomponents` and has no `slots`, because no part accepts another catalogue component as a filler. A tier-1 brief carries `subcomponents` here because `Rating.Item` is a named part the parent generates, one per point on the scale, and `Rating.Clear` a Button it renders, both configuration rather than composable. A dual-agent second pass is worth running before the half-star and identity positions harden in an engagement.*

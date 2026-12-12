@@ -4,11 +4,11 @@ type: component-brief
 title: Price
 description: The display of what something costs — a current amount and, when they apply, a reference ("was") price, a savings figure, a range or "from" price, a unit price and a tax note. A single-agent brief and the second first-wave commerce component in the catalogue, after Rating. No product system ships it; every commerce platform does, and they split on whether the component formats money or receives it formatted. It holds that Price is a semantic structure rather than a formatter (amounts arrive formatted, per 13 — the default, held for the owner), that it never does arithmetic (savings and the reference price are data, because the reference is a legal object in the EU), and that a sale is carried by an `s` element and a short hidden label on every amount — never by colour, never by `aria-label` on the amount, never by a duplicate copy hidden from sight.
 tags: [components, data, commerce]
-category: Data
+category: Commerce
 status: stable
 aliases: [money, product-price, display-price, price-label, currency]
 last-audited: 2026-12-08
-timestamp: 2026-12-08
+timestamp: 2026-12-12
 ---
 
 # Price
@@ -206,7 +206,7 @@ identity:
   id: price
   name: Price
   aliases: [money, product-price, display-price, price-label, currency]
-  category: data
+  category: commerce
   status: stable
 description: >
   The display of what something costs: one current amount and, when they
@@ -309,7 +309,7 @@ notes:
     - "range vs 'From': practice 'From' on listings, range where the spread is the information"
     - "trailing zeros: keep (practice, commerce) vs strip (GOV.UK, Hydrogen option) — HELD for owner"
     - "tax note: once per surface (practice; Horizon) vs per amount (Catalyst)"
-    - "catalogue placement: Data (default) vs a new Commerce heading — HELD for owner"
+    - "catalogue placement: Data (first default) vs a new Commerce heading — decided: Commerce (owner decision, 2026-12-12, #158)"
     - "naming: Price component / Money utility — HELD for owner"
   unverified:
     - "EU Directive 98/6/EC Article 6a wording, member-state options and unit-price obligations — EUR-Lex unreadable; only the CJEU press release (C-330/23) and Shopify's help page were read; no legal claim here is advice"
