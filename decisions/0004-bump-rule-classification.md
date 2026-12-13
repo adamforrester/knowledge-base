@@ -7,6 +7,7 @@ tags: [components, schema, decision]
 adr: "0004"
 status: accepted
 decided: 2026-12-08
+schema: components
 schema-version: 1.1.1
 timestamp: 2026-12-08
 ---
@@ -29,7 +30,7 @@ We classify by one test. **A change that makes an existing conforming brief non-
 
 ## Consequences
 
-- `components/_schema.md` states the test and its application to each kind of change, and is the one place the full classification lives. `components/decisions/index.md` and 03-component-library restate the test sentence verbatim and point to `_schema.md` for the rest, so there is one list to keep current rather than three.
+- `components/_schema.md` states the test and its application to each kind of change, and is the one place the full classification lives. `decisions/index.md` and 03-component-library restate the test sentence verbatim and point to `_schema.md` for the rest, so there is one list to keep current rather than three.
 - ADR-0001 to ADR-0003 do not reclassify. ADR-0001 is the baseline. ADR-0002 moved no shape. ADR-0003 added two SCALES keys and the named sub-fields inside them, which is a MINOR under the test, and the position numbers it moved change no key's order relative to another; were it read as a reorder, that is a MINOR too. 1.1.0 stands.
 - Order is locked for authors and MINOR for versioning. A brief written in an earlier order is out of order, not out of contract, and is brought into the new order when next revised, the same as a brief adopting a new key.
 - A demotion to SCALES means a consumer that assumed the key was always present must handle its absence in briefs written after the bump. The MINOR is the signal to check for that.

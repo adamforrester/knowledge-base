@@ -7,6 +7,7 @@ tags: [components, schema, decision]
 adr: "0002"
 status: accepted
 decided: 2026-07-06
+schema: components
 schema-version: 1.0.1
 timestamp: 2026-12-08
 ---

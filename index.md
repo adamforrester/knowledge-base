@@ -4,7 +4,7 @@ type: practice-area
 title: Design Systems Knowledge Base
 description: Adam Forrester's vault on design systems consulting at VML. Numbered files imply both reading order and DS engagement phase.
 tags: [index]
-timestamp: 2026-12-06
+timestamp: 2026-12-13
 ---
 
 # Design Systems Knowledge Base
@@ -68,6 +68,7 @@ A personal knowledge base on design systems consulting, maintained by Adam Forre
 * [Component Briefs Catalogue](/components/index.md) - Field-truth studies of individual components — how the leading systems handle them, where they converge, where they diverge, and the practice's defaults. Upstream of 29's docs page and 30's data file.
 * [Pattern Briefs Catalogue](/patterns/index.md) - Field-truth studies of cross-component patterns — the recurring compositions of components that solve a problem (Forms-as-a-system, Filtering, wizards, app shells, page templates), resolved as decision rules. Upstream of an engagement's pattern library and the practice's POV on composition (03).
 * [Section Briefs Catalogue](/sections/index.md) - Field-truth studies of page sections, the authorable page regions keyed to page role (hero, feature band, product grid, FAQ) that themes and CMSs call sections or blocks. Schema only so far: regions with allowed fillers and counts, layout options, responsive reading order, content model, landmark clause. The third layer beside components and patterns (36).
+* [Schema Decisions](/decisions/index.md) - The one decision log for the component, pattern and section schemas: a numbered record per change to a schema's shape or to the rules that version it, each naming the schema it changes and the version it produced; the changelog the planned MCP server serves.
 
 ## Vocabulary
 
