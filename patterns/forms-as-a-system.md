@@ -9,7 +9,7 @@ goal: ask-for-data
 status: stable
 aliases: [Forms-as-a-system, form orchestration, multi-field form, form system, data-collection shell]
 last-audited: 2026-06-18
-timestamp: 2026-06-18
+timestamp: 2026-12-13
 ---
 
 # Forms-as-a-system
@@ -219,6 +219,22 @@ decision_rules:
   layout:
     - { if: "default", use: "single column, top-aligned labels" }
     - { if: "semantically-paired short fields (name, city/state/zip, MM/YY)", use: "multi-field row, collapses on narrow viewport" }
+rules:
+  lintable:
+    - { rule: "on an invalid submit, focus moves to the error summary when one renders (else to the first invalid field); the summary precedes the first field and each entry is a link that moves focus to its field", check: "submit an invalid instance; assert document.activeElement is the summary (or first invalid field), the summary's DOM position precedes the first field, and activating each link focuses the matching field id" }
+    - { rule: "every invalid field carries aria-invalid=true and aria-describedby pointing at its rendered error text", check: "DOM query on the invalid state: each aria-invalid field's aria-describedby ids resolve to visible error elements" }
+    - { rule: "a pristine field shows no error before its first blur or submit; live feedback on objective, completable rules (password rules, character count) is the one exception", check: "type an invalid value into a field without blurring; assert no error element and no aria-invalid on it (fields carrying objective live feedback excepted)" }
+    - { rule: "submit is never disabled to enforce validation; in flight it shows a pending/busy state; on failure all entered values are preserved", check: "render with invalid fields and assert submit has no disabled attribute; mock a slow request and assert aria-busy or aria-disabled on submit; mock a failure and assert every input value is unchanged" }
+    - { rule: "a conditional field is mounted and unmounted, never disabled or display:none, and sits immediately after its trigger in DOM order; the trigger carries aria-expanded and aria-controls", check: "toggle the trigger; assert the dependent field is absent from the DOM when hidden, is the trigger's next field in tab order when shown, and the trigger's aria-expanded and aria-controls match" }
+    - { rule: "every control has a persistent visible label as its accessible name; the placeholder is never the label", check: "accessibility-tree audit: each input's accessible name comes from a visible label element or aria-labelledby, not from its placeholder" }
+    - { rule: "mark the minority: when most fields are required only the optional ones are marked, as '(optional)' in label text; when most are optional only the required ones are, with a visible legend if an asterisk is used", check: "count required vs optional fields; assert only the minority set carries a marker, in label text, and that an asterisk marker has a legend" }
+  judgement:
+    - "choose the validation regime by audience and stakes: hybrid reward-early, punish-late by default, submit-only and server-authoritative for high-stakes or no-JS services"
+    - "choose the form's shape (sectioned scroll, one question per page, wizard) by branching, info-to-hand, completion context and abandonment stakes; the ~10-15 field band is a heuristic, not a threshold"
+    - "error messages are specific, actionable and blame-free, saying what was wrong and what to do"
+    - "ask only for what you need: delete an optional field rather than mark it"
+    - "match the save model to the form: explicit submit for transactions, autosave for settings-like editing, save-and-resume for long multi-session forms"
+    - "single column by default; share a row only between short, semantically paired fields"
 flow: [pristine, editing-dirty, validating, submitting, success, error-or-partial-failure]
 accessibility_orchestration: >
   Error-summary focus contract (focus the summary on invalid submit; errors as

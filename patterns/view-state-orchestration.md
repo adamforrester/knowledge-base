@@ -7,7 +7,7 @@ tags: [patterns, view-state, loading, empty, error, accessibility, composition]
 tier: composition
 goal: recover-from-error
 status: draft
-timestamp: 2026-06-18
+timestamp: 2026-12-13
 ---
 
 # View-state orchestration
@@ -439,6 +439,22 @@ decision_rules:
     - { if: "skeleton being designed", use: "match heights, column counts, and major shape of loaded layout" }
     - { if: "always", use: "generate skeleton from same layout primitive as loaded state, OR review skeleton on every layout change" }
     - { if: "skeleton would be shorter than loaded content", use: "ship at loaded dimensions to prevent CLS" }
+rules:
+  lintable:
+    - { rule: "a loading region's container carries aria-busy=true, removed on resolution, with no live-region announcement on the same region while loading", check: "DOM audit in the loading and resolved states: aria-busy present then absent; while aria-busy is set, no aria-live or role=status element on or inside the region carries loading text" }
+    - { rule: "a region never shows a spinner and a skeleton together", check: "in the loading state, count spinner and skeleton elements inside the region; assert at most one kind is present" }
+    - { rule: "skeleton elements are aria-hidden=true and never focusable", check: "DOM audit: every skeleton element has aria-hidden=true and no tabindex or focusable descendant" }
+    - { rule: "at most one assertive announcement per page load; empty states and recoverable errors use role=status", check: "load a page with several regions resolving to empty and error fixtures; count role=alert elements (at most one) and assert empty and retryable error surfaces carry role=status" }
+    - { rule: "a loading affordance is not rendered for a load that resolves in under ~300ms, and once rendered stays at least ~500ms", check: "with fake timers, resolve a fixture at 200ms and assert no affordance rendered; resolve at 350ms and assert any rendered affordance stayed visible at least 500ms" }
+    - { rule: "the region holds the loaded state's minimum height through loading, empty and error, so the footer does not jump", check: "measure the region's height in the loading, empty and error states against the loaded height; assert none is smaller" }
+    - { rule: "focus does not move on a loading-to-loaded transition; it moves only after an explicit retry or when a fatal error unmounts the focus target", check: "focus an element outside the region, resolve the load, and assert document.activeElement is unchanged; trigger retry and assert focus moves to the region's first interactive element; render a fatal full-page error that unmounts the focused element and assert focus moves to the recovery heading or summary" }
+  judgement:
+    - "choose the loading affordance by the anticipated duration band (300ms / 1s / 10s) and whether the layout is predictable"
+    - "pick the empty category (first-use, no-results, no-permission, system-empty, system-pending) and differentiate the copy for each"
+    - "match the error surface to the scale of disruption: toast for a transient blip, in-region for a section, full page for a total view failure"
+    - "preserve the scaffold when the layout carries information, replace it when the layout is only a container, and lean replace on mobile"
+    - "choose all-at-once or staggered multi-region loading deliberately, never by which request resolved first"
+    - "use optimistic UI only for predictable, low-failure, non-destructive actions, never for financial or async-by-design ones, and never revert silently"
 flow:
   states: [pristine, loading, loaded, empty, error]
   transitions:

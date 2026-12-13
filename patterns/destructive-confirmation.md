@@ -9,7 +9,7 @@ goal: help-user-act
 status: stable
 aliases: [Destructive confirmation, delete confirmation, are-you-sure, confirm-vs-undo, type-to-confirm, danger zone]
 last-audited: 2026-06-18
-timestamp: 2026-06-18
+timestamp: 2026-12-13
 ---
 
 # Destructive confirmation
@@ -199,6 +199,22 @@ decision_rules:
   when_not_to_confirm:
     - { if: "reversible/low-cost/frequent (save draft, toggle, remove-from-view)", use: "do not confirm; undo or nothing" }
     - { if: "input error", use: "inline validation, not a modal" }
+rules:
+  lintable:
+    - { rule: "a confirm dialog has role=alertdialog, labelled by its title and described by its consequence body", check: "DOM audit of the open dialog: role=alertdialog, aria-labelledby resolving to the title, aria-describedby resolving to the body text" }
+    - { rule: "on open, focus lands on the cancel/safe control or the dialog itself, never on the destructive button", check: "open the dialog and assert document.activeElement is not the destructive button" }
+    - { rule: "Esc and cancel close the dialog with no action and return focus to the trigger", check: "open, press Esc, and assert no mutation request was sent and document.activeElement is the trigger; repeat with the cancel button" }
+    - { rule: "the destructive button's label is the action verb matching the title, never OK, Yes or Confirm alone", check: "read the destructive button's accessible name; assert it is not in the deny-list (OK, Yes, Confirm) and shares its verb with the dialog title" }
+    - { rule: "on a type-to-confirm dialog the destructive button stays disabled until the typed value exactly matches the resource name", check: "type a near-miss and assert the button is disabled; type the exact name and assert it is enabled" }
+    - { rule: "the undo toast is announced through a polite live region and its timer pauses while it has focus or hover", check: "trigger an undoable action; assert the toast sits in role=status or aria-live=polite; focus the Undo control, advance timers past the dismiss interval, and assert the toast is still present" }
+    - { rule: "a bulk confirmation's title states the exact item count", check: "select N items, trigger the action, and assert the dialog title contains N" }
+  judgement:
+    - "decide confirm vs undo by reversibility, then blast radius, then frequency; undo wins unless irreversibility or blast radius forces a confirm"
+    - "match the friction rung to the severity and never exceed it; type-to-confirm on a trivial action is friction theatre"
+    - "the body states consequence, scope, irreversibility and cascade as facts, never blames, and never buries the irreversibility"
+    - "choose the undo window by recoverability cost, toast seconds against trash days; the ~5-10s toast is a convention"
+    - "pick a button-order convention and hold it, but rely on label, focus and styling for the safety, not on order"
+    - "do not confirm input errors or normal form submits; those are inline validation and Forms-as-a-system"
 flow: >
   Two paths. UNDO (default, reversible): intent -> optimistic execution (UI
   shows done; item soft-deleted into a TTL queue; countdown) -> feedback (undo
@@ -238,7 +254,7 @@ variants: [undo-toast (L1), simple-confirm-dialog (L2), type-to-confirm (L3), in
 anti_patterns:
   - confirming the reversible (confirmation fatigue)
   - autofocusing the destructive button
-  - "Are you sure? OK/Cancel" vague title + non-verb buttons
+  - '"Are you sure? OK/Cancel" vague title + non-verb buttons'
   - no undo where undo was possible (incl. refusing optimistic undo for backend convenience)
   - undo toast that vanishes too fast or isn't announced/reachable
   - danger signalled by colour alone
