@@ -32,7 +32,7 @@ The pattern schema takes `schema-version: 1.0.0`, the shape as it stands in `pat
 
 ## Consequences
 
-- **The six pattern briefs did not conform to the baseline on `rules`.** They were written before the key existed, and its December addition as ALWAYS was not migrated. Had the schema been versioned, ADR-0006 would have required the retrofit in PR #124. The baseline records the gap rather than resolving it, because the two ways to close it differ: retrofit `rules` into the six briefs, or demote `rules` to SCALES (a MINOR under ADR-0004). That choice is the owner's, and until it is made the MCP contract's promise that a served version is fully migrated does not hold for patterns. **Resolved:** on the owner's decision of 2026-12-13, `rules` was retrofitted into the six briefs; no bump, because the baseline already listed `rules` as ALWAYS and the retrofit brings the briefs into conformance. The promise now holds for patterns 1.0.0.
+- **The six pattern briefs did not conform to the baseline on `rules`.** They were written before the key existed, and its December addition as ALWAYS was not migrated. Had the schema been versioned, ADR-0006 would have required the retrofit in PR #124. The baseline recorded the gap rather than resolving it, because the two ways to close it differ: retrofit `rules` into the six briefs, or demote `rules` to SCALES (a MINOR under ADR-0004). That choice was the owner's, and until it was made the MCP contract's promise that a served version is fully migrated did not hold for patterns. **Resolved:** on the owner's decision of 2026-12-13, `rules` was retrofitted into the six briefs; no bump, because the baseline already listed `rules` as ALWAYS and the retrofit brings the briefs into conformance. The promise now holds for patterns 1.0.0.
 - Every other ALWAYS key in the §16 block is carried by all six (checked against each brief on 2026-12-13); `realised-by` is SCALES and adopted on next revision, as a MINOR would be.
 - The tier collapse is part of the baseline, not a recorded MAJOR. No pattern brief existed in the four-tier shape, so nothing was left non-conforming by it.
 
@@ -42,4 +42,4 @@ The pattern schema takes `schema-version: 1.0.0`, the shape as it stands in `pat
 
 ## Source
 
-Commits 7c80f98 and 4597fab (2026-06-18, direct commits with no PR) and PR #124 (commit 1008554, merged 2026-12-06), read from `git log -- patterns/_schema.md`. The owner's decision on issue #147, 2026-12-13. The version lives in `patterns/_schema.md`.
+Commits 7c80f98 and 4597fab (2026-06-18, direct commits with no PR) and PR #124 (commit 1008554, merged 2026-12-06), read from `git log -- patterns/_schema.md`. The owner's decision on issue #147, 2026-12-13. The `rules` retrofit: PR #169, on the owner's decision of 2026-12-13. The version lives in `patterns/_schema.md`.

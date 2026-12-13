@@ -215,13 +215,13 @@ rules:
   lintable:
     - { rule: "the field is a combobox with aria-expanded and aria-controls pointing at a listbox of options; arrow keys move aria-activedescendant while DOM focus stays in the input", check: "open the popup and assert the ARIA wiring; press ArrowDown and assert aria-activedescendant changes and document.activeElement is still the input" }
     - { rule: "a separate visually-hidden polite live region (role=status) announces the result count, and the listbox itself carries no aria-live", check: "DOM audit: a role=status or aria-live=polite element outside the listbox whose text contains the count; no aria-live attribute on the listbox" }
-    - { rule: "an as-you-type search cancels superseded requests, so a slow earlier response never overwrites a later query's results", check: "stub the network so the response to 'java' resolves after the response to 'javascript'; type 'javascript' and assert the rendered results are the 'javascript' set and the earlier request was aborted" }
-    - { rule: "the query and scope persist in the field and the URL after submit and survive a reload", check: "submit a query; assert the input keeps its value and the URL carries ?q=; reload and assert both are restored" }
+    - { rule: "an as-you-type search cancels superseded requests, so a slow earlier response never overwrites a later query's results", check: "stub the network so the 'java' response resolves after the 'javascript' response; type 'java' and wait past the debounce so its request is in flight, then type 'script'; assert the 'java' request was aborted and the rendered results are the 'javascript' set" }
+    - { rule: "the query and scope persist in the field and the URL after submit and survive a reload", check: "submit a scoped query; assert the input keeps its value and the URL carries the query (?q=) and the active scope; reload and assert the field and the scope are restored" }
     - { rule: "a no-results state echoes the query and offers at least one route forward", check: "run a zero-result fixture; assert the query text is rendered and at least one actionable element (broaden, clear filter, suggestion) is present" }
     - { rule: "focusing an empty field opens a populated zero-query state, never an empty dropdown", check: "focus the empty field and assert the popup opens with at least one option (recent or trending)" }
     - { rule: "the field has a persistent label as its accessible name (not the placeholder) and the clear control has an accessible name", check: "accessibility-tree audit: the input's name comes from a label element, and the clear button's name is non-empty" }
   judgement:
-    - "choose instant vs submit by corpus size, latency and intent; the ~150-300ms debounce and ~1-2 character minimum are heuristics"
+    - "choose instant vs submit by corpus size, latency and query cost; the ~150-300ms debounce and ~1-2 character minimum are heuristics"
     - "choose query suggestions, result previews or a federated dropdown by the corpus's shape, make search-vs-navigate distinguishable, and keep the list short (about 5-9)"
     - "choose the zero-query content by authentication and privacy: recent searches when permitted, trending otherwise"
     - "default scope to the most likely section with a one-tap widen, and autodirect only on an exact category match"
