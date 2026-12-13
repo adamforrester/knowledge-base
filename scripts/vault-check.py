@@ -37,10 +37,10 @@ REPORT_ONLY = set()
 NUMBERED = re.compile(r"^(\d\d[a-z]?)-[a-z0-9-]+\.md$")
 FRONTMATTER_KEYS = ("type", "title", "description", "tags", "timestamp")
 # Catalogue index files may use relative markdown links (check 3).
-CATALOGUE_INDEXES = {"index.md", "components/index.md", "components/decisions/index.md",
+CATALOGUE_INDEXES = {"index.md", "components/index.md", "decisions/index.md",
                      "patterns/index.md", "sections/index.md"}
 # Vault prose beyond the numbered files that checks 2 and 3 also read.
-EXTRA_GLOBS = ("index.md", "GLOSSARY.md", "components/*.md", "components/decisions/*.md",
+EXTRA_GLOBS = ("index.md", "GLOSSARY.md", "components/*.md", "decisions/*.md",
                "patterns/*.md", "sections/*.md")
 
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.M | re.S)

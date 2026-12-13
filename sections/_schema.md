@@ -4,7 +4,8 @@ type: schema
 title: Section Brief Schema
 description: The shape for a section brief — the sections-layer counterpart to the component catalogue's locked §15 schema and the patterns layer's flexible spine. A section is a page region keyed to page role, authorable from a CMS or theme editor's "add section" picker, built from composed and atomic components, owning no behaviour beyond layout. Its contract is placement, regions with an allow-list of fillers and min/max counts, a layout-option enum, responsive behaviour and reading order per option, section-level settings, a content-model mapping with an author-editable versus system-fixed line, a landmark and heading clause, presets recorded outside the compatibility surface, a stated nesting depth, and verification hooks. Keys locked, values prose, with the checkable clauses leaning structured. Grounded in both passes of the 2026-11-18 blocks-and-tiers run and in 36-composition-tiers-and-sections.
 tags: [sections, schema]
-timestamp: 2026-12-06
+schema-version: 1.0.0
+timestamp: 2026-12-13
 ---
 
 # Section Brief Schema
@@ -95,3 +96,5 @@ Section briefs are prose-led, like every brief. The prose sections mirror the ke
 ## Conformance
 
 No section briefs exist yet; this schema lands ahead of them, from the contract both passes of the 2026-11-18 run derived from the platforms (`_research/_inbound/2026-11-18-blocks-and-tiers/`). The first brief — a hero, the family every witness ships and the one with the most layout options — is the worked example that will exercise this shape and, where it must, refine it before it hardens. As with the catalogue, a new key proves itself across more than one section before it is added here.
+
+**Schema version: 1.0.0.** The schema carries one version, in this file's `schema-version` field; section briefs do not declare it. 1.0.0 is the baseline, the shape as it has stood since the layer opened, first versioned on 2026-12-13 (ADR-0009). The version moves by the component schema's bump rule, one test: a change that makes an existing conforming brief non-conforming, or removes a name a consumer may read, is MAJOR; a change that adds or rearranges without doing either is MINOR; and a clarification that changes no shape is a PATCH if it states a rule a consumer relies on, otherwise no bump. `components/_schema.md`, *Schema version*, applies the test to each kind of shape change and states the rules for migrating a MAJOR and for serving the version, and is the one place they live; here the test reads on the canonical keys, the sub-fields this file names under them, and their ALWAYS/SCALES designations. Every change to this shape lands with a record carrying `schema: sections` in the shared `decisions/` log, in the same PR that raises the version here (See `decisions/index.md`). The first brief's refinements are versioned changes like any other.

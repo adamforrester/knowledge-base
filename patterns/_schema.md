@@ -4,7 +4,8 @@ type: schema
 title: Pattern Brief Schema
 description: The flexible spine for a pattern brief — the patterns-layer counterpart to the component catalogue's locked §15 schema. A pattern is an opinionated, goal-contextual composition of components solving a problem, so the spine encodes the PROBLEM, the COMPOSITION (typed references into the component catalogue), and the DECISION RULES (machine-resolvable where they can be) — not a thing's props. Unlike the component spine (keys locked, values prose), the pattern spine is a RECOMMENDED spine that bends to the pattern's tier — Composition, Flow, or Layout & Shell — and carries a GOAL facet (the GOV.UK-style user intent) for task-based lookup. A small ALWAYS core plus tier-conditional SCALES sections. Sets the convention for the patterns layer the way components/_schema.md set it for the catalogue.
 tags: [patterns, schema]
-timestamp: 2026-12-06
+schema-version: 1.0.0
+timestamp: 2026-12-13
 ---
 
 # Pattern Brief Schema
@@ -115,3 +116,5 @@ When a pattern lands: add its entry to `patterns/index.md` (from a `scope:` stub
 ## Conformance
 
 `patterns/_schema.md` defines the shared shape; each pattern's §16 block stays complete and self-contained. The first pattern — **Forms-as-a-system**, the `composition` pattern (`goal: ask-for-data`) the Form component forward-referenced — is the worked example that will exercise (and, where it must, refine) this spine before it hardens: it spans composition, decision rules, flow, and content, so it stress-tests the most of the spine in one run. As with the catalogue, a genuinely new key proves itself across multiple patterns before it's added here.
+
+**Schema version: 1.0.0.** The schema carries one version, in this file's `schema-version` field; pattern briefs do not declare it. 1.0.0 is the baseline, the shape as it stood when the schema was first versioned on 2026-12-13; ADR-0008 sets it and records the three unversioned changes before it. The version moves by the component schema's bump rule, one test: a change that makes an existing conforming brief non-conforming, or removes a name a consumer may read, is MAJOR; a change that adds or rearranges without doing either is MINOR; and a clarification that changes no shape is a PATCH if it states a rule a consumer relies on, otherwise no bump. `components/_schema.md`, *Schema version*, applies the test to each kind of shape change and states the rules for migrating a MAJOR and for serving the version, and is the one place they live; here the test reads on the §16 keys, the sub-fields this file names under them, and the ALWAYS/SCALES designation of each spine section and key. Every change to this shape lands with a record carrying `schema: patterns` in the shared `decisions/` log, in the same PR that raises the version here (See `decisions/index.md`). **One gap stands at the baseline:** `rules` reads as ALWAYS and none of the six pattern briefs carries it yet. ADR-0008 records the gap and leaves the choice between retrofitting the six briefs and demoting the key to SCALES open.
