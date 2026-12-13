@@ -2,18 +2,18 @@
 okf_version: "0.1"
 type: component-brief
 title: Rating
-description: The star rating, studied as the two components the field ships under one name — an input that sets a score and a display that reports an average. A single-agent brief from the blocks-and-tiers first wave. By default it splits the input (a native radio group of whole stars, a slider past seven choices) from the display (one image with a complete name, the number and the count beside it), refuses half-star input, never shows five empty stars for "no ratings", carries filled-versus-empty by shape and 3:1 contrast rather than hue, and draws star glyphs from the icon set per glyph.
+description: The star rating, studied as the two components the field ships under one name — an input that sets a score and a display that reports an average. A single-agent brief from the blocks-and-tiers first wave. It splits the input (`Rating`, a native radio group of whole stars, a slider past seven choices) from the display (`RatingDisplay`, one image with a complete name, the number and the count beside it), refuses half-star input, clears an optional rating with an explicit button, never shows five empty stars for "no ratings", draws the stars in the neutral foreground colour by default, carries filled-versus-empty by shape and 3:1 contrast rather than hue, and draws star glyphs from the icon set per glyph.
 tags: [components, form, commerce]
 category: Commerce
 status: stable
 aliases: [rate, star-rating, rating-group, rating-display, review-stars, stars]
 last-audited: 2026-12-08
-timestamp: 2026-12-12
+timestamp: 2026-12-13
 ---
 
 # Rating
 
-> A row of stars does two unrelated jobs. On a review form it is an input: one person sets a score. On a product card it is a report: the average of everyone's scores, which means nothing without the number of people behind it. The general-purpose kits ship one component and flip it between the two with a `readOnly` flag, which quietly changes its role from a radio group to an image. The commerce surfaces, where most ratings are seen, ship only the report. Our default is to split them: **an input and a display, with different semantics, props and precision** (held for the owner, §13). We take positions on the input's ARIA (native radios, whole stars, a slider past seven choices), on what the display must say ("4.6 out of 5 stars, 1,284 reviews", never "4.6 Stars"), on what an unrated product shows (nothing, not five empty stars), and on contrast (shape and luminance carry filled versus empty, never hue alone).
+> A row of stars does two unrelated jobs. On a review form it is an input: one person sets a score. On a product card it is a report: the average of everyone's scores, which means nothing without the number of people behind it. The general-purpose kits ship one component and flip it between the two with a `readOnly` flag, which quietly changes its role from a radio group to an image. The commerce surfaces, where most ratings are seen, ship only the report. We split them: **an input and a display, `Rating` and `RatingDisplay`, with different semantics, props and precision** (§13). We take positions on the input's ARIA (native radios, whole stars, a slider past seven choices, an explicit Clear on an optional rating), on what the display must say ("4.6 out of 5 stars, 1,284 reviews", never "4.6 Stars"), on what an unrated product shows (nothing, not five empty stars), on colour (the neutral foreground by default, which a brand may remap) and on contrast (shape and luminance carry filled versus empty, never hue alone).
 
 ---
 
@@ -37,7 +37,7 @@ What a Rating **isn't**: a **Slider** for continuous or long scales (see slider)
 - **Group label** — the question ("Rate this product", "How was your stay?"). Visible, and the radio group's accessible name.
 - **Items** — one per point on the scale, each a native radio with a text label ("1 star" … "5 stars"), visually hidden, under a star glyph that is `aria-hidden`. Ark names the parts `Root`, `Label`, `Control`, `Item`, `HiddenInput`; Fluent names the item `RatingItem` with `selectedIcon`, `unselectedIcon` and its radio inputs as slots (`@fluentui/react-rating` 9.4.9 `index.d.ts`, source read in review, 2026-12-08).
 - **Value text** — optional, visible: the word or number for the current choice ("4 — Good"). Ant's `tooltips` and Atlassian's per-star Tooltip do this on hover only; we put it in the layout, where touch and keyboard users see it too.
-- **Clear** — optional button, only for an optional rating (§3).
+- **Clear** — a "Clear rating" button, present on an optional rating and absent on a required one (§3).
 - **Helper and error text** — from the form field substrate (see text-field).
 
 **Display**
@@ -49,17 +49,17 @@ What a Rating **isn't**: a **Slider** for continuous or long scales (see slider)
 
 ## 3. Properties / API
 
-**Two components — the practice default, held for the owner in §13.** The input is `Rating`; the display is `RatingDisplay`, Fluent's names. The evidence for the split is that almost nothing is shared beyond the glyphs:
+**Two components.** The input is `Rating`; the display is `RatingDisplay`, Fluent's names (§13). The evidence for the split is that almost nothing is shared beyond the glyphs:
 
 | | Rating (input) | RatingDisplay |
 |---|---|---|
 | Role | `radiogroup` of radios | `img` |
 | Value | whole number, user-set | any decimal, data-set |
 | Precision | whole stars (below) | rounded to the half star for the glyphs; the text keeps one decimal |
-| Own props | `label` (required), `disabled`, `name`, `required` from the form substrate; `onChange`, `defaultValue`, `itemLabel`, `clearable` | `count`, `countLabel`, `href`, `compact` |
+| Own props | `label` (required), `disabled`, `name`, `required` from the form substrate; `onChange`, `defaultValue`, `itemLabel` | `count`, `countLabel`, `href`, `compact` |
 | Focus | one Tab stop, arrows inside | none (the count link, if any, is its own Tab stop) |
 
-The one-component kits pay for merging them. MUI's `readOnly` changes the role from radios to `img` and drops focus ("The read only rating is not focusable", MUI Rating docs, 9.6.0). Ark's `readOnly` keeps the radio group and adds `aria-readonly`, so a product card's average is announced as an unchangeable form control (Zag `rating-group.connect.mjs` 1.49.1, source reading). Ant expresses read-only as `disabled` ("If read only, unable to interact", Ant Design `Rate`, 6.7.3), which tells assistive tech the control is unavailable rather than informational. A read-only input is a display; we name it as one. Whether this is two components or one with a mode is an API identity call, and it is held for the owner (§13).
+The one-component kits pay for merging them. MUI's `readOnly` changes the role from radios to `img` and drops focus ("The read only rating is not focusable", MUI Rating docs, 9.6.0). Ark's `readOnly` keeps the radio group and adds `aria-readonly`, so a product card's average is announced as an unchangeable form control (Zag `rating-group.connect.mjs` 1.49.1, source reading). Ant expresses read-only as `disabled` ("If read only, unable to interact", Ant Design `Rate`, 6.7.3), which tells assistive tech the control is unavailable rather than informational. A read-only input is a display; we name it as one, and ship it as its own component (§13).
 
 **Shared:** `value`, `max` (default 5; Fluent: "Must be a whole number greater than 1"; Carbon for IBM.com clamps at 10), `size`, and the two glyph props `icon` and `emptyIcon` (§11).
 
@@ -67,7 +67,7 @@ The one-component kits pay for merging them. MUI's `readOnly` changes the role f
 
 - **No `step` — whole stars only.** MUI (`precision`), Ant (`allowHalf`), Ark/Chakra (`allowHalf`) and Fluent (`step: 0.5 | 1`) all offer half-star input. We don't offer it on the input. Half stars double the choices — MUI renders ten radios for five stars at precision 0.5, and Fluent a second radio per item — and the APG sets the line at seven: "For inputs with seven or fewer choices, another pattern that could be used is radio group", while "when there are more than seven choices, other patterns provide additional keyboard commands" (APG slider rating example, 12 Aug 2025). A ten-point scale is a slider, by the APG's own example. If a product genuinely needs 0.5 resolution, use the slider shape, not ten radios dressed as five stars.
 - **`itemLabel(n)`** — the accessible name of each item. Default "1 star" / "N stars", pluralised by locale (§9). May carry meaning ("4 stars, Good").
-- **`clearable`** — default `false`. When `true`, a visible "Clear rating" button returns the value to none. **No click-again-to-clear.** Ant ships it on by default (`allowClear`: "Whether to allow clear when click again", default `true`); it is invisible, unavailable to keyboard and touch users without discovery, and contradicts radio behaviour, where checking a checked radio does nothing. The APG accepts that "The state where a radio is not checked only occurs on page load"; MUI models "no rating" as a hidden checked radio labelled "Empty". Ours is the explicit button, which sits outside the radio group.
+- **Clearing is behaviour, not a prop.** An optional rating (not `required`) renders a visible "Clear rating" button that returns the value to none; a required one renders none. **Clicking the selected star again does nothing.** Ant ships it on by default (`allowClear`: "Whether to allow clear when click again", default `true`); it is invisible, unavailable to keyboard and touch users without discovery, and contradicts radio behaviour, where checking a checked radio does nothing. The APG accepts that "The state where a radio is not checked only occurs on page load"; MUI models "no rating" as a hidden checked radio labelled "Empty". Ours is the explicit button, which sits outside the radio group (§13).
 - **`label`** (required: the question, visible, the group's accessible name), **`disabled`**, **`required`**, **`name`**, form integration — from the form substrate, as radio and slider inherit them (see radio §3); native radios submit with the form (MUI: "Be sure to provide a value for the `name` prop that is unique to the parent form").
 
 **Display props:**
@@ -82,7 +82,7 @@ The one-component kits pay for merging them. MUI's `readOnly` changes the role f
 
 **Display states:** rated, and **unrated**. Unrated renders **nothing**, or a short "No reviews yet" where the layout needs the space held. It never renders five empty stars: an empty row reads as zero out of five, which is the worst possible score, not the absence of one. Dawn and Horizon both render nothing when the product's rating metafield is blank (scan, §2); Carbon for IBM.com clamps to `rating = 0` and draws empty stars, which is the failure (Carbon for IBM.com `c4d-star-rating`, source read in review, 2026-12-08).
 
-**Variants:** `size`; `compact` (display); **colour** — Fluent offers `neutral` (default), `brand` and `marigold`, Dawn draws the stars in the text foreground colour, and MUI, Ant and Atlassian default to a yellow. Colour is constrained by §6, not free.
+**Variants:** `size`; `compact` (display). **Colour** is a token, not a variant: the stars draw in the **neutral foreground** (the text colour) by default, as Dawn does and as Fluent's `neutral` default does, and a brand may remap the star token (§6, §13). Fluent also offers `brand` and `marigold`; MUI, Ant and Atlassian default to a yellow.
 
 ## 5. Usage guidance
 
@@ -120,7 +120,8 @@ Shipped ARIA implementations get this wrong often enough that native inputs are 
 **Contrast: shape and luminance, not hue.** WCAG's Understanding document for 1.4.11 uses star ratings as its example. A star row distinguished only by "yellow (full) or white (empty)" fill inside a black outline "is likely to fail the Use of color criterion"; pale yellow stars on white fail 1.4.11 at "1.2:1"; the passing examples use "a solid fill to indicate a checked-state that has contrast, or a thicker border as well as yellow fill" (Understanding SC 1.4.11, WCAG 2.2, accessed 2026-12-08). The field defaults fail this on white: MUI's filled `#faaf00` is 1.88:1 and its empty star (`rgba(0,0,0,0.26)`) also 1.88:1, so filled and empty are about 1:1 against each other and differ only in outline-versus-solid shape and hue; Ant's `#FADB14` is 1.38:1. Atlassian's `#B38600` reaches 3.32:1 (computed from shipped hex values; scan, §4). So:
 
 - **Input:** the stars are the control's state indicator. The filled glyph reaches **3:1 against the background** through its fill or its outline — Figure 6 of the Understanding document passes "a thicker border as well as yellow fill", so the outline can supply the contrast — and the empty glyph's outline reaches 3:1 too. Filled differs from empty by **shape** (solid versus outline), never by fill colour alone.
-- **Display:** when the value is visible as text, the stars are not "required for understanding" (the Understanding document's test excludes "graphics which have visible text for the same information"), so 1.4.11 does not bind them. We still hold the filled star to 3:1, by its fill or its outline (Figure 6), as the practice default, because the number is often small and the stars are what users scan; the empty star may be lighter.
+- **Display:** when the value is visible as text, the stars are not "required for understanding" (the Understanding document's test excludes "graphics which have visible text for the same information"), so 1.4.11 does not bind them. We still hold the filled star to 3:1, by its fill or its outline (Figure 6), because the number is often small and the stars are what users scan; the empty star may be lighter.
+- **Colour:** the default star colour is the neutral foreground, the text colour, so the filled star meets 3:1 on any ground the text itself is legible on, without an outline. A brand may remap the star token; a yellow star then needs a 3:1 outline (Figure 6) to pass on a light ground (§13).
 - **Forced colours:** stars that use `currentColor` or system colours survive; Fluent maps the unselected star to `Canvas` with a `CanvasText` stroke, and the APG sets `forced-color-adjust: auto` on its SVG. A display that hides its stars in forced colours, as Dawn does, must show the number.
 
 **Focus:** the APG's focus ring is "2 pixels and at least 2 pixels of spacing" from the star. With visually hidden radios the focus ring is drawn on the visible star of the focused item; test that it appears.
@@ -153,7 +154,7 @@ The display does not animate. The input may scale the checked star (Atlassian la
 
 ## 10. Naming
 
-The field uses `Rating` (MUI, Fluent, Spectrum CSS, Atlassian labs), `Rate` (Ant), `RatingGroup` (Ark, Chakra), and `StarRating` (Base Web, Carbon for IBM.com). Fluent alone names the display apart: `RatingDisplay`. **Practice default: `Rating` for the input and `RatingDisplay` for the display**, following Fluent's split and its names; held for the owner as an identity call (§13). Not `StarRating`: the glyph is a prop, and a ten-point numeric scale or a thumbs scale is still a rating. Aliases to map in docs search: `rate`, `star-rating`, `rating-group`, `review-stars`, `stars`, and `rating-summary` for the display. The distribution chart is not a rating alias; it belongs to the reviews section.
+The field uses `Rating` (MUI, Fluent, Spectrum CSS, Atlassian labs), `Rate` (Ant), `RatingGroup` (Ark, Chakra), and `StarRating` (Base Web, Carbon for IBM.com). Fluent alone names the display apart: `RatingDisplay`. **`Rating` for the input and `RatingDisplay` for the display**, following Fluent's split and its names (§13). Not `StarRating`: the glyph is a prop, and a ten-point numeric scale or a thumbs scale is still a rating. Aliases to map in docs search: `rate`, `star-rating`, `rating-group`, `review-stars`, `stars`, and `rating-summary` for the display. The distribution chart is not a rating alias; it belongs to the reviews section.
 
 ## 11. Implementation notes
 
@@ -169,7 +170,7 @@ The field uses `Rating` (MUI, Fluent, Spectrum CSS, Atlassian labs), `Rate` (Ant
 
 ## 12. Related and alternative components
 
-- **Composes with:** Icon (the star glyphs, per glyph — see icon), Link (the count, to the reviews — see link), Button (the optional Clear — see button), the form substrate (label, helper, error — see text-field, form).
+- **Composes with:** Icon (the star glyphs, per glyph — see icon), Link (the count, to the reviews — see link), Button (the Clear on an optional rating — see button), the form substrate (label, helper, error — see text-field, form).
 - **Hosted by:** Card (a product tile's rating line — see card), the product detail buy box, a hero's proof region, a Carousel of product cards (see carousel), the reviews section's summary.
 - **Specialises:** Radio group (the input is a radio group of ordered, glyph-presented options — see radio).
 - **Alternative to:** Slider (more than seven points or half steps — see slider), Radio group with words (labelled opinions — see radio), Toggle Button with a star icon (favouriting — see toggle-button), Badge (a categorical label such as "Bestseller" rather than a score — see badge).
@@ -185,13 +186,13 @@ The field uses `Rating` (MUI, Fluent, Spectrum CSS, Atlassian labs), `Rate` (Ant
 3. **The APG added rating examples, not a rating pattern.** It shows the same task twice, once on radio group and once on slider, and gives the seven-choice rule for choosing between them. That is the decision we adopt.
 4. **Commerce moved the count into the component.** Baymard's list-item finding fell "from 25% of sites having this issue in 2015 to only 5% in 2022"; Fluent's `count` prop and both Shopify themes now render the count with the stars; Carbon for IBM.com leaves it to a free-text `label`.
 
-**Held for the owner** (design calls the evidence informs but does not settle):
+**Decided** (owner decision, 2026-12-13, on the three design calls the evidence informed but did not settle):
 
-- **Identity:** two components, `Rating` and `RatingDisplay` (our default, after Fluent), or one `Rating` with a display mode (MUI, Ant, Ark, Chakra, Base Web). And the display's name: `RatingDisplay` (Fluent), `StarRating` (Carbon for IBM.com, Base Web), or `RatingSummary`.
-- **Star colour:** neutral foreground (Fluent's `neutral` default, Dawn), brand colour, or the yellow convention (MUI, Ant, Atlassian). The evidence fixes the floor — 3:1 for the filled star, by its fill or its outline, and shape carrying state — not the hue. The yellow convention stays viable with a 3:1 outline (Understanding 1.4.11, Figure 6), so the question is genuinely open.
-- **Clearing an optional rating:** an explicit Clear button (our default) or no way back to unset (the APG example's behaviour).
+- **Identity: two components, `Rating` (input) and `RatingDisplay` (display).** The split follows Fluent, and the names are Fluent's. *Considered and rejected:* one `Rating` with a display mode (MUI, Ant, Ark, Chakra, Base Web), because every one of those kits pays for the merge with the wrong role for the display (§3); and `StarRating` (Carbon for IBM.com, Base Web) or `RatingSummary` as the display's name, because the glyph is a prop and `RatingDisplay` already ships.
+- **Star colour: the neutral foreground, the text colour, by default** (Fluent's `neutral` default, Dawn). It meets 3:1 on any ground the text is legible on, with no outline. A brand may remap the star token. *Considered and rejected as defaults:* the yellow convention (MUI `#faaf00` at 1.88:1, Ant `#FADB14` at 1.38:1 on white, §6) and the brand colour, neither of which holds 3:1 on every ground. Yellow remains open to a brand that supplies a 3:1 outline, which Understanding 1.4.11's Figure 6 passes ("a thicker border as well as yellow fill").
+- **Clearing: an explicit "Clear rating" button on optional ratings only; clicking the selected star again does nothing.** *Considered and rejected:* no way back to unset (the APG example's behaviour), which strands a user who answered an optional question by mistake; a zero-star radio (MUI's hidden checked "Empty" radio), which models absence as a choice; and click-again-to-clear (Ant's default), which is invisible and contradicts radio behaviour (§3).
 
-**Decided:** catalogue placement is Commerce (owner decision, 2026-12-12, #158). The brief had filed Rating under Form, because the input is a form control, while noting that the display lives mostly on commerce surfaces.
+**Also decided:** catalogue placement is Commerce (owner decision, 2026-12-12, #158). The brief had filed Rating under Form, because the input is a form control, while noting that the display lives mostly on commerce surfaces.
 
 ## 14. Sources cited
 
@@ -227,8 +228,8 @@ identity:
   category: commerce
   status: stable
 description: >
-  A fixed scale of identical symbols (default five stars). Practice default:
-  two components (identity held for the owner, §13).
+  A fixed scale of identical symbols (default five stars), as two components
+  (owner decision 2026-12-13, §13).
   Rating (input) captures one person's whole-number score as a native radio
   group; past seven choices or with half steps it becomes a slider.
   RatingDisplay reports an aggregate score as one role=img with a complete
@@ -237,7 +238,7 @@ description: >
   radio group, not the reviews distribution summary (a section). Tier 1.
 api:
   inherits: radio   # the input only: group, keyboard, form integration
-  components: [Rating, RatingDisplay]   # practice default; one-versus-two is held for the owner (§13)
+  components: [Rating, RatingDisplay]   # owner decision 2026-12-13 (§13)
   shared-props:
     - {name: value, type: number, default: null, required: false, description: "input: whole number 1..max or null (unset); display: any decimal 0..max"}
     - {name: max, type: integer, default: 5, required: false, description: "points on the scale; from data (Shopify scale_max), never assumed; input max 7 as radios"}
@@ -250,8 +251,7 @@ api:
     - {name: onChange, type: "(value: integer | null) => void", default: null, required: false, description: "fires on commit, never on hover preview"}
     - {name: label, type: string, default: null, required: true, description: "the question; visible; the group's accessible name"}
     - {name: itemLabel, type: "(n: integer) => string", default: "'N star(s)' via plural rules", required: false, description: "each item's accessible name; may add a word ('4 stars, Good')"}
-    - {name: clearable, type: boolean, default: false, required: false, description: "renders a visible 'Clear rating' button outside the group; never click-again-to-clear"}
-    - {name: required, type: boolean, default: false, required: false, description: "form substrate"}
+    - {name: required, type: boolean, default: false, required: false, description: "form substrate; an optional rating (false) renders a visible 'Clear rating' button outside the group, a required one does not; never click-again-to-clear"}
     - {name: disabled, type: boolean, default: false, required: false, description: "unavailable; NOT a read-only display"}
   display-props:   # RatingDisplay
     - {name: count, type: integer, default: null, required: false, description: "number of ratings/reviews; formatted by locale; always shown with the average"}
@@ -261,7 +261,7 @@ api:
     - {name: aria-label, type: string, default: "'{value} out of {max} stars, {count} {countLabel}'", required: false, description: "override the generated name; must keep value, scale and count"}
 subcomponents:
   - {name: Rating.Item, kind: configuration, constraints: "one per point, generated from max; a visually hidden native radio + aria-hidden glyph; not placed by the consumer"}
-  - {name: Rating.Clear, kind: configuration, constraints: "rendered iff clearable; a Button outside the radio group", ref: button}
+  - {name: Rating.Clear, kind: configuration, constraints: "rendered iff the rating is optional (not required); a Button outside the radio group", ref: button}
 states:
   inherits: radio
   runtime: [rest, hover-preview, focus-visible, checked, unset, disabled, invalid]
@@ -273,7 +273,7 @@ states:
 variants:
   size: [small, medium, large]
   compact: [false, true]
-  colour: "neutral foreground | brand | yellow convention — held for owner; floor is 3:1 filled star and shape-carried state"
+  colour: "neutral foreground (text colour) by default, a token a brand may remap; floor is 3:1 filled star and shape-carried state; yellow only with a 3:1 outline"
 accessibility:
   inherits: radio
   wcag-criteria: ["1.1.1", "1.3.1", "1.4.1", "1.4.11", "2.1.1", "2.4.7", "2.5.8", "3.3.2", "4.1.2"]
@@ -286,7 +286,7 @@ accessibility:
     aria-hidden; count link outside the img.
   keyboard-model: "input: radio model — one Tab stop, Arrow keys move and check (following visual direction in RTL), Space checks; display: not focusable except the count link"
   focus-behavior: "focus ring drawn on the focused item's visible star, 2px with 2px offset (APG); hidden radios must still show visible focus"
-  contrast: "input: filled glyph >= 3:1 vs background by its fill OR its outline (Understanding 1.4.11 fig 6: 'a thicker border as well as yellow fill'), empty outline >= 3:1, filled vs empty by shape not hue (figs 6-7); display: filled star (fill or outline) >= 3:1 by practice default, exempt from 1.4.11 when the value is visible text; forced colours keep stars via currentColor/system colours or show the number"
+  contrast: "input: filled glyph >= 3:1 vs background by its fill OR its outline (Understanding 1.4.11 fig 6: 'a thicker border as well as yellow fill'), empty outline >= 3:1, filled vs empty by shape not hue (figs 6-7); display: filled star (fill or outline) >= 3:1, exempt from 1.4.11 when the value is visible text; forced colours keep stars via currentColor/system colours or show the number"
   traps:
     - "several radios aria-checked at once (Ant, Base Web)"
     - "stars with no name or all named 'rating' (Ant, Base Web)"
@@ -325,11 +325,11 @@ composition:
 notes:
   inherited: "radio substrate for the input (group, keyboard, form); per-glyph icon delivery from icon; tier placement from 36-composition-tiers-and-sections and the blocks-and-tiers run §C"
   contested:
-    - "one component with a read-only mode (MUI, Ant, Ark, Chakra, Base Web) vs input and display split (practice; Fluent) — HELD for owner, with the display's name"
+    - "one component with a read-only mode (MUI, Ant, Ark, Chakra, Base Web) vs input and display split (Fluent) — decided: two components, Rating and RatingDisplay (owner decision, 2026-12-13)"
     - "half-star input (MUI precision, Ant/Ark allowHalf, Fluent step 0.5) vs whole stars and a slider past seven choices (practice; APG seven-choice rule)"
     - "input semantics: radio group (APG, MUI, Fluent, Atlassian, Ark, Ant, Base Web) vs range/slider (Spectrum CSS) — practice: radios up to seven, slider beyond"
-    - "clearing: click-again (Ant default) vs hidden 'Empty' radio (MUI) vs no way back (APG) vs explicit Clear button (practice) — HELD for owner"
-    - "star colour: neutral (Fluent default, Dawn) vs yellow (MUI, Ant, Atlassian) vs brand — HELD for owner; 3:1 floor (fill or outline, Understanding 1.4.11 fig 6) is not contested, and yellow stays viable with a 3:1 outline"
+    - "clearing: click-again (Ant default) vs hidden 'Empty' radio (MUI) vs no way back (APG) vs explicit Clear button — decided: an explicit Clear button on optional ratings only; clicking the selected star again does nothing (owner decision, 2026-12-13)"
+    - "star colour: neutral (Fluent default, Dawn) vs yellow (MUI, Ant, Atlassian) vs brand — decided: neutral foreground by default, remappable by a brand token (owner decision, 2026-12-13); 3:1 floor (fill or outline, Understanding 1.4.11 fig 6) is not contested, and yellow stays possible for a brand that supplies a 3:1 outline"
     - "display name source: aria-label (MUI, Carbon for IBM.com, Dawn) vs aria-labelledby from visible spans (Fluent) — practice: a complete aria-label"
     - "half-star rounding thresholds: nearest 0.5 (Fluent, Carbon for IBM.com; practice) vs 0.3/0.7 (Dawn, Horizon)"
   unverified:
@@ -347,4 +347,4 @@ notes:
 
 ---
 
-*Provenance: single-agent field scan, `_research/_inbound/2026-12-08-component-rating/claude-scan.md` (8 December 2026; Claude only — no `external-agent.md`, so no second agent has checked any claim here), issue #67. Path B: straight from the raw scan to this brief, no synthesis file. The scan read primary sources only — documentation pages, published package source on jsDelivr at the versions named, Shopify theme source on GitHub, and the W3C, Google and Shopify reference pages — each on 2026-12-08. Many accessibility claims are source readings and are marked so; nothing was tested with a screen reader, in forced colours or in RTL, and those claims are in `notes.unverified`. Contrast ratios were computed from shipped hex values. The tier placement and the three block families that host Rating come from 36 and the blocks-and-tiers run (`_research/_inbound/2026-11-18-blocks-and-tiers/`). Practice positions, argued from the sources rather than read off any one of them: the input/display split (held for the owner, §13); whole-star input with the APG seven-choice rule deciding radio versus slider; no click-again-to-clear; a complete display name with value, scale, count and noun; nothing for an unrated product; filled-versus-empty by shape with a 3:1 filled star; nearest-half rounding by clipping; glyphs per glyph from the icon set. Three design calls are held for the owner in §13: the component identity and names, the star colour and the clear affordance. Catalogue placement, first held with them, is decided: Commerce (owner decision, 2026-12-12, #158). Conformant to `components/_schema.md`; it uses `subcomponents` and has no `slots`, because no part accepts another catalogue component as a filler. A tier-1 brief carries `subcomponents` here because `Rating.Item` is a named part the parent generates, one per point on the scale, and `Rating.Clear` a Button it renders, both configuration rather than composable. A dual-agent second pass is worth running before the half-star and identity positions harden in an engagement.*
+*Provenance: single-agent field scan, `_research/_inbound/2026-12-08-component-rating/claude-scan.md` (8 December 2026; Claude only — no `external-agent.md`, so no second agent has checked any claim here), issue #67. Path B: straight from the raw scan to this brief, no synthesis file. The scan read primary sources only — documentation pages, published package source on jsDelivr at the versions named, Shopify theme source on GitHub, and the W3C, Google and Shopify reference pages — each on 2026-12-08. Many accessibility claims are source readings and are marked so; nothing was tested with a screen reader, in forced colours or in RTL, and those claims are in `notes.unverified`. Contrast ratios were computed from shipped hex values. The tier placement and the three block families that host Rating come from 36 and the blocks-and-tiers run (`_research/_inbound/2026-11-18-blocks-and-tiers/`). Practice positions, argued from the sources rather than read off any one of them: the input/display split as `Rating` and `RatingDisplay`; whole-star input with the APG seven-choice rule deciding radio versus slider; an explicit Clear on an optional rating and no click-again-to-clear; the neutral foreground as the default star colour; a complete display name with value, scale, count and noun; nothing for an unrated product; filled-versus-empty by shape with a 3:1 filled star; nearest-half rounding by clipping; glyphs per glyph from the icon set. The three design calls first held for the owner are decided in §13 (owner decision, 2026-12-13): the component identity and names, the star colour and the clear affordance. None is held. Catalogue placement, first held with them, is decided: Commerce (owner decision, 2026-12-12, #158). Conformant to `components/_schema.md`; it uses `subcomponents` and has no `slots`, because no part accepts another catalogue component as a filler. A tier-1 brief carries `subcomponents` here because `Rating.Item` is a named part the parent generates, one per point on the scale, and `Rating.Clear` a Button it renders, both configuration rather than composable. A dual-agent second pass is worth running before the half-star position hardens in an engagement.*
