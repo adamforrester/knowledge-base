@@ -9,7 +9,7 @@ goal: navigate
 status: stable
 aliases: [Search orchestration, search experience, typeahead, autocomplete search, instant search, omnibox]
 last-audited: 2026-06-18
-timestamp: 2026-06-18
+timestamp: 2026-12-13
 ---
 
 # Search orchestration
@@ -211,6 +211,22 @@ decision_rules:
   query_handling:
     - { if: "content corpus", use: "typo tolerance + synonyms as table stakes" }
     - { if: "always", use: "clear (x); persist query+scope in field and URL; local recent-search store" }
+rules:
+  lintable:
+    - { rule: "the field is a combobox with aria-expanded and aria-controls pointing at a listbox of options; arrow keys move aria-activedescendant while DOM focus stays in the input", check: "open the popup and assert the ARIA wiring; press ArrowDown and assert aria-activedescendant changes and document.activeElement is still the input" }
+    - { rule: "a separate visually-hidden polite live region (role=status) announces the result count, and the listbox itself carries no aria-live", check: "DOM audit: a role=status or aria-live=polite element outside the listbox whose text contains the count; no aria-live attribute on the listbox" }
+    - { rule: "an as-you-type search cancels superseded requests, so a slow earlier response never overwrites a later query's results", check: "stub the network so the response to 'java' resolves after the response to 'javascript'; type 'javascript' and assert the rendered results are the 'javascript' set and the earlier request was aborted" }
+    - { rule: "the query and scope persist in the field and the URL after submit and survive a reload", check: "submit a query; assert the input keeps its value and the URL carries ?q=; reload and assert both are restored" }
+    - { rule: "a no-results state echoes the query and offers at least one route forward", check: "run a zero-result fixture; assert the query text is rendered and at least one actionable element (broaden, clear filter, suggestion) is present" }
+    - { rule: "focusing an empty field opens a populated zero-query state, never an empty dropdown", check: "focus the empty field and assert the popup opens with at least one option (recent or trending)" }
+    - { rule: "the field has a persistent label as its accessible name (not the placeholder) and the clear control has an accessible name", check: "accessibility-tree audit: the input's name comes from a label element, and the clear button's name is non-empty" }
+  judgement:
+    - "choose instant vs submit by corpus size, latency and intent; the ~150-300ms debounce and ~1-2 character minimum are heuristics"
+    - "choose query suggestions, result previews or a federated dropdown by the corpus's shape, make search-vs-navigate distinguishable, and keep the list short (about 5-9)"
+    - "choose the zero-query content by authentication and privacy: recent searches when permitted, trending otherwise"
+    - "default scope to the most likely section with a one-tap widen, and autodirect only on an exact category match"
+    - "no-results copy confirms the query and points forward, never blames"
+    - "make the field persistent where search is primary; an icon-expand only where it is secondary or space is tight"
 flow: [idle, zero-query, typing-debounce, fetching, results-completions, results-entities, no-results, error, submitted]
 accessibility_orchestration: >
   combobox + aria-expanded + aria-controls -> listbox of options; arrow keys move

@@ -9,7 +9,7 @@ goal: navigate
 status: stable
 aliases: [App shell, application frame, global header, UI shell, page frame, navigation chrome, masthead]
 last-audited: 2026-06-18
-timestamp: 2026-12-06
+timestamp: 2026-12-13
 ---
 
 # App shell
@@ -207,6 +207,22 @@ decision_rules:
   multi_product:
     - { if: "multiple products", use: "product switcher (waffle) at far edge of top header" }
     - { if: "multiple orgs/workspaces", use: "workspace switcher near logo / side-nav top, distinct from account menu" }
+rules:
+  lintable:
+    - { rule: "the landmark skeleton holds: exactly one main, no duplicated banner, and every navigation landmark has a unique accessible name when there is more than one", check: "landmark audit of the rendered DOM at each breakpoint: count main and banner landmarks, and compare navigation aria-labels for uniqueness" }
+    - { rule: "a skip link is the first focusable element and moves focus to main, whose target carries tabindex=-1", check: "press Tab once from page load and assert the skip link has focus; activate it and assert document.activeElement is the main container with tabindex=-1" }
+    - { rule: "exactly one nav item carries aria-current=page, and it matches the current route", check: "for each route, query [aria-current=page] in the navigation and assert one match whose href is the route" }
+    - { rule: "on a client-side route change, document.title updates and focus moves to the new view's h1 (tabindex=-1) or to main", check: "drive a client-side navigation; assert document.title changed and document.activeElement is the incoming h1 or main" }
+    - { rule: "each view has one h1, inside main", check: "heading audit: count h1 elements and assert the one h1 is a descendant of main" }
+    - { rule: "the open mobile drawer traps focus, closes on Esc, and returns focus to its trigger", check: "at a mobile viewport, open the drawer, Tab past its last item and assert focus stays inside; press Esc and assert the drawer closed and the trigger has focus" }
+    - { rule: "icon-only header buttons (menu, notifications, help) carry an accessible name", check: "accessibility-tree audit: every header button without visible text has a non-empty accessible name" }
+  judgement:
+    - "choose top nav, side nav or hybrid by IA depth and breadth: top for broad and shallow, side for deep, hybrid for multi-product suites"
+    - "keep the header to three zones (leading, center search, trailing with account last) and one shallow row, so muscle memory survives across apps"
+    - "collapse responsively from expanded side nav to rail to drawer, or to a bottom bar for about five flat peer destinations; the breakpoints are conventions, not constants"
+    - "choose the editorial grid for reading content and the full-width high-density grid for tables and dashboards"
+    - "default to a full-width global header for multi-product ecosystems; a full-height rail is defensible for single-product, nav-first tools"
+    - "nav labels are short, noun-led and match their destinations' page titles; a switcher names what it switches and stays distinct from the account menu"
 layout: >
   Container 100vw/100vh. Regions: header(banner, sticky, ~48-64px, 3 zones) /
   primary nav(navigation, side or top) / main(content + scroll container, one

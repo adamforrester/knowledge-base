@@ -9,7 +9,7 @@ goal: ask-for-data
 status: stable
 aliases: [Data-collection recipes, Ask users for, field recipes, input recipes, high-frequency datums]
 last-audited: 2026-06-18
-timestamp: 2026-06-18
+timestamp: 2026-12-13
 ---
 
 # Data-collection recipes
@@ -171,6 +171,22 @@ decision_rules:
     - { if: "datum not needed to deliver the service", use: "do not ask" }
     - { if: "only a derived fact needed (e.g. over-18)", use: "ask for that, not the raw datum" }
     - { if: "value already given this session", use: "pre-fill or 'same as' toggle (WCAG 3.3.7)" }
+rules:
+  lintable:
+    - { rule: "every field collecting the current user's standard personal data carries the exact WHATWG autocomplete token for its datum, and none carries autocomplete=off", check: "DOM audit: map each datum field to the recipe table's token and assert the autocomplete attribute matches; assert no autocomplete=off on those fields" }
+    - { rule: "a name is collected in one field, never split into first, middle and last", check: "count text inputs in the name datum; assert one, with autocomplete=name" }
+    - { rule: "a date of birth is three text inputs (day, month, year) inside a fieldset with a legend, never a calendar date picker", check: "DOM audit: a fieldset with a legend containing three inputs with bday-day/bday-month/bday-year and inputmode=numeric; no type=date and no calendar popup in the datum" }
+    - { rule: "every sub-input of a compound datum has its own label as its accessible name, never a placeholder", check: "accessibility-tree audit of the DOB and address blocks: each input's accessible name comes from a label element" }
+    - { rule: "phone is one field of type=tel and email is one field of type=email; there is no confirm-email field", check: "count inputs per datum and assert type; assert exactly one email-type input in the form" }
+    - { rule: "phone and payment-card fields accept spaces, + and pasted values without rejecting or stripping them on entry", check: "paste '+44 20 7946 0000' into the phone field and '4242 4242 4242 4242' into the card field; assert the digits and the + are retained (the PAN may be re-spaced in 4s) and no format error shows" }
+    - { rule: "an address lookup always offers a manual-entry route to the full structured recipe, and the country field precedes the address lines", check: "render the lookup state and assert an 'Enter address manually' control that reveals the structured fields; assert the country field's DOM position precedes address-line1" }
+  judgement:
+    - "ask only for what the service needs, and for a derived fact (over 18) rather than the raw datum (a full date of birth) where that will do"
+    - "assume global users unless the service is provably single-locale"
+    - "on a field for a third party's data (a gift recipient), omit the personal autocomplete token so the browser does not overwrite the user's own profile"
+    - "tolerate and normalise rather than reject: accept what the user types and normalise on blur or server-side"
+    - "hint text gives a format example, not a rule; say why for sensitive data such as date of birth or phone"
+    - "do not ask for a title or honorific unless it is genuinely used"
 recipes:
   name: { inputs: "one full-name field", autocomplete: "name (parts only if needed)", validate: "Unicode, any length, no two-word rule, no forced casing, spellcheck=false", i18n: "mononyms/multiple family names valid; some cultures sort by given name", anti_pattern: "First/Middle/Last split; honorific dropdown" }
   address: { inputs: "structured lines, country-first; lookup + manual fallback", autocomplete: "country, address-line1/2, address-level2/1, postal-code", validate: "postcode/state optional, country-driven; allow force-submit over API correction", i18n: "libaddressinput; country selection dictates fields", anti_pattern: "fixed US/UK template; mandatory global State; multi-column lines" }
