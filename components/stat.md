@@ -2,18 +2,18 @@
 okf_version: "0.1"
 type: component-brief
 title: Stat
-description: The display of one figure that matters on its own, with the words that make it mean something — a value, its label and, when it applies, a change against a stated period and a source. A single-agent brief from the blocks-and-tiers second wave (issue #67). The field ships it in two genres that read in opposite orders, a label-first dashboard metric and a value-first marketing big number; our default is one Stat with both orders, a practice default held for the owner (§13). The floors are not held — the value and label read as one phrase in visual order; a change is text with a direction word and a comparison period, never colour or an arrow alone; direction and whether it is good are separate data; the change text meets 4.5:1; no heading on the value; no live region on the Stat. Trend colour, count-up animation, abbreviated display, whether Stat formats numbers, and catalogue placement are practice defaults held for the owner.
+description: The display of one figure that matters on its own, with the words that make it mean something — a value, its label and, when it applies, a change against a stated period and a source. A single-agent brief from the blocks-and-tiers second wave (issue #67). The field ships it in two genres that read in opposite orders, a label-first dashboard metric and a value-first marketing big number; ours is one Stat with both orders and a StatGroup row, no separate BigNumber. The value and label read as one phrase in visual order; a change is text with a direction word and a comparison period, never colour or an arrow alone; direction and whether it is good are separate data, and trend colour is off unless the metric's owner supplies sentiment; the value is never coloured and never animated; headline figures use the long form ("1.2 million"); values arrive formatted from a shared formatNumber utility; the change text meets 4.5:1; no heading on the value; no live region on the Stat.
 tags: [components, data, marketing]
 category: Data
 status: stable
 aliases: [statistic, kpi, metric, big-number, stat-card, key-figure, headline-figure, number-display]
 last-audited: 2026-12-12
-timestamp: 2026-12-12
+timestamp: 2026-12-13
 ---
 
 # Stat
 
-> A Stat is a number large enough to be the point of the block it sits in, and almost every failure we found in shipped code comes from treating the number as the whole component. The number is the easy part. What a listener hears around it — whether "56.1% +1.8%" is good news, what the change is measured against, whether "1.2M" was said as a word, whether the figure they heard was the real one or the zero a count-up started from — is where the field goes wrong, and it goes wrong in public: the example code of three systems colours a change by its sign alone, so a falling return rate shows red and a rising bounce rate green. The field also ships Stat in two genres that read in opposite orders, a dashboard metric ("Revenue, $1,340") and a marketing big number ("119 open consultations"). Our default is one Stat that does both, held for the owner as an identity call (§13). Within it we take positions on reading order, on how a change is written (as text, with its direction and period), and on keeping a change's direction apart from whether it is good. Trend colour and count-up animation are practice defaults held for the owner (§13).
+> A Stat is a number large enough to be the point of the block it sits in, and almost every failure we found in shipped code comes from treating the number as the whole component. The number is the easy part. What a listener hears around it — whether "56.1% +1.8%" is good news, what the change is measured against, whether "1.2M" was said as a word, whether the figure they heard was the real one or the zero a count-up started from — is where the field goes wrong, and it goes wrong in public: the example code of three systems colours a change by its sign alone, so a falling return rate shows red and a rising bounce rate green. The field also ships Stat in two genres that read in opposite orders, a dashboard metric ("Revenue, $1,340") and a marketing big number ("119 open consultations"). Ours is one Stat that does both (§13). Within it we take positions on reading order, on how a change is written (as text, with its direction and period), and on keeping a change's direction apart from whether it is good. Trend colour is off unless the metric's owner supplies sentiment, and the value never counts up (§13).
 
 ---
 
@@ -27,7 +27,7 @@ A Stat displays **one figure and the words that make it mean something**: a **va
 - **Marketing systems ship a big number, value first.** GOV.UK's Publishing Components *Big number* (72.2.0) and GitHub's marketing system Primer Brand (`Statistic`, 0.83.0). Both make the value and its label **one sentence**: "119 Open consultations", "+25% increase in developer speed".
 - **Product systems mostly ship neither.** No stat, statistic, metric or KPI component in `@carbon/react` 1.122.1, `@shopify/polaris` 13.9.5, `@primer/react` 38.49.0, Fluent 2 (9.75.3), Spectrum 2 (1.9.0), MUI (9.6.0), Material Web (2.5.0) or AEM Core Components; no Atlassian package by either name.
 
-**Our default, held for the owner (§13):** one **Stat** with two reading orders. In the **metric** order the label names the measure and comes first ("Active users, 92,410, up 12.4% from last month"); in the **headline** order the value comes first and the label completes the sentence ("119 open consultations"). The alternative is two components: a dashboard `Stat` (or `KPI`) and a marketing `BigNumber`. The parts and floors are the same either way; the question is whether one name and one figure in Figma serve both audiences.
+**Ours (§13):** one **Stat** with two reading orders, and a **`StatGroup`** for a row. In the **metric** order the label names the measure and comes first ("Active users, 92,410, up 12.4% from last month"); in the **headline** order the value comes first and the label completes the sentence ("119 open consultations"). We do not ship two components, a dashboard `Stat` (or `KPI`) and a marketing `BigNumber`: the parts and floors are the same either way, and one name and one Figma component serve both audiences.
 
 What a Stat **isn't**: a **chart** or sparkline (a Stat may sit beside one in a card; the chart is its own component — See 09-gaps-and-open-questions §5.2 and `components/index.md`, Chart); a **Price** (money with a reference price and a sale state — see price); a **Progress** indicator (a value against a goal that the user is waiting on — see progress); a **Badge** (a status token; a change may be *styled* like one, but it is text the Stat owns — see badge); a **countdown timer** (a ticking value with its own 2.2.1 and live-region questions; Ant and Mantine fold one in, we don't); or a **Table** cell (figures read in comparison across rows — see table). A figure inside a sentence is Text.
 
@@ -45,7 +45,7 @@ All parts are set through props; none is a slot (§15 `anatomy`):
 
 **What Stat does not own:** the card or surface around it (see card), a sparkline or chart (a Chart's job, placed by the card), an info toggletip on the label (placed by the host — see popover), and the link a whole metric tile often is (§6).
 
-**A group is a list of terms.** A row of Stats — the stats strip, a metric row — is one `dl` with a `div` per Stat, label in `dt`, value and change in `dd`. Tremor's KPI blocks do exactly this (`<dl><div><dt>Unique visitors</dt><dd>10,450 …</dd></div>…</dl>`), and WHATWG allows `div` wrappers ("Or: One or more div elements"). A single Stat on its own is not a `dl` (§6). The group container's name is part of the held identity question (§13).
+**A group is a list of terms.** A row of Stats — the stats strip, a metric row — is one `dl` with a `div` per Stat, label in `dt`, value and change in `dd`. Tremor's KPI blocks do exactly this (`<dl><div><dt>Unique visitors</dt><dd>10,450 …</dd></div>…</dl>`), and WHATWG allows `div` wrappers ("Or: One or more div elements"). A single Stat on its own is not a `dl` (§6). The group container is `StatGroup` (§13).
 
 ## 3. Properties / API
 
@@ -60,14 +60,14 @@ The field's prop shapes, read from shipped code on 2026-12-12 (scan §1–§9):
 
 Ours:
 
-- **`value`** — string, formatted. Required. **Practice default, held for the owner (§13): values arrive formatted.** It is 13's boundary for every number display ("The component receives a string and styles it" — See 13-internationalization-and-rtl) and the same question Price holds (see price §3, §11). Mantine and Ant format inside with separator strings rather than `Intl`, which is how Ant ends up grouping every locale by threes (scan §3).
+- **`value`** — string, formatted. Required. **Values arrive formatted** (§13), from a shared `formatNumber` utility over `Intl.NumberFormat`, the sibling of Price's `formatMoney`, so every surface formats the same way. It is 13's boundary for every number display ("The component receives a string and styles it" — See 13-internationalization-and-rtl) and the boundary Price keeps (see price §3, §11). Mantine and Ant format inside with separator strings rather than `Intl`, which is how Ant ends up grouping every locale by threes (scan §3).
 - **`label`** — string. Required.
-- **`order`** — `metric | headline`, default `metric`. Chooses the reading order (§2). Held with the identity question (§13).
+- **`order`** — `metric | headline`, default `metric`. Chooses the reading order (§2, §13).
 - **`unit`** — string, optional, rendered in the value's text run.
 - **`change`** — optional object: `{ text, direction, sentiment, comparison }`.
   - `text` — the visible change, formatted: "+12.4%", "−0.8 pts".
   - `direction` — `up | down | none`. Drives the arrow and the hidden direction word.
-  - `sentiment` — `positive | negative | neutral`, **default `neutral`**. Drives colour only, and only if the owner keeps trend colour (§13).
+  - `sentiment` — `positive | negative | neutral`, **default `neutral`**, which draws no colour. Supplied by the metric's owner; it drives the change's colour only, never the value's (§13).
   - `comparison` — string, the period or baseline: "from last month", "vs. target". Required when `change` is set.
 - **`context`** — string, optional.
 - **`source`** — `{ marker, href }`, optional; the footnote marker on the value and the id of the source note (§7).
@@ -90,7 +90,7 @@ Stat has **no interactive state**. When a whole metric tile is a link (GOV.UK's 
 - **unavailable** — no value for this period. Render "—" with a hidden "No data" or, better, the words: "Not available". Never "0", which is a value. Never an empty `dd`.
 - **no change** — direction `none`: "No change from last month", neutral sentiment, no arrow.
 
-**Variants:** `size`, `order` (held with identity), and the two optional parts (change, context). **No tone axis on the value — a practice default, held for the owner with trend colour (§13).** Ant's demo and Mantine's `color` prop colour the value itself; a coloured value carries meaning a listener never gets, and it competes with brand colour in a marketing strip. A **boxed** surface (Primer Brand's `variant="boxed"`) is a card's job (see card).
+**Variants:** `size`, `order`, and the two optional parts (change, context). **No tone axis on the value** (§13). Ant's demo and Mantine's `color` prop colour the value itself; a coloured value carries meaning a listener never gets, and it competes with brand colour in a marketing strip. A **boxed** surface (Primer Brand's `variant="boxed"`) is a card's job (see card).
 
 ## 5. Usage guidance
 
@@ -114,15 +114,15 @@ Stat is static text, so the whole of its accessibility is reading order, the wor
 - **A single Stat is not a `dl`; a group is.** HTML-AAM maps `dl` to the `list` role, `dt` to `term` and `dd` to `definition` (W3C Working Draft, 4 Dec 2026). Chakra renders every Stat as its own `dl`, so a row of four is four one-item lists. Its own docs then place a `Badge` and a `div` directly inside the `dl`, which the WHATWG content model does not allow (scan §1). Our rule: a lone Stat is text in a `div`; a row is one `dl` with a `div` per Stat (Tremor's blocks; scan §7). The headline order cannot use a `dl` at all, because a `dd` cannot precede its `dt`; a strip of headline Stats is a `ul` of one-sentence items. How screen readers announce a one-pair `dl` was not tested (§15 `notes.unverified`).
 - **The value is not a heading.** Polaris's Metrics card makes each label an `s-heading`, and Primer Brand names its value `Statistic.Heading` (though it renders a `p`). A row of four headings adds four stops to heading navigation for four numbers. A Stat's label becomes a heading only when it titles a card that holds more than the Stat (a chart, a table), and then the card owns the heading (see card).
 - **A change is text with a direction word, never an arrow or colour alone (1.4.1, 1.1.1).** Mantine is the model: the arrow is `aria-hidden`, the signed figure is in `<bdi dir="ltr">`, and a visually hidden " increase" / " decrease" / " no change" follows, translatable through `diffLabels`. Ant's arrow icons are exposed as `role="img"` named "arrow-up" (from `@ant-design/icons`), and Chakra's and Tremor's arrows are bare `svg` with no name. **Our default is a fully visible change — "up 12.4% from last month" — so there is nothing hidden to drift**; a compact "+12.4%" beside a visible comparison is allowed when the hidden direction word goes with it. The sign alone is not enough: "+" and "-" are punctuation a screen reader may skip or read as "dash", and that is unverified.
-- **Direction is not sentiment.** The arrow and the direction word follow the number; the colour, if any, follows the sentiment the data owner supplied (§3). Defaulting sentiment to `neutral` (a practice default, held with trend colour, §13) means a metric nobody classified gets no green or red at all — the failure mode is a missing colour, not a wrong one.
+- **Direction is not sentiment.** The arrow and the direction word follow the number; the colour, if any, follows the sentiment the data owner supplied (§3). Trend colour is off unless the metric's owner supplies sentiment: `neutral` is the default (§13), so a metric nobody classified gets no green or red at all — the failure mode is a missing colour, not a wrong one.
 - **Red and green are the same colour to many readers.** Simulating deuteranopia on Ant's demo colours (`#3f8600` up, `#cf1322` down) gives two olive browns 1.03:1 apart (Machado et al. 2009 matrix; indicative, scan §3). Colour can add to the direction word and arrow; it cannot replace them.
 - **Change text meets 4.5:1.** It is text, usually small. Chakra's `fg.success` (`#16a34a`) is 3.30:1 on white and Mantine's light-scheme green (`#2b8a3e`) 4.37:1, below 4.5:1 for normal text; Ant's `#3f8600` passes at 4.54:1 (computed). Use checked status-foreground tokens, never a raw palette step (See 31-color-systems).
 - **No live region on a Stat.** A dashboard that refreshes twelve Stats with `aria-live` reads twelve numbers at the user. When a refresh matters, the region announces once — "Figures updated 10:42" — through the toast live-region pattern (see toast); 4.1.3 asks for status messages to be programmatically determinable, not for every value to speak.
-- **Count-up animation and assistive technology.** A count-up library writes each frame's number into the DOM. countup.js (2.10.1) also **replaces the server-rendered value with its start value, 0**, the moment it is constructed, so a screen reader that reaches the figure before the animation runs, a crawler, and a page whose script fails all get "0" (scan §4). Mantine's `RollingNumber` avoids this: the root is `role="img"` named with the final value and every rolling digit is `aria-hidden`. Its `withLiveRegion` opt-in turns the root into `role="status"`; leave it off, since a Stat carries no live region. This is one more reason for our no-animation default (§8).
-- **Abbreviations need their expansion.** "1.2M", "192.1k" and "12L" are abbreviations; WCAG 3.1.4 (AAA) asks for "a mechanism for identifying the expanded form", and how screen readers say "1.2M" is unverified. Our default (§9), held for the owner (§13), is the long form in headline order ("1.2 million") and the short form only in dense metric rows, with the exact figure reachable in the table or report the row summarises.
+- **Count-up animation and assistive technology.** A count-up library writes each frame's number into the DOM. countup.js (2.10.1) also **replaces the server-rendered value with its start value, 0**, the moment it is constructed, so a screen reader that reaches the figure before the animation runs, a crawler, and a page whose script fails all get "0" (scan §4). Mantine's `RollingNumber` avoids this: the root is `role="img"` named with the final value and every rolling digit is `aria-hidden`. Its `withLiveRegion` opt-in turns the root into `role="status"`; leave it off, since a Stat carries no live region. This is one more reason a Stat never animates its value (§8).
+- **Abbreviations need their expansion.** "1.2M", "192.1k" and "12L" are abbreviations; WCAG 3.1.4 (AAA) asks for "a mechanism for identifying the expanded form", and how screen readers say "1.2M" is unverified. Ours (§13) is the long form in headline order ("1.2 million"); a dense metric row may use compact notation ("1.2M") with the full value in the accessible name.
 - **Linked tiles.** When a whole metric is one link (GOV.UK, Polaris), the link's accessible name is the whole Stat: keep it short. GOV.UK underlines the label rather than the number. Never nest a second link (an info link, a source footnote) inside the tile link; move the footnote outside.
 - **Labels wrap, values never truncate.** Mantine truncates the label with an ellipsis; a truncated label is a value with no meaning at 320px or at 200% text (1.4.10, 1.4.4). Mantine's docs already say "Values and deltas are never truncated"; the label needs the same rule.
-- **WCAG SCs:** 1.1.1 (arrow and icon names), 1.3.1 (value–label association), 1.3.2 (reading order), 1.4.1, 1.4.3, 1.4.4, 1.4.10, 2.2.2 and 2.3.3 (only if animation is ever allowed, §8), 3.1.4 (AAA, abbreviations), 4.1.3 (refresh announcements).
+- **WCAG SCs:** 1.1.1 (arrow and icon names), 1.3.1 (value–label association), 1.3.2 (reading order), 1.4.1, 1.4.3, 1.4.4, 1.4.10, 3.1.4 (AAA, abbreviations), 4.1.3 (refresh announcements).
 
 ## 7. Content guidelines
 
@@ -136,35 +136,35 @@ Stat is static text, so the whole of its accessibility is reading order, the wor
 
 ## 8. Motion and transition
 
-**Practice default, held for the owner (§13): no count-up, no rolling digits, no entrance animation on the value.** The value is rendered final, in the HTML, and changes in place when data refreshes. The reasons, in order: the start-at-zero trap in the most-used library (§6), which ships the wrong number to anyone the animation has not reached; a figure that moves cannot be read until it stops; and a count-up started by scrolling into view is "motion animation triggered by interaction" under 2.3.3 (AAA), which countup.js's scroll spy does with no reduced-motion check (scan §4, §12).
+**None. A Stat never animates its value** (§13): no count-up, no rolling digits, no entrance animation on the value. The value is rendered final, in the HTML, and changes in place when data refreshes. The reasons, in order: the start-at-zero trap in the most-used library (§6), which ships the wrong number to anyone the animation has not reached; a figure that moves cannot be read until it stops; and a count-up started by scrolling into view is "motion animation triggered by interaction" under 2.3.3 (AAA), which countup.js's scroll spy does with no reduced-motion check (scan §4, §12).
 
-**If the owner allows animation**, the contract is: the final value is in the server HTML and in the accessible name from the start (Mantine's `role="img"` with the final value, or the number `aria-hidden` beside a hidden final value); it runs only under `prefers-reduced-motion: no-preference` (NumberFlow's `respectMotionPreference` defaults to true; Mantine's `RollingNumber` roll has no reduced-motion query in 9.9.1, by our reading of its stylesheet); it runs once and in under one second, well inside 2.2.2's five-second line; and it never starts from zero. A refresh that changes a value may cross-fade or roll per digit under the same rules (See 18-motion-foundations, reduce-motion as a system contract; 19-motion-implementation-web).
+A gated contract was considered and rejected (§13): animate once, in under one second, only under `prefers-reduced-motion: no-preference`, from a final value already in the HTML and the accessible name. Even gated, it ships a moving figure that cannot be read until it stops, and the field's own tools do not hold the gate — Mantine's `RollingNumber` roll has no reduced-motion query in 9.9.1, by our reading of its stylesheet. Motion around the Stat, such as a card's entrance, follows the system's reduce-motion contract (See 18-motion-foundations; 19-motion-implementation-web).
 
 ## 9. Internationalization
 
-Formatting rules for whatever produces the string — the application under our default (§3), or the component if the owner moves formatting inside (§13). Outputs from Node v22.23.5 (ICU 78.3, CLDR 48.0):
+Formatting rules for whatever produces the string — the application, through the shared `formatNumber` utility (§3, §13). Outputs from Node v22.23.5 (ICU 78.3, CLDR 48.0):
 
 - **Grouping and decimals come from the locale.** Ant's formatter groups every locale by threes. Its separator props change only the characters, so `en-IN` gets 1,234,567 rather than 12,34,567 unless the author supplies a `formatter` (scan §3). Use `Intl.NumberFormat` (See 13-internationalization-and-rtl).
 - **Compact notation is locale data, not a suffix.** 1,234,567 is "1.2M" in `en-US`, "1.2m" in `en-GB`, "1,2 Mio." in `de-DE`, "123万" in `ja-JP` and `zh-CN`, "12L" in `en-IN`, "١٫٢ مليون" in `ar-EG`. 1,500 is "1.5K" in `en-US` but "1500" in `de-DE`, which does not compact thousands. Appending "K" or "M" to a divided number is wrong in most of these. `compactDisplay: "long"` gives the spoken form: "1.2 million", "1,2 Millionen", "12 lakh".
 - **Significant figures move with the grouping.** `ja-JP`'s 万 is ten thousand, so "123万" keeps three significant figures where `en-US` keeps two; a layout sized for "1.2M" must allow for that.
 - **Signs and percentages through `signDisplay` and `style: "percent"`**: "+12.4%" in `en-US`, "+12,4 %" in `de-DE` (a no-break space before the percent sign).
 - **Direction of the change in RTL.** Wrap the change figure in `<bdi>` (Mantine uses `<bdi dir="ltr">`) so "+12%" is not reordered in an RTL label. The arrow means up and down, not forward and back, so it does not mirror (See 13-internationalization-and-rtl on icon directionality).
-- **Colour meaning varies by market.** In mainland China "Green means down; red, the favorite Chinese color, means up" (Linly Lin, *The rules governing the Chinese stock market*, Marketplace, 15 Jul 2015); a Western green-up mapping reads backwards there. This is why sentiment is data and colour, if kept, maps from semantic tokens that a market can remap (13: "never name a color token after a connotation").
+- **Colour meaning varies by market.** In mainland China "Green means down; red, the favorite Chinese color, means up" (Linly Lin, *The rules governing the Chinese stock market*, Marketplace, 15 Jul 2015); a Western green-up mapping reads backwards there. This is why sentiment is data and trend colour maps from semantic tokens that a market can remap (13: "never name a color token after a connotation").
 - **Digits.** `ar-EG` defaults to Arabic-Indic digits; Carbon for IBM.com forces Latin digits for every locale with `numberingSystem: 'latn'`. Which one a market shows is the locale's choice (`-u-nu-latn`), not the component's.
 - **Text expansion** hits labels and change text ("from last month" in German or Finnish); both wrap below the value.
 
 ## 10. Naming
 
-The field: `Stat` (Chakra, Mantine), `Statistic` (Ant, Primer Brand), `Metric` (Tremor, Polaris's *Metrics card*), *Big number* (GOV.UK), "KPI cards" (Tremor Blocks), "stat cards" and "stats" (Relume, Tailwind Plus, per the blocks-and-tiers run). **Practice default, held with the identity question (§13): `Stat`** — the shortest, the name the two newest kits use, and the name issue #67 and 36 already use. Aliases to map: `Statistic`, `Metric`, `KPI`, `BigNumber`, `KeyFigure`. The change is `change` in our props, `diff` in Mantine, `delta` in Tremor and Carbon Charts, "trend" in Polaris's and Chakra's docs; we take `change` because it reads in plain language and does not imply a sign.
+The field: `Stat` (Chakra, Mantine), `Statistic` (Ant, Primer Brand), `Metric` (Tremor, Polaris's *Metrics card*), *Big number* (GOV.UK), "KPI cards" (Tremor Blocks), "stat cards" and "stats" (Relume, Tailwind Plus, per the blocks-and-tiers run). **`Stat`**, with **`StatGroup`** for a row (§13) — the shortest, the name the two newest kits use, and the name issue #67 and 36 already use. Aliases to map: `Statistic`, `Metric`, `KPI`, `BigNumber` (a search alias, not a second component), `KeyFigure`. The change is `change` in our props, `diff` in Mantine, `delta` in Tremor and Carbon Charts, "trend" in Polaris's and Chakra's docs; we take `change` because it reads in plain language and does not imply a sign.
 
 ## 11. Implementation notes
 
-- **Value as a string, raw value optional.** Under our default the value arrives formatted (§3, held); `raw` renders into `<data value="1234567">1.2 million</data>` so analytics and tests read the exact figure. HTML-AAM maps `data` to `generic`, so it adds nothing for assistive technology.
+- **Value as a string, raw value optional.** The value arrives formatted (§3); `raw` renders into `<data value="1234567">1.2 million</data>` so analytics and tests read the exact figure. HTML-AAM maps `data` to `generic`, so it adds nothing for assistive technology.
 - **Tabular numerals in metric rows, proportional in headlines.** Mantine and shadcn set `tabular-nums` so figures align and do not jitter on refresh; Chakra sets `proportional-nums`. A row of KPIs that refresh wants tabular; a single 80px marketing number looks better proportional (See 23-typography-tokenisation).
 - **Server-render the final value.** Any client-side formatting or animation must start from the value already in the HTML (§6, §8).
 - **Change data comes from the metric owner.** The engine or analytics layer supplies `direction`, `sentiment` and `comparison`; a Stat that infers sentiment from sign is the Polaris and Tremor example bug.
 - **One `dl` per group, not per Stat** (§6). In React, a `StatGroup` renders the `dl` and each Stat renders a `div` with `dt` and `dd` when inside one, and plain text in reading order when alone.
-- **Figma:** one component with an `order` variant (held with identity), booleans for change, context and source, and a `sentiment` variant that is `neutral` by default. The hidden direction word lives in code; document it in the component description so designers know it exists.
+- **Figma:** one component with an `order` variant, booleans for change, context and source, and a `sentiment` variant that is `neutral` by default. The hidden direction word lives in code; document it in the component description so designers know it exists.
 
 ## 12. Related and alternative components
 
@@ -184,14 +184,14 @@ The field: `Stat` (Chakra, Mantine), `Statistic` (Ant, Primer Brand), `Metric` (
 3. **Marketing systems treat the number and its label as one sentence.** GOV.UK's Big number and Primer Brand's Statistic both make value plus label one dictation; GOV.UK has iterated on the CSS to keep NVDA and JAWS reading it as one element.
 4. **Product systems have not shipped one.** Carbon, Polaris, Primer, Fluent, Spectrum, Material and Atlassian compose metrics from Text, Heading and Badge, or leave them to charting libraries.
 
-**Held for the owner** (design calls the evidence informs but does not settle):
+**Decided** (owner decision, 2026-12-13, on the calls first held for the owner):
 
-- **Identity and naming.** One `Stat` with a `metric` and a `headline` order (our default), or two components, a dashboard `Stat`/`KPI` and a marketing `BigNumber`. The parts and floors are the same either way; what differs is one Figma component and one name for two audiences, and whether the group container (`StatGroup`) is part of the same family.
-- **Trend colour.** Our default: colour is optional, sentiment is per-metric data with `neutral` as its default, and a coloured change maps from status-foreground tokens a market can remap. The alternatives: no trend colour at all (shadcn's section cards), or Western green-up/red-down by default (Chakra, Ant's demo, Polaris's example). The same call covers whether the value itself may take a colour (Ant's demo, Mantine's `color`); our default is that it does not. The floors are not held: a direction word and comparison in text, the arrow hidden, change text at 4.5:1, and direction kept apart from sentiment.
-- **Count-up animation.** Our default: never. The alternative: allowed once, under one second, only under `prefers-reduced-motion: no-preference`, from a final value already in the HTML and the accessible name (§8).
-- **Abbreviated display.** Our default: long compact form ("1.2 million") in headline order, short form ("1.2M") only in dense metric rows with the exact figure reachable elsewhere. The alternative: short form everywhere (Chakra's "192.1k", GOV.UK's "1M").
-- **Formatting boundary.** Our default: values arrive formatted, as 13 says and as Price holds by default (see price, held there too). The alternative: Stat takes a number and a locale and formats with `Intl` (Mantine and Ant format inside, with separator strings).
-- **Catalogue placement.** Filed under Data here, beside Table, List and Tree (Price sits under Commerce, owner decision 2026-12-12, #158); the alternative is a content or marketing heading, which the catalogue does not have.
+- **Identity and naming: one `Stat` with `order: metric | headline`, and a `StatGroup` row.** `StatGroup` renders the row as one `dl` (a headline strip, whose value precedes its label, renders as a `ul`, §6). *Considered and rejected:* two components, a dashboard `Stat`/`KPI` and a marketing `BigNumber` (GOV.UK and Primer Brand ship the big number; Chakra, Mantine, Ant and Tremor the metric). The parts and floors are the same either way, so the second component would be a second name and a second Figma component for one content model.
+- **Trend colour: optional, and off unless the metric's owner supplies sentiment** (`positive | negative | neutral`, default `neutral`). A coloured change maps through status-foreground tokens a market can remap, at 4.5:1. The value itself is never coloured. *Considered and rejected:* no trend colour at all (shadcn's section cards), which throws away a signal the owner can supply; green-up/red-down by sign (Chakra, Ant's demo, Polaris's example, Tremor Blocks), which colours a falling return rate red and a rising bounce rate green (§3), reads backwards in mainland China (§9) and collapses under deuteranopia (§6); and a coloured value (Ant's demo, Mantine's `color`). The floors stand: a direction word and comparison in text, the arrow hidden, change text at 4.5:1, direction apart from sentiment.
+- **Count-up: never. A Stat never animates its value.** *Considered and rejected:* a gated contract — once, under one second, only under `prefers-reduced-motion: no-preference`, from a final value already in the HTML and the accessible name (Mantine `RollingNumber`, NumberFlow, Ant's react-countup demo, Primer Brand `animate`). The analysis in §6 and §8 is the reason: countup.js prints its start value, 0, over the server-rendered figure; a moving figure cannot be read until it stops; scroll-triggered count-up is 2.3.3 interaction-triggered motion; and Mantine's roll ignores reduced motion by our reading.
+- **Abbreviation: headline Stats use the long form** ("1.2 million"); **dense metric rows may use compact notation** ("1.2M") **with the full value in the accessible name.** *Considered and rejected:* the short form everywhere (Chakra's "192.1k", GOV.UK's "1M"), which puts an abbreviation (3.1.4) in the figure a page leads with.
+- **Formatting: the app formats; Stat receives formatted strings.** 13's boundary stands, and Price keeps it too (see price §13). A shared `formatNumber` utility wraps `Intl.NumberFormat`, so every surface formats the same way. *Considered and rejected:* Stat taking a number and a locale and formatting inside (Mantine and Ant, with separator strings — which is how Ant groups every locale by threes, §9).
+- **Catalogue placement: Data**, beside Table, List and Tree (Price sits under Commerce, owner decision 2026-12-12, #158). *Considered and rejected:* a content or marketing heading, which the catalogue does not have.
 
 ## 14. Sources cited
 
@@ -232,17 +232,17 @@ description: >
   One figure that matters on its own, with the words that make it mean
   something: a value and its label, and optionally a unit, a change against a
   stated comparison, one line of context and a source. Tier 1 (atomic, content
-  model, no behaviour). Practice default, held for the owner (§13): one Stat
-  with two reading orders, metric (label first) and headline (value first, the
-  label completing the sentence), rather than separate KPI and big-number
-  components. Floors, not held: value and label read as one phrase in visual
-  order; a change is text with a direction word and a comparison period,
-  never colour or an arrow alone; direction and sentiment are separate data;
-  change text at 4.5:1; no heading on the value; no live region; never
-  arithmetic. Trend colour, count-up animation, abbreviated display, the
-  formatting boundary and catalogue placement are practice defaults held for
-  the owner. Not a chart, not a Price, not Progress, not a Badge, not a
-  countdown timer, not a table cell.
+  model, no behaviour). One Stat with two reading orders, metric (label first)
+  and headline (value first, the label completing the sentence), and a
+  StatGroup row; no separate KPI or BigNumber component (owner decision
+  2026-12-13, §13). Value and label read as one phrase in visual order; a
+  change is text with a direction word and a comparison period, never colour
+  or an arrow alone; direction and sentiment are separate data, and trend
+  colour is off unless the metric's owner supplies sentiment; the value is
+  never coloured and never animated; headline figures use the long form;
+  values arrive formatted (formatNumber over Intl); change text at 4.5:1; no
+  heading on the value; no live region; never arithmetic. Not a chart, not a
+  Price, not Progress, not a Badge, not a countdown timer, not a table cell.
 anatomy:
   parts:   # all set through props; no slots
     - "value — formatted string; in the same text run as the unit; final value always in the server HTML"
@@ -252,16 +252,16 @@ anatomy:
     - "context — one short line"
     - "source — footnote marker on the value linking to a source note in the block"
     - "icon — decorative, aria-hidden"
-  group: "a row of Stats is ONE dl with a div per Stat (dt label, dd value + change) in metric order; a headline strip is a ul of one-sentence items; a lone Stat is text in a div (container name held with identity)"
+  group: "a row of Stats is ONE dl with a div per Stat (dt label, dd value + change) in metric order; a headline strip is a ul of one-sentence items; a lone Stat is text in a div; the group container is StatGroup"
 api:
   inherits: null
-  data-model: "value arrives formatted (13's boundary; practice default, HELD for owner as for Price); change direction, sentiment and comparison are supplied by the metric owner, never inferred"
+  data-model: "value arrives formatted from a shared formatNumber utility over Intl (13's boundary, as Price with formatMoney); change direction, sentiment and comparison are supplied by the metric owner, never inferred"
   props:
-    - {name: value, type: string, default: null, required: true, description: "formatted figure (Intl.NumberFormat upstream; compact long form in headline order by default, held)"}
+    - {name: value, type: string, default: null, required: true, description: "formatted figure (formatNumber over Intl.NumberFormat upstream); long form in headline order ('1.2 million'); compact in dense metric rows only, with the full value in the accessible name"}
     - {name: label, type: string, default: null, required: true, description: "what is counted; noun phrase"}
-    - {name: order, type: "enum [metric, headline]", default: metric, required: false, description: "reading order: label-first metric or value-first headline; practice default, HELD with identity (§13)"}
+    - {name: order, type: "enum [metric, headline]", default: metric, required: false, description: "reading order: label-first metric or value-first headline (§13)"}
     - {name: unit, type: string, default: null, required: false, description: "rendered in the value's text run"}
-    - {name: change, type: "{text: string, direction: enum [up, down, none], sentiment: enum [positive, negative, neutral], comparison: string}", default: null, required: false, description: "text is the visible signed figure; direction drives arrow + hidden word; sentiment drives colour only (default neutral; trend colour HELD); comparison required when change is set"}
+    - {name: change, type: "{text: string, direction: enum [up, down, none], sentiment: enum [positive, negative, neutral], comparison: string}", default: null, required: false, description: "text is the visible signed figure; direction drives arrow + hidden word; sentiment, supplied by the metric owner, drives the change's colour only (default neutral = no colour; never the value's); comparison required when change is set"}
     - {name: context, type: string, default: null, required: false, description: "one short line of context"}
     - {name: source, type: "{marker: string, href: string}", default: null, required: false, description: "footnote marker on the value; the note sits in the block, outside any tile link"}
     - {name: raw, type: string, default: null, required: false, description: "exact decimal for <data value>; machine-readable only"}
@@ -278,11 +278,11 @@ states:
   loading: "skeleton at the value's line height; aria-busy on the refreshing region, not each Stat"
 variants:
   size: [sm, md, lg]
-  order: "[metric, headline] — practice default, HELD with identity"
-  tone: "no tone on the value and change colour optional by sentiment — practice defaults, HELD for owner with trend colour"
+  order: [metric, headline]
+  tone: "none on the value; change colour optional, off unless sentiment is supplied, through remappable status tokens at 4.5:1"
 accessibility:
-  wcag-criteria: ["1.1.1", "1.3.1", "1.3.2", "1.4.1", "1.4.3", "1.4.4", "1.4.10", "2.2.2", "2.3.3", "3.1.4", "4.1.3"]
-  aria-attributes: "none on the Stat; arrow and icon aria-hidden; no role=img on the number unless an animation is allowed (then named with the final value); no aria-live"
+  wcag-criteria: ["1.1.1", "1.3.1", "1.3.2", "1.4.1", "1.4.3", "1.4.4", "1.4.10", "3.1.4", "4.1.3"]
+  aria-attributes: "none on the Stat; arrow and icon aria-hidden; no role=img on the number (the value never animates); no aria-live"
   keyboard-model: "none — not focusable; a linked tile is one link"
   focus-behavior: "none; DOM order = visual order"
   reading-order: "value and label one phrase in visual order (GOV.UK 'single dictation'); value inline-block, label block, a hidden space between"
@@ -290,7 +290,7 @@ accessibility:
   change: "visible direction word + amount + comparison by default; compact '+12.4%' only with a hidden direction word; arrow aria-hidden; figure in <bdi>"
   colour: "never the only carrier; red/green collapse under deuteranopia (Ant demo 1.03:1 simulated, indicative); change text >= 4.5:1 via checked status tokens (Chakra fg.success 3.30:1, Mantine green-9 4.37:1 fail)"
   live-updates: "Stat never announces; the region announces one refresh message via the toast live-region pattern"
-  abbreviations: "short compact forms are abbreviations (3.1.4 AAA); long form in headline order; exact figure reachable for dense rows"
+  abbreviations: "short compact forms are abbreviations (3.1.4 AAA); long form in headline order; compact only in dense metric rows, with the full value in the accessible name"
   reflow: "labels wrap, values never truncate"
 content:
   label-pattern: "noun phrase naming what is counted, sentence case; in headline order the label completes the sentence"
@@ -302,8 +302,8 @@ content:
   empty-pattern: "'Not available'; never 0"
   avoid: "'record', 'highest ever' without the history to prove it"
 motion:
-  default: "none — practice default, HELD for owner: no count-up, no rolling digits, no entrance animation; value changes in place"
-  if-allowed: "final value in server HTML and accessible name from the start; only under prefers-reduced-motion: no-preference; once; under 1s; never from zero"
+  default: "none, always: no count-up, no rolling digits, no entrance animation; value changes in place (owner decision 2026-12-13)"
+  rejected: "a gated count-up (once, under 1s, reduced-motion-gated, from a final value in the HTML) — still unreadable while moving, and the field's tools do not hold the gate"
   trap: "countup.js 2.10.1 prints startVal 0 over the server value on construction; scroll-spy count-up is 2.3.3 interaction-triggered motion with no reduced-motion check"
   reduce-motion: "instant"
 i18n:
@@ -311,15 +311,15 @@ i18n:
   compact: "locale data: en-US 1.2M, en-GB 1.2m, de-DE 1,2 Mio. (and 1500 uncompacted), ja/zh 123万, en-IN 12L, ar-EG ١٫٢ مليون; compactDisplay long for the spoken form"
   signs: "signDisplay exceptZero; percent style; de-DE '+12,4 %' (no-break space before the percent sign)"
   bidi: "change figure in <bdi>; the up/down arrow does not mirror"
-  colour-meaning: "mainland China red = up, green = down; sentiment is data and colour maps through remappable semantic tokens"
+  colour-meaning: "mainland China red = up, green = down; sentiment is data and trend colour maps through remappable semantic tokens"
   expansion: "labels and change text wrap below the value"
 implementation:
   - "value as string + optional raw for <data value>"
   - "tabular-nums in refreshing metric rows; proportional in large headline figures"
   - "server-render the final value; no client formatting or animation that starts from another number"
   - "change direction, sentiment and comparison come from the metric owner"
-  - "StatGroup renders the dl; a Stat renders div > dt + dd inside it and plain text alone"
-  - "Figma: order variant (held), booleans for change/context/source, sentiment variant default neutral; hidden direction word documented in the description"
+  - "StatGroup renders the dl (a ul for a headline strip); a Stat renders div > dt + dd inside it and plain text alone"
+  - "Figma: order variant, booleans for change/context/source, sentiment variant default neutral; hidden direction word documented in the description"
 composition:
   composes-with: [text, icon]
   hosted-by: [card, section, grid, table]
@@ -330,12 +330,12 @@ composition:
 notes:
   inherited: "formatting boundary from 13-internationalization-and-rtl (as Price); status colour tokens from 31-color-systems; live-region refresh pattern from toast; tier placement and the stats-strip and metric-card families from 36 and the blocks-and-tiers run §C"
   contested:
-    - "identity: one Stat with metric and headline orders (practice default) vs separate dashboard Stat/KPI and marketing BigNumber (GOV.UK and Primer Brand ship the big number; Chakra, Mantine, Ant, Tremor the metric) — HELD for owner, with the name and the group container"
-    - "trend colour (and whether the value itself takes a colour; practice default: it does not): optional, sentiment as per-metric data defaulting to neutral (practice default; Mantine positiveDirection, Tremor isIncreasePositive, Carbon Charts) vs no colour (shadcn) vs green-up/red-down by sign (Chakra, Ant demo, Polaris example, Tremor Blocks) — HELD for owner; the floors (direction word, hidden arrow, 4.5:1, direction apart from sentiment) are not held"
-    - "count-up animation: never (practice default) vs allowed once, under 1s, reduced-motion-gated, from a final value already in the HTML (Mantine RollingNumber, NumberFlow, Ant's react-countup demo, Primer Brand animate) — HELD for owner"
-    - "abbreviated display: long compact form in headline order, short in dense rows (practice default) vs short everywhere (Chakra docs, GOV.UK '1M') — HELD for owner"
-    - "formatting boundary: values arrive formatted (practice default; 13, as Price) vs Stat formats (Mantine, Ant with separator strings) — HELD for owner"
-    - "catalogue placement: Data (default, beside Table, List and Tree; Price is under Commerce per #158) vs a content or marketing heading — HELD for owner"
+    - "identity: one Stat with metric and headline orders vs separate dashboard Stat/KPI and marketing BigNumber (GOV.UK and Primer Brand ship the big number; Chakra, Mantine, Ant, Tremor the metric) — decided: one Stat with order metric | headline and a StatGroup row; no BigNumber (owner decision, 2026-12-13)"
+    - "trend colour (and whether the value itself takes a colour): optional, sentiment as per-metric data defaulting to neutral (Mantine positiveDirection, Tremor isIncreasePositive, Carbon Charts) vs no colour (shadcn) vs green-up/red-down by sign (Chakra, Ant demo, Polaris example, Tremor Blocks) — decided: optional, off unless the metric owner supplies sentiment, through remappable tokens at 4.5:1; the value is never coloured (owner decision, 2026-12-13)"
+    - "count-up animation: never vs allowed once, under 1s, reduced-motion-gated, from a final value already in the HTML (Mantine RollingNumber, NumberFlow, Ant's react-countup demo, Primer Brand animate) — decided: never; a Stat never animates its value (owner decision, 2026-12-13)"
+    - "abbreviated display: long compact form in headline order, short in dense rows vs short everywhere (Chakra docs, GOV.UK '1M') — decided: long form in headline Stats; compact in dense metric rows with the full value in the accessible name (owner decision, 2026-12-13)"
+    - "formatting boundary: values arrive formatted (13, as Price) vs Stat formats (Mantine, Ant with separator strings) — decided: the app formats through a shared formatNumber utility; Stat receives strings (owner decision, 2026-12-13)"
+    - "catalogue placement: Data (beside Table, List and Tree; Price is under Commerce per #158) vs a content or marketing heading — decided: Data (owner decision, 2026-12-13)"
     - "markup: lone Stat as text, group as one dl with div wrappers (practice; Tremor Blocks, Cloudscape dl) vs a dl per Stat (Chakra) vs plain divs throughout (Mantine, Ant) vs heading labels (Polaris)"
     - "change wording: fully visible direction word and comparison (practice) vs compact sign with hidden direction word (Mantine) vs sign and colour only (Tremor Blocks, Ant demo)"
   unverified:
@@ -356,4 +356,4 @@ notes:
 
 ---
 
-*Provenance: single-agent raw scan, `_research/_inbound/2026-12-12-component-stat/claude-scan.md` (12 December 2026; Claude only — no `external-agent.md`, so no second agent has checked any claim here), issue #67. Path B: straight from the raw scan to this brief, no synthesis file. The scan read primary sources only — published npm packages at the versions named (via jsDelivr), docs pages the systems serve as markdown, GOV.UK's template source on its default branch, the W3C and WHATWG documents, the CAP Code and the Analysis Function guidance — each on 2026-12-12; contrast ratios and `Intl` outputs were computed, not read. Nothing was tested in a browser, with a screen reader, in forced colours or in RTL, and the announcement claims are listed in `notes.unverified`. The stats-strip and metric-card families that host Stat come from 36 and the blocks-and-tiers run. Practice positions, argued from the sources rather than read off any one of them: value and label as one phrase in visual order; a lone Stat as text and a group as one `dl`; no heading on the value; a change written as a direction word, an amount and a comparison, with the arrow hidden; direction kept apart from sentiment, which is the metric owner's data; change text at 4.5:1; no live region on a Stat; no arithmetic. Six design calls are held for the owner in §13, each framed there and in `notes.contested` as a practice default rather than a decision: identity and naming (one Stat with two orders, or two components), trend colour, count-up animation, abbreviated display, the formatting boundary, and catalogue placement. Conformant to `components/_schema.md`; it has no `slots`, because no part accepts another catalogue component as a filler, and no `subcomponents`, because every part is set through props rather than shipped as an export. A dual-agent second pass, and a screen-reader test of the one-phrase reading order, the `dl` grouping and compact-notation pronunciation across NVDA, JAWS and VoiceOver, are worth running before a dashboard engagement relies on them.*
+*Provenance: single-agent raw scan, `_research/_inbound/2026-12-12-component-stat/claude-scan.md` (12 December 2026; Claude only — no `external-agent.md`, so no second agent has checked any claim here), issue #67. Path B: straight from the raw scan to this brief, no synthesis file. The scan read primary sources only — published npm packages at the versions named (via jsDelivr), docs pages the systems serve as markdown, GOV.UK's template source on its default branch, the W3C and WHATWG documents, the CAP Code and the Analysis Function guidance — each on 2026-12-12; contrast ratios and `Intl` outputs were computed, not read. Nothing was tested in a browser, with a screen reader, in forced colours or in RTL, and the announcement claims are listed in `notes.unverified`. The stats-strip and metric-card families that host Stat come from 36 and the blocks-and-tiers run. Practice positions, argued from the sources rather than read off any one of them: value and label as one phrase in visual order; a lone Stat as text and a group as one `dl`; no heading on the value; a change written as a direction word, an amount and a comparison, with the arrow hidden; direction kept apart from sentiment, which is the metric owner's data; change text at 4.5:1; no live region on a Stat; no arithmetic. The six design calls first held for the owner are decided in §13 (owner decision, 2026-12-13): identity and naming (one Stat with two orders and a `StatGroup`), trend colour (off unless sentiment is supplied), count-up animation (never), abbreviated display (long form in headlines), the formatting boundary (the app formats, through `formatNumber`), and catalogue placement (Data). None is held. Conformant to `components/_schema.md`; it has no `slots`, because no part accepts another catalogue component as a filler, and no `subcomponents`, because every part is set through props rather than shipped as an export. A dual-agent second pass, and a screen-reader test of the one-phrase reading order, the `dl` grouping and compact-notation pronunciation across NVDA, JAWS and VoiceOver, are worth running before a dashboard engagement relies on them.*

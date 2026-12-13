@@ -3,7 +3,7 @@ type: practice-area
 title: Composition Tiers and Sections
 description: The tiers between an atomic component and a page — atomic, composed, pattern, section, template — and where the field's lines fall. The ends are agreed and the middle contested (a four-axis reading is offered as a working lens); a pattern is a different kind of artefact from a rung on the size ladder; "section" is the tier name and "block" a per-vendor alias; button group, card, date picker and carousel are composed components, with the card grid and carousel band as sections. The pattern, section and template contract shapes (the section contract is specified in sections/_schema.md), layout variation as a setting unless the regions change, presets as examples outside the compatibility surface, page-level landmark ownership as a section-contract clause, the base section catalogue across marketing, commerce and app surfaces with a prune rule, the facet-versus-layer decision (a third layer, sections/), and the commercial caution that a block library is the most visible deliverable, not the most valuable.
 tags: [extension, components, patterns, sections, blocks, templates, composition, cms, commerce, slots, contracts]
-timestamp: 2026-12-06
+timestamp: 2026-12-13
 ---
 
 # 36 — Composition Tiers and Sections
@@ -122,7 +122,7 @@ The two passes counted different witness sets — the first seven marketing, fou
 - **Second wave:** carousel band, testimonial, contact, blog list, recommendations, promo and incentives.
 - **SaaS-genre, on demand:** pricing, stats, logo wall, bento, team.
 
-The first wave implies component briefs the catalogue lacked — Carousel, Button group, Rating, Price and a swatch or variant picker (all since briefed; see `components/carousel.md`, `components/button-group.md`, `components/rating.md`, `components/price.md` and `components/swatch-picker.md`) — and the later waves add Stat (since briefed; see `components/stat.md`, which holds for the owner whether the stats strip's big number and the metric card's figure are one component), Logo and Quote (tracked as issue #67).
+The first wave implies component briefs the catalogue lacked — Carousel, Button group, Rating, Price and a swatch or variant picker (all since briefed; see `components/carousel.md`, `components/button-group.md`, `components/rating.md`, `components/price.md` and `components/swatch-picker.md`) — and the later waves add Stat (since briefed; see `components/stat.md`: the stats strip's big number and the metric card's figure are one `Stat` component with two reading orders), Logo and Quote (tracked as issue #67).
 
 ## Facet or layer — decided
 

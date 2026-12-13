@@ -3,7 +3,7 @@ type: practice-area
 title: Internationalization and RTL
 description: i18n, l10n, and RTL as DS architecture. Logical properties, text expansion, multi-script typography, locale-aware tokens, RTL component mirroring.
 tags: [extension, i18n, l10n, rtl, multi-script]
-timestamp: 2026-12-12
+timestamp: 2026-12-13
 ---
 
 # 13 — Internationalization, Localization, and RTL
@@ -257,7 +257,7 @@ The DS should also document **complementary signals** for status that don't rely
 Formatting is application concern, full stop. The DS's job is to define the **component slot** that holds formatted output, not the formatting logic.
 
 - A `DateDisplay` component takes a formatted string as a prop and lays it out — it doesn't take a `Date` object and format it internally.
-- A `Currency` component takes the formatted currency string and styles it; the application uses `Intl.NumberFormat` to produce the string per locale. (See `components/price.md` §3 and §11: the commerce Price holds this boundary by default (a held owner decision) against four of seven implementations that format inside the component, and §9 lists the formatting rules.)
+- A `Currency` component takes the formatted currency string and styles it; the application uses `Intl.NumberFormat` to produce the string per locale. (See `components/price.md` §3, §11 and §13: the commerce Price holds this boundary against four of seven implementations that format inside the component, with a shared `formatMoney` utility over `Intl` so every surface formats the same way, and §9 lists the formatting rules.)
 - A `PhoneNumber` component takes the formatted number and applies the visual treatment; the application validates and formats per ITU/E.164 rules and locale conventions (typically via libphonenumber).
 
 This separation means the DS doesn't need to ship a localization runtime, doesn't track every market's formatting rules, and doesn't break when a new locale is added. **The DS provides the visual contract; the application provides the data.**
@@ -296,7 +296,7 @@ The pattern for display components:
 <NumberDisplay value={formatNumberForLocale(value, locale)} />
 ```
 
-The component receives a string and styles it. The locale-aware formatting is application work using `Intl.*` APIs. **This keeps the component free of locale knowledge and makes new locales additive — no DS changes needed.** (See `components/stat.md` §9: compact notation is locale data, not a suffix — 1,234,567 is "1.2M" in `en-US`, "1,2 Mio." in `de-DE`, "123万" in `ja-JP` and "12L" in `en-IN`; Stat holds the same formatting boundary as Price by default, held for the owner.)
+The component receives a string and styles it. The locale-aware formatting is application work using `Intl.*` APIs. **This keeps the component free of locale knowledge and makes new locales additive — no DS changes needed.** (See `components/stat.md` §9: compact notation is locale data, not a suffix — 1,234,567 is "1.2M" in `en-US`, "1,2 Mio." in `de-DE`, "123万" in `ja-JP` and "12L" in `en-IN`; Stat holds the same formatting boundary as Price, through a shared `formatNumber` utility.)
 
 ### Navigation patterns in RTL
 
