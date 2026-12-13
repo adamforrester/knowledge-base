@@ -37,11 +37,11 @@ A brief records what a component, pattern or section *is*. This log records why 
 
 Any change that moves a schema's shape gets an ADR, in the same PR as the change, and the PR bumps `schema-version` in that schema's `_schema.md`. The bump class follows one test: a change that makes an existing conforming brief non-conforming, or removes a name a consumer may read, is MAJOR; a change that adds or rearranges without doing either is MINOR; and a clarification that changes no shape is a PATCH if it states a rule a consumer relies on, otherwise no bump (ADR-0004). `components/_schema.md` applies the test to each kind of shape change, adding, removing, renaming, reordering, redesignating, and changing a named sub-field, and is the one place that list lives; the pattern and section schemas apply the same list to their own keys (ADR-0008, ADR-0009). A brief's own content changes, and a downstream implementation's choice of values, are not schema decisions and get no ADR here; ADR-0002 is the record of why.
 
-**A MAJOR migrates every brief in its own PR.** A MAJOR change lands in the same PR as every affected brief brought into conformance, so the vault is never half-migrated. Its record lists the briefs the PR touched, and the vault check gains a rule for the new shape wherever the shape can be checked (ADR-0006). A MINOR is still adopted when a brief is next revised, because a brief that has not adopted it still conforms.
+**A MAJOR migrates every brief in its own PR.** A MAJOR change lands in the same PR as every affected brief brought into conformance, so the vault is never half-migrated. Its record lists the briefs the PR touched (ADR-0006). A MINOR is still adopted when a brief is next revised, because a brief that has not adopted it still conforms.
 
 ## How a version reaches a consumer
 
-The vault's planned MCP server returns each schema's `schema-version` with every brief, pattern and section it serves, read from that schema's `_schema.md`, and serves this log as the changelog, filtered by each record's `schema:` key. It offers no version pinning until a consumer needs one; that need gets its own record (ADR-0007). Because the log is served as written, a record is the changelog entry, not notes toward one.
+The vault's planned MCP server returns each schema's `schema-version` with every brief, pattern and section it serves, read from that schema's `_schema.md`, and serves this log as the changelog, filtered by each record's `schema:` key. Version pinning was not decided and gets its own record when it is (ADR-0007). Because the log is served as written, a record is the changelog entry, not notes toward one.
 
 ## Format
 

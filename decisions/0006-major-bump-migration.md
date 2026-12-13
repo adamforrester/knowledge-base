@@ -2,7 +2,7 @@
 okf_version: "0.1"
 type: decision
 title: "ADR-0006: A MAJOR bump migrates every brief in the same PR"
-description: A MAJOR schema change lands in the same PR as every affected brief brought into conformance, so the vault is never half-migrated. Its decision record lists the briefs it touched, and the vault check gains a rule for the new shape wherever the shape can be checked. States a rule consumers rely on without moving any shape, so a PATCH to components 1.1.3.
+description: A MAJOR schema change lands in the same PR as every affected brief brought into conformance, so the vault is never half-migrated. Its decision record lists the briefs it touched. States a rule consumers rely on without moving any shape, so a PATCH to components 1.1.3.
 tags: [components, schema, decision]
 adr: "0006"
 status: accepted
@@ -22,7 +22,7 @@ The bump rule says when a change is MAJOR (ADR-0004) but not what happens to the
 
 ## Decision
 
-**A MAJOR change lands in the same PR as every affected brief brought into conformance, so the vault is never half-migrated.** There is no alias period and no retrofit-on-next-revision for a MAJOR. The decision record for the bump lists every brief the PR touched. The vault check gains a rule for the new shape wherever the shape can be checked mechanically, in the same PR, so the migration cannot quietly regress after it lands.
+**A MAJOR change lands in the same PR as every affected brief brought into conformance, so the vault is never half-migrated.** There is no alias period and no retrofit-on-next-revision for a MAJOR. The decision record for the bump lists every brief the PR touched.
 
 The rule is stated once, in `components/_schema.md`, *Schema version*, and the pattern and section schemas point there (ADR-0005).
 
@@ -31,7 +31,7 @@ The rule is stated once, in `components/_schema.md`, *Schema version*, and the p
 - A consumer that reads a schema version can trust that every brief served under it conforms to it. A MAJOR is never a promise that briefs will catch up.
 - A MAJOR costs a whole-catalogue pass. That cost is the point: it makes a breaking change expensive enough to be argued for.
 - Retrofit-on-next-revision stays the rule for a MINOR, where a brief that has not adopted the change still conforms.
-- The vault check carries no shape rule today, so the first MAJOR adds the first one. Where a shape cannot be checked mechanically (a prose value, a judgement about content), the record says so rather than adding a check that cannot fail.
+- Whether the vault check should gain a rule for each new shape, so a migration cannot quietly regress after it lands, was not decided here; it is tracked as its own issue.
 
 ## Version
 

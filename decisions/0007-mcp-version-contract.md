@@ -2,7 +2,7 @@
 okf_version: "0.1"
 type: decision
 title: "ADR-0007: How a schema version reaches an agent"
-description: The contract for the vault's planned MCP server. It returns each schema's `schema-version` with every brief, pattern and section it serves, and serves the decision log as the changelog. It offers no version pinning until a consumer needs one. States a rule consumers rely on without moving any shape, so a PATCH to components 1.1.4.
+description: The contract for the vault's planned MCP server. It returns each schema's `schema-version` with every brief, pattern and section it serves, and serves the decision log as the changelog. Version pinning was not decided. States a rule consumers rely on without moving any shape, so a PATCH to components 1.1.4.
 tags: [components, schema, decision, mcp]
 adr: "0007"
 status: accepted
@@ -26,13 +26,13 @@ The contract for the MCP server, binding when it is built:
 
 - **It returns the governing schema's `schema-version` with every brief, pattern and section it serves**: the component schema's with a component brief, the pattern schema's with a pattern, the section schema's with a section. The version is read from the `schema-version` field of that schema's `_schema.md`, its one source; briefs still do not declare it.
 - **It serves the decision log as the changelog.** The records in `decisions/` are the changelog, filtered by their `schema:` key (ADR-0005), so there is no second changelog to keep in step with them.
-- **No version pinning until a consumer needs it.** The server serves the current version only. Pinning waits for a consumer that cannot move with the vault, and that consumer's need gets its own record.
+- **Pinning is not decided here.** As specified, the server serves the current version. Whether and when a consumer can pin an earlier one gets its own record.
 
 ## Consequences
 
 - An agent can compare the version it was built against with the version it is served, and read the records between the two to see what moved. Under ADR-0006 any version it is served is fully migrated, so the comparison is meaningful.
 - Because the log is the changelog, every record has to stay accurate as served text: the five-section format and the `schema-version` key in each record are part of what the server returns.
-- No pinning means a MAJOR reaches every consumer at once. That is acceptable while the vault is the only producer and the consumers are agents reading it live; a consumer that ships a build against a version is the trigger to revisit.
+- Until pinning is decided, a MAJOR reaches every consumer at once. A consumer that ships a build against a version is the case that makes the question pressing.
 
 ## Version
 

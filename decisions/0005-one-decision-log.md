@@ -18,7 +18,7 @@ The owner's decision of 2026-12-13 on issue #147, recorded the same day.
 
 ## Context
 
-Only the component schema was versioned and logged. `patterns/_schema.md` and `sections/_schema.md` carried no version and no records, although both had changed shape since they were written and both are served to the same agents as the component briefs (36-composition-tiers-and-sections; See 09-gaps-and-open-questions §1.35). ADR-0003 said so in passing: the PR that added `slots` also gave the patterns schema a key and opened the sections schema, and "neither is governed by this log". Issue #147 asked whether the two adopt the mechanism, and if so whether each gets its own folder or all three share one.
+Only the component schema was versioned and logged. `patterns/_schema.md` and `sections/_schema.md` carried no version and no records, although the pattern schema had changed shape since it was written and both are served to the same agents as the component briefs (36-composition-tiers-and-sections; See 09-gaps-and-open-questions §1.35). ADR-0003 said so in passing: the PR that added `slots` also gave the patterns schema a key and opened the sections schema, and "neither is governed by this log". Issue #147 asked whether the two adopt the mechanism, and if so whether each gets its own folder or all three share one.
 
 ## Decision
 
@@ -39,7 +39,7 @@ One log rather than three because the three schemas share the bump rule, the rec
 
 ## Version
 
-**Components 1.1.2, a PATCH.** No key, sub-field, designation or order moves, so it is neither MAJOR nor MINOR. It earns a PATCH because it changes two things a consumer relies on: where the changelog lives, and that each record says which schema it versions (ADR-0004). The patterns and sections baselines are set by their own records.
+**Components 1.1.2, a PATCH.** No key, sub-field, designation or order moves, so it is neither MAJOR nor MINOR. It earns a PATCH under ADR-0004 because it changes two things a consumer relies on: where the changelog lives, and that each record says which schema it versions. The patterns and sections baselines are set by their own records.
 
 ## Source
 
