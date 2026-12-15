@@ -18,7 +18,7 @@ The owner's decision of 2026-12-15 on issue #168, recorded the same day.
 
 ## Context
 
-ADR-0006 lands a MAJOR in the same PR as every affected brief brought into conformance, so no version is ever served half-migrated. Nothing kept it that way afterwards. A brief written or revised after the MAJOR could carry the old shape, and only a reviewer reading for it would notice. ADR-0006 left open whether the vault check should guard the new shape (issue #168). PJ Onori's DSDS validates every bump in CI (`_source-text/ext-onori-dsds.txt`). The vault check (`scripts/vault-check.py`) checks structure today, not any schema's shape.
+ADR-0006 lands a MAJOR in the same PR as every affected brief brought into conformance, so no version is ever served half-migrated. Nothing kept it that way afterwards. A brief written or revised after the MAJOR could carry the old shape, and only a reviewer reading for it would notice. ADR-0006 left open whether the vault check should guard the new shape (issue #168). PJ Onori's DSDS ships a migration script with each version bump and validates documents against its schema with AJV (`_source-text/ext-onori-dsds.txt`). The vault check (`scripts/vault-check.py`) checks structure today, not any schema's shape.
 
 ## Decision
 
@@ -35,7 +35,7 @@ The rule is stated once, in `components/_schema.md`, *Schema version*. The patte
 
 ## Version
 
-**Components 1.1.5, a PATCH.** This decision adds, removes, renames, reorders and redesignates nothing, so it is neither MAJOR nor MINOR. It earns a PATCH because it states a rule a consumer relies on: a version that has passed a MAJOR stays in its new shape. As with ADR-0006, the pattern and section schemas apply it through their pointer to `components/_schema.md` and take no bump of their own.
+**Components 1.1.5, a PATCH.** This decision adds, removes, renames, reorders and redesignates nothing, so it is neither MAJOR nor MINOR. It earns a PATCH because it states a rule a consumer relies on: a version that has passed a MAJOR stays in its new shape. The pattern and section schemas take no bump of their own. They apply the rules for a MAJOR through their pointer to `components/_schema.md`, *Schema version*, where this rule now lives. Unlike ADR-0006, which their baselines adopted by name (ADR-0008, ADR-0009), this rule reaches them after their baselines. A reader filtering the log by `schema: patterns` or `schema: sections` (ADR-0007) will not see this record; the pointer is how it applies (see KB issue #172).
 
 ## Source
 

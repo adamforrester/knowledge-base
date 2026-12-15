@@ -22,11 +22,11 @@ The `rules` key in `patterns/_schema.md` carried a falsifier adopted from the bl
 
 ## Decision
 
-**A pattern's lintable rules are the contracts between components that no single component can hold.** These include focus hand-off between components, the declared order of steps or fields, and timing and announcements across a view. **A lintable rule about one region's own layout marks a section or a composed component filed in the wrong layer.** Examples are its slot counts, a layout-option enum, presets or anatomy. The test still separates patterns from sections; it now does it by what the rule is about, not by whether it goes beyond the examples validating.
+**A pattern's lintable rules are the contracts between components that no single component can hold.** These include focus hand-off between components, the declared order of steps or fields, and timing and announcements across a view. **A lintable rule about one region's own layout marks a section or a composed component filed in the wrong layer.** Examples are the clauses of a section's contract: regions with counts, a layout-option enum, presets, a content model. The test still separates patterns from sections; it now does it by what the rule is about, not by whether it goes beyond the examples validating.
 
 ## Consequences
 
-- All six shipped patterns pass the test as written. None of their lintable rules is about one region's layout.
+- The six shipped patterns pass the test. Two rules sit nearest the line and are read as pattern contracts. View-state orchestration's minimum-height rule holds one height across the loading, empty and error states, which are different components swapped into one region. Data-collection recipes' date-of-birth and single-name rules choose which inputs collect a datum, which is a composition of components, not the regions of a section.
 - The pattern-versus-section boundary is unchanged: a pattern still holds no anatomy, tokens or layout options (36-composition-tiers-and-sections).
 - 36-composition-tiers-and-sections states the reworded test in the same terms.
 
