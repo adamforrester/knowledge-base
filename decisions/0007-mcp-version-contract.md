@@ -18,7 +18,7 @@ The owner's decision of 2026-12-13 on issue #146, recorded the same day.
 
 ## Context
 
-The schema carries a version so that consumers "see exactly what's changed and opt in when ready" (Curtis, *Component Contracts and Schemas*, Jul 2026, `_source-text/ext-curtis-contracts-and-schemas.txt`). The consumer that most needs the signal is an agent reading briefs through the vault's planned MCP server (issue #9). Nothing said whether that server exposes the version, a changelog, or a way to pin one, so an agent had no way to learn that the shape under a brief had moved (issue #146).
+The schema carries a version so that consumers "see exactly what's changed and opt in when ready" (Curtis, *Component Contracts and Schemas*, Jul 2026, `_source-text/ext-curtis-contracts-and-schemas.txt`). The consumer that most needs the signal is an agent reading briefs through the vault's planned MCP server (issue #174). Nothing said whether that server exposes the version, a changelog, or a way to pin one, so an agent had no way to learn that the shape under a brief had moved (issue #146).
 
 ## Decision
 
