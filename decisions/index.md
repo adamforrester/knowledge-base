@@ -31,6 +31,8 @@ A brief records what a component, pattern or section *is*. This log records why 
 
 0001 to 0003 were written on 2026-12-08 from the commits and PRs that made the decisions, and each says so in its opening line. 0004 to 0011 were recorded the day they were decided; 0008 also backfills the pattern schema's history before it had a version. The current versions are components 1.1.5, patterns 1.0.1 and sections 1.0.0, each stated in its own `_schema.md`.
 
+**Errata, 2026-12-18.** Two accepted records were corrected without a new decision, because each misstated a fact, not a rule. ADR-0006's Context said DSDS validates in CI; its source describes AJV validation and per-bump migration scripts, and says nothing of CI (KB issue #173). ADR-0007's Context cited issue #9 for the planned MCP server; #9 is the closed schema-governance pilot, and the server is tracked as issue #174 (KB issue #175). Neither changes a decision or a version.
+
 **What changed in 0001 to 0004 when the log moved.** The log lived in `components/decisions/` until ADR-0005 moved it here on 2026-12-13, keeping every number and filename. Two mechanical edits were made to those accepted records at the move, and nothing else: each gained `schema: components` in its frontmatter, and ADR-0004's one reference to the old index path now names this file. Their text and their decisions are unchanged. ADR-0003's remark that the pattern and section schemas are not governed by this log was true when written and is left as it stands.
 
 ---

@@ -18,7 +18,7 @@ The owner's decision of 2026-12-13 on issue #148, recorded the same day.
 
 ## Context
 
-The bump rule says when a change is MAJOR (ADR-0004) but not what happens to the briefs when one lands. A MINOR has an answer: a brief adopts new keys when it is next revised and still conforms meanwhile (ADR-0003). A MAJOR has none, because by definition it leaves existing briefs non-conforming, and the component catalogue alone holds more than fifty of them. Issue #148 named the options: retrofit in one pass, retrofit on next revision, or an alias period in which both shapes are accepted. PJ Onori's DSDS scripts a migration per bump and validates in CI (`_source-text/ext-onori-dsds.txt`). No MAJOR has landed here yet.
+The bump rule says when a change is MAJOR (ADR-0004) but not what happens to the briefs when one lands. A MINOR has an answer: a brief adopts new keys when it is next revised and still conforms meanwhile (ADR-0003). A MAJOR has none, because by definition it leaves existing briefs non-conforming, and the component catalogue alone holds more than fifty of them. Issue #148 named the options: retrofit in one pass, retrofit on next revision, or an alias period in which both shapes are accepted. PJ Onori's DSDS scripts a migration per bump and validates documents against its schema with AJV (`_source-text/ext-onori-dsds.txt`). No MAJOR has landed here yet.
 
 ## Decision
 
