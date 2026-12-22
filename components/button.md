@@ -8,7 +8,7 @@ category: Form
 status: stable
 aliases: [btn, cta]
 last-audited: 2026-06-14
-timestamp: 2026-12-06
+timestamp: 2026-12-22
 ---
 
 # Button
@@ -68,6 +68,50 @@ The full decision space runs from one overloaded enum, through the two-axis inte
 **Polymorphism.** Three approaches exist: a single Button with `as`/`href` that swaps the element; Radix-style `asChild` prop-merging; or a separate `LinkButton`. Both agents land in the same place: **prefer a separate `LinkButton`**, and where polymorphism is unavoidable, infer the element from `href` (presence of `href` → render `<a>`) rather than carrying a fully generic `as` prop. The reason is concrete: generic polymorphic `forwardRef` typing bloats TypeScript compile times and degrades IDE responsiveness in large codebases (external), and an `as`-driven Button makes it trivially easy to ship an `<a>` with no `href` (a "button" that does nothing) or a `<button href>` (silently ignored) (Claude). (The `asChild`/Slot substrate and the generic-`as` TypeScript explosion are formalised in box.)
 
 **Icon as prop vs. child.** Prefer the constrained **prop/slot** (`leadingVisual={<Icon/>}`) over arbitrary children for adornments — it is lintable and keeps the Button from taking a hard dependency on the icon library (external). Reserve children for the label.
+
+### Icon buttons without a padded box
+
+*Read from published packages and official docs on 2026-12-22. Nothing was rendered.*
+
+**"No box" means two different things.** In most systems the button only looks boxless: it's transparent but keeps its padding, so the icon sits in from the edge. Of 18 button APIs from 16 systems, five let the icon reach the content edge, and 13 don't.
+
+**The five that do:**
+
+| System | How | Colors | Destructive |
+| --- | --- | --- | --- |
+| [Material UI](https://mui.com/material-ui/api/icon-button/) 9.6.0 (2026-11-23) | `edge="start"` or `"end"`: a negative margin on one side | `color` prop | Yes, `error` |
+| [Radix Themes](https://www.radix-ui.com/themes/docs/components/icon-button) 3.3.0 (2026-01-31) | `variant="ghost"`: a negative margin equal to the padding | `color` prop | Yes, `red` |
+| [Polaris React](https://www.npmjs.com/package/@shopify/polaris) 13.9.5 (2025-03-26, deprecated) | `plain` has no padding; `tertiary` cancels its padding | `tone` prop | Yes, `critical` |
+| [Lightning](https://developer.salesforce.com/docs/platform/lightning-component-reference/guide/lightning-button-icon.html) 2.264.3 (2026-10-22) | `variant="bare"` | Separate variants | A CSS class, for errors |
+| [Paste](https://github.com/twilio-labs/paste/blob/main/packages/paste-website/src/pages/components/button/index.mdx) 15.0.2 (2025-05-28) | `secondary_icon` with `size="reset"` | Separate variants | Yes, `destructive_icon` |
+
+**The thirteen that don't:**
+
+| System | Closest option | Destructive |
+| --- | --- | --- |
+| [Material 3 web](https://github.com/material-components/material-web/blob/main/docs/components/icon-button.md) 2.5.0 (2026-07-15) | Standard, 40px box | No |
+| [Spectrum 2](https://react-spectrum.adobe.com/ActionButton) 1.9.0 (2026-12-02) | `isQuiet`; the close button is its own component | No |
+| [Primer](https://primer.style/product/components/icon-button/) 38.50.0 (2026-12-16) | `invisible` | No |
+| [Atlassian](https://atlassian.design/components/button/icon-button/examples) 25.8.6 (2026-12-02) | `subtle`, default or compact | No |
+| [Fluent 2](https://fluent2.microsoft.design/components/web/react/core/button/usage) 9.11.4 (2026-11-24) | `transparent` or `subtle` | No |
+| [shadcn/ui](https://ui.shadcn.com/docs/components/button) (registry read 2026-12-22) | `ghost` with an icon size | No, filled only |
+| [Carbon](https://carbondesignsystem.com/components/button/usage/) 1.123.0 (2026-12-16) | `ghost` | With a box |
+| [EUI](https://eui.elastic.co/docs/components/navigation/buttons/icon/) 124.1.0 (2026-12-15) | `empty`; `flush` exists for text buttons only | With a box |
+| [Ant Design](https://ant.design/components/button) 6.7.4 (2026-12-14) | `text` or `link` | With a box |
+| [Chakra](https://chakra-ui.com/docs/components/close-button) 3.38.0 (2026-11-03) | `plain` or `ghost` | With a box |
+| [Mantine](https://mantine.dev/core/action-icon/) 9.9.1 (2026-12-10) | `transparent` or `subtle` | With a box |
+| [Polaris web components](https://shopify.dev/docs/api/app-home/polaris-web-components/actions/button) 2.0.0 (2026-10-21) | `tertiary` | With a box |
+| [Base](https://www.npmjs.com/package/baseui) 18.2.0 (2026-07-02) | `kind="tertiary"` | With a box |
+
+**What to take from it:**
+
+- **Placement:** all five put flush on the regular button. None has a separate flush component, although several ship a separate close button.
+- **Color:** none splits flush colors into components. Three use a prop and two use variants.
+- **Opposite views:** Radix describes ghost as behaving "like text in layout", using a negative margin to line up with its neighbors. Atlassian [removed](https://www.npmjs.com/package/@atlaskit/button) its no-padding icon button in 17.7.0, calling the support incorrect.
+- **Close buttons:** Paste uses its flush form for modal, toast and alert. Most others use a boxed transparent button or a one-off.
+- **Target size:** Primer and Fluent ask for at least 24×24px. A 20px flush icon needs an extended hit area to meet that by size alone.
+
+**Why a system might differ on placement:** in code, one more variant costs nothing. In a Figma library whose flush set has three sizes and several states, it can add around a hundred variants and make small components depend on a large set.
 
 ## 4. States and variants
 
@@ -177,6 +221,7 @@ Field-leader systems, conservative version dates (the external pass supplied mor
 - Base Web (Uber) — `overrides` internal-node model (Base Web, 2024).
 - Apple Human Interface Guidelines — 44×44pt target; press-state emphasis (Apple HIG, 2024).
 - Microsoft Fluent 2 — sentence case; Cancel/Close/OK contract; SplitButton (Fluent 2, 2024).
+- Icon buttons without a padded box: published packages and official docs for 18 button APIs, linked in §3 (read 2026-12-22).
 - WCAG 2.2 (W3C Recommendation, Oct 2023) — SC 1.4.11, 2.4.7, 2.4.13, 2.5.3, 2.5.5, 2.5.8, 4.1.2, 1.4.13.
 
 ## 15. Agent-consumable schema
@@ -318,6 +363,7 @@ notes:
   unverified:
     - polaris-web-components-migration (needs _source-text backing)
     - external-supplied precise version numbers
+    - icon-button-box-comparison (§3; read from published packages and docs on 2026-12-22, nothing rendered; no _source-text capture)
 ```
 
 ---
