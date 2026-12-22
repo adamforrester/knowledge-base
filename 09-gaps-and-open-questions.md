@@ -3,7 +3,7 @@ type: practice-area
 title: Gaps and Open Questions
 description: Practice gaps and unanswered questions across the corpus. Sourced inventory of what we don't yet have a POV on.
 tags: [gaps, open-questions]
-timestamp: 2026-12-15
+timestamp: 2026-12-22
 ---
 
 # 09 — Gaps & Open Questions
@@ -441,6 +441,13 @@ Inline cross-references added from 10's new sections to 03 / 04 / 13 / 17 / 24 /
 - **Why it matters to the component, not only to legal.** The brief already assumes the answer's shape: a footnote marker on the value linking to a source note inside the block, never a tooltip, and never inside a linked tile. Whether that is enough — whether a market needs the qualification beside the figure rather than below the block, or a date on every claim — decides the content model of the stats strip section, and an agency will be asked on its first regulated client.
 - **Likely path: a primary-source read of the FTC and EU rules alongside the CAP Code in the first engagement that ships a stats strip, with the client's counsel, then a short addendum to components/stat §7.** Not legal advice; a checklist of what the component and its section must be able to express.
 - **Status:** open. Connects to §1.47 (the other display question where the law shapes a component's content model) and §5.17 (compliance-first products).
+
+### 1.50 What the `_` and `.` prefixes do in Figma — the practice's own file disagrees; open
+
+- **The gap (surfaced 2026-12-22 by the Figma live-facts run, issue #179).** 12-figma-practice says different things in four places. Under Naming, `_` hides an internal sub-component from the consumer asset panel and `.` hides from the asset panel *and* excludes from publishing. Under Published vs. unpublished and Keeping libraries performant, `_` sub-components are kept out of the published payload and index, and under Deprecation, renaming with `_` hides a component from publishing. These statements cannot all hold with the Naming rule: either `_` and `.` differ in whether they exclude from publishing, or the later three are wrong. Figma's Help Center documents prefixes for publishing only, naming `_` or `.` for variable collections and the period alone for components, and says nothing about the file's own Assets panel (*Hide styles, components, and variables when publishing*, read 2026-12-22 by page-fetch tool). The prism3 project's lint states "Figma publishes no `_` set", which is a stated rule, not a measurement (`_research/_inbound/2026-12-22-figma-live-facts/claude.md` §3).
+- **Why it matters.** The `_` rule is the file's "single most important hygiene rule for a public component library". A convention that hides parts from Assets but still publishes them, or the reverse, leaks internals into consumer libraries or hides parts a designer must insert.
+- **What would close it.** Either the prism3 #5510 comments from 2026-12-21 onward, which the run could not read and which may hold the measurement, or a live Figma test: a `_` and a `.` component and variable collection in a scratch library, checked in the authoring file's Assets panel and in a consuming file after publish. This entry records the gap and states no position.
+- **Status:** open. Connects to §1.43 (agent-readiness beyond the cold code build, which depends on Figma facts of this kind).
 
 ---
 

@@ -3,7 +3,7 @@ type: practice-area
 title: Typography Tokenisation
 description: Three-tier mandatory typography stack, brand voice as a system constraint, type pairing as a token-system decision, modular scales with the display pivot, function-named weight ladders (not appearance, not relative comparatives) as the white-label-safe naming, fluid type with clamp() + container queries + rem-floor accessibility rule, variable fonts as tokenisation, font loading and CWV-tuned font-display, metric-matched fallbacks, multi-script as DTCG modes.
 tags: [extension, typography, tokens, dtcg, fluid-type, variable-fonts, type-pairing, font-loading, brand-voice]
-timestamp: 2026-07-01
+timestamp: 2026-12-22
 ---
 
 # 23 — Typography Tokenisation
@@ -668,7 +668,7 @@ Line-height is the most poorly tokenised typography property in most systems we 
 
 The CSS spec has always supported unit-less line-height; the field's slow adoption is a habits problem, not a platform problem. The practice's default should be unit-less in every case the system allows.
 
-**The one place this discipline hits a hard wall is Figma.** A Figma Text Style *can* bind line-height to a variable, but only as **pixels** — a bound value is always px, never a unit-less multiplier or a percentage (Figma Plugin API, 2026). Bind a canonical `1.5` and Figma renders 1.5px. The resolution is to keep the token unit-less (correct for code) and let the pipeline materialise a px value *per role and per mode* for Figma to bind — which also means the desktop/mobile size split must ride the size and line-height variables together, since a literal `%` won't move with the size. The same ceiling forces underlined and all-caps roles into *separate* Text Styles, because `textDecoration` and `textCase` aren't bindable at all. (See 12-figma-practice, *Variables vs. Styles, and the code → Figma round-trip*, for the eight bindable text fields and the full set of limits.)
+**The one place this discipline hits a hard wall is Figma.** A Figma Text Style *can* bind line-height to a variable, but only as **pixels** — a bound value is always px, never a unit-less multiplier or a percentage (Figma Plugin API, 2026). Bind a canonical `1.5` and Figma renders 1.5px. Round the materialised pixel value to a whole pixel: bound fractions moved some styles by 1px in prism3's measurement (See 12-figma-practice, *Variables vs. Styles*). The resolution is to keep the token unit-less (correct for code) and let the pipeline materialise a px value *per role and per mode* for Figma to bind — which also means the desktop/mobile size split must ride the size and line-height variables together, since a literal `%` won't move with the size. The same ceiling forces underlined and all-caps roles into *separate* Text Styles, because `textDecoration` and `textCase` aren't bindable at all. (See 12-figma-practice, *Variables vs. Styles, and the code → Figma round-trip*, for the eight bindable text fields and the full set of limits.)
 
 ### Body vs. display ratios
 
