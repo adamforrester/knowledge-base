@@ -8,7 +8,7 @@ category: Form
 status: stable
 aliases: [text-input, input, textbox, formfield]
 last-audited: 2026-06-14
-timestamp: 2026-12-06
+timestamp: 2026-12-22
 ---
 
 # Text Field
@@ -78,6 +78,47 @@ Two structural archetypes: **floating label** (label doubles as placeholder, ani
 **Native attribute pass-through.** Base Web and Primer rest-spread all native attributes onto the `<input>` (arbitrary `data-*`, `aria-*`); Spectrum abstracts the DOM and strips unknown attributes, exposing only a curated ARIA surface (external). The trade-off is escape-hatch flexibility vs. protecting the internal accessibility contract. We **spread to the input by default** (consumers need it for analytics, third-party form libs, and `ref`/anchoring — §11) while owning the a11y-critical attributes internally so a consumer cannot accidentally clobber them.
 
 **Forms-era APIs.** React 19 / Server Actions pass a `FormData` object to a form `action`, superseding the synthetic-`onSubmit` paradigm; Spectrum's field already supports it (external). The field must emit a real `<input name>` so it works uncontrolled, in a native `<form>`, with `useFormStatus`, and with the Constraint Validation API. A field that only works controlled is a liability in 2026 form architectures (both agents).
+
+### Number input, field findings
+
+*Read on 2026-12-22. Package facts come from the published code, read as text and never run. The date is when that version was published.*
+
+| System | Buttons | Number outside the limits | Wheel | Holding a button | Role on the input |
+| --- | --- | --- | --- | --- | --- |
+| [Carbon](https://www.npmjs.com/package/@carbon/react/v/1.123.0) `@carbon/react` 1.123.0, 2026-12-16 | − and + inside the trailing end; `hideSteppers` | Kept, marked invalid | Browser default; `disableWheel` | No repeat | Native `type="number"` by default; a text mode with locale formatting is marked experimental |
+| [React Aria](https://www.npmjs.com/package/react-aria/v/3.54.0) 3.54.0, 2026-12-02 | Unstyled | Clamped and snapped on blur; `commitBehavior="validate"` keeps it | On while focused; `isWheelDisabled` | 400ms (600ms touch), then every 60ms | `spinbutton` removed; text input with a role description, except on iOS |
+| [Base UI](https://www.npmjs.com/package/@base-ui/react/v/1.10.0) 1.10.0, 2026-12-18 | Unstyled | Clamped; `allowOutOfRange` keeps it | Off; `allowWheelScrub` | 400ms, then every 60ms | Text input, role description "Number field" |
+| [Fluent 2](https://www.npmjs.com/package/@fluentui/react-spinbutton/v/9.6.9) `react-spinbutton` 9.6.9, 2026-11-24 | Stacked arrows | Kept when typed; steps are clamped | Not handled | 300ms, easing toward 80ms | `spinbutton` |
+| [Chakra](https://www.npmjs.com/package/@chakra-ui/react/v/3.38.0) 3.38.0, 2026-11-03, on [Zag](https://www.npmjs.com/package/@zag-js/number-input/v/1.49.5) 1.49.5, 2026-12-18 | Stacked arrows | Clamped on blur; `clampValueOnBlur` | Off; `allowMouseWheel` | 300ms, then every 50ms | `spinbutton` |
+| [Mantine](https://www.npmjs.com/package/@mantine/core/v/9.9.1) 9.9.1, 2026-12-10 | Stacked arrows, `aria-hidden`; `hideControls` | Clamped on blur; `clampBehavior` | Not handled | Only when set | Text input |
+| [Ant Design](https://www.npmjs.com/package/antd/v/6.7.4) 6.7.4, 2026-12-14, on [`@rc-component/input-number`](https://www.npmjs.com/package/@rc-component/input-number/v/1.8.1) 1.8.1, 2026-12-02 | Arrows, or a spinner mode; `controls` | Clamped on blur | Off; `changeOnWheel` | 600ms, then every 200ms | `spinbutton` |
+| [PatternFly](https://www.npmjs.com/package/@patternfly/react-core/v/6.7.0) 6.7.0, 2026-10-15 | − and + outside, one each side, in the Tab order; unit beside | Left to the product | Browser default | No repeat | Native `type="number"` |
+| [Polaris](https://shopify.dev/docs/api/app-home/web-components/forms/number-field) [types](https://www.npmjs.com/package/@shopify/polaris-types/v/2.0.0) 2.0.0, 2026-10-21 | `controls`: auto, stepper or none; `prefix` and `suffix` | Kept; the product validates | Off, with the arrow keys, when `controls="none"` | Not documented | Not checked: only types are published |
+
+**Where the field agrees:**
+
+- Number input is its own component, apart from the text field.
+- The buttons sit outside the Tab order, since the arrow keys do the same job. PatternFly is the exception.
+- React Aria, Base UI, Chakra and Carbon's text mode take the browser's `Intl.NumberFormat` options.
+- Prices are often split out: Polaris has a separate money field.
+
+**Where it splits:**
+
+- **Clamp or keep.** React Aria, Base UI, Chakra, Mantine and Ant Design clamp by default. Carbon, Fluent, PatternFly and Polaris keep the typed number. Clamping changes an answer without saying so; keeping it needs a clear error.
+- **The role.** The [W3C pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) and its [example](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/examples/quantity-spinbutton/) (updated 2026-09-30) put `spinbutton` on a text input. React Aria's code removes it with the comment "we can't focus a spin button with VO". Test with VoiceOver before choosing.
+- **Home and End.** The W3C pattern gives them to the lowest and highest value, and also asks that text-editing keys be left alone. In a typed field those conflict. Base UI and Fluent use them only when the limit is set.
+- **Native number fields.** [GOV.UK](https://design-system.service.gov.uk/components/text-input/) (guidance changed March 2026) advises against `type="number"`: scrolling can change the value, and rejected characters give no feedback. Its [2020 post](https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/) also lists Dragon and NVDA problems. [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number) (modified 2026-10-14) gives similar advice.
+- **When to use one.** [Carbon](https://carbondesignsystem.com/components/number-input/usage/) (updated 2026-09-30) keeps it for small changes and sends prices, distances and heights to a text input. A system that also has a counter can do the reverse: counter for small changes, number input for typed amounts.
+
+**Traps:**
+
+- **Phone keyboards.** The iPhone's number and decimal pads have no minus sign, so a field that allows negatives needs the full keyboard (React Aria's code; GOV.UK gives the same advice).
+- **Separators.** "1.5" means 1.5 in English, and a lenient parser reads it as 15 in German. Carbon ships a check for separators in the wrong place.
+- **Empty isn't zero.** The first press differs by system: React Aria goes to a limit, or 0 with none; Mantine starts at 0; Fluent takes one step from the minimum, or from 0.
+- **Decimal steps.** 0.1 + 0.2 needs rounding to the step's own decimals. React Aria, Carbon and Fluent each handle it.
+- **Touch.** A finger starting a scroll on a button shouldn't step it. React Aria waits for release and cancels when the touch becomes a scroll.
+
+**Unverified:** no screen reader or phone was run for this. The VoiceOver point is React Aria's claim in its code, not our own test.
 
 ## 4. States and variants
 
@@ -224,6 +265,7 @@ Field-leader systems, conservative version dates (the external pass supplied mor
 - Shopify Hydrogen — native `<input>` + React Router form actions as the headless-storefront posture (Hydrogen, 2024).
 - Apple Human Interface Guidelines — minimise text entry on Watch/TV, virtual-keyboard `type` selection (Apple HIG, 2024).
 - GOV.UK Design System & USWDS — accessible character-counter research (the `aria-hidden` visual + polite-live-region bifurcation).
+- Number input field findings: published package code and official docs, linked in §3 (read 2026-12-22).
 - WCAG 2.2 (W3C Recommendation, Oct 2023) — SC 1.3.5, 1.3.1, 3.3.1, 3.3.2, 3.3.3, 1.4.3, 1.4.11, 2.4.13, 4.1.2, 2.5.8, 3.3.7, 3.3.8.
 
 ## 15. Agent-consumable schema
@@ -392,6 +434,7 @@ notes:
     - external-supplied precise version numbers
     - google-design-field-study-participant-numbers (article not captured; kept out of the prose)
     - m3-material-io-guideline-wording (pages unreadable to the run)
+    - number-input-field-findings (§3; read on 2026-12-22, package code read as text and never run, no screen reader or phone run; no _source-text capture)
 ```
 
 ---
