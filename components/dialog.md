@@ -2,13 +2,13 @@
 okf_version: "0.1"
 type: component-brief
 title: Dialog (Modal)
-description: THE focus-trap overlay primitive and the foundational Overlay brief — the counterpart to Menu's roving tabindex and Popover's light-dismiss. A field-truth study of the native <dialog>+showModal() platform-first decision (top layer, ::backdrop, Escape, background inertness — and the four gaps it still leaves: scroll-lock, light-dismiss, initial focus, animation), the focus-trap + initial-focus + focus-return contract (never auto-focus a destructive button; the lost-invoker edge case), role=dialog vs alertdialog, when to disable light-dismiss (data loss) and the native closedby attribute, scroll-lock + scrollbar-width compensation, and the @starting-style/allow-discrete/overlay exit-animation solution — with the practice's defaults.
+description: "THE focus-trap overlay primitive and the foundational Overlay brief — the counterpart to Menu's roving tabindex and Popover's light-dismiss. A field-truth study of the native <dialog>+showModal() platform-first decision (top layer, ::backdrop, Escape, background inertness — and the four gaps it still leaves: scroll-lock, light-dismiss, initial focus, animation), the focus-trap + initial-focus + focus-return contract (never auto-focus a destructive button; the lost-invoker edge case), role=dialog vs alertdialog, when to disable light-dismiss (data loss) and the native closedby attribute, scroll-lock + scrollbar-width compensation, and the @starting-style/allow-discrete/overlay exit-animation solution — with the practice's defaults; and the dark-mode surface, scrim and edge default."
 tags: [components, overlay]
 category: Overlay
 status: stable
 aliases: [modal, modal-dialog, alert-dialog, confirm-dialog]
 last-audited: 2026-06-16
-timestamp: 2026-12-06
+timestamp: 2026-12-22
 ---
 
 # Dialog (Modal)
@@ -76,6 +76,14 @@ The practice default exposes `Dialog.Header`/`Dialog.Body`/`Dialog.Footer` (comp
   - **`alertdialog` vs `dialog`:** a destructive/interrupting confirmation is an `alertdialog`; a form/content modal is a `dialog`.
   - **When to disable light-dismiss:** if dismissing loses unsaved work, turn off backdrop-click (and consider confirm-on-Escape) so the user must choose.
 
+- **Surface, scrim and edge in dark: practice default, held for the owner.** In dark, the dialog sits on a page the scrim can barely darken, so the dialog's separation from the page has to come from the surface and an edge, not from dimming. The evidence (dark dialog surface run, 2026-12-22, single-agent; full numbers in 31-color-systems, "Dark-mode surface elevation"):
+  - **Lift the dialog above the page.** Eight of the ten packaged systems do, by 3.6 to 9.9 L. Even so, dialog against dimmed page measures only 1.03:1 to 1.66:1 in standard dark across the field, and none reaches 3:1. The lift is a cue, not a boundary.
+  - **Don't lean on the scrim.** On a near-black page a black scrim moves the ratio by about 0.35 at most, and on pure black not at all. Treat the scrim as focus and dimming, never as the dialog's edge.
+  - **Draw a solid edge** as a border or outline, and when the dialog also carries a shadow ring, add a transparent outline beside it so the edge survives forced colors (§6). In the run, the systems with a step of about +5 L or less all draw a line.
+  - **Or raise the page.** A dark page at L 20 to 28 gives the scrim room to work (1.3:1 to 1.7:1 with a lift in Carbon, Atlassian and Polaris). It is the larger decision, since cards, fields and text move with it, so it belongs to the theme, not the dialog.
+  - **In high contrast, the edge is mandatory.** Page and dialog may share one color (Fluent and Primer both do), and then the line is the only separation. Material instead widens the step; the practice default is an edge, not a wider step alone.
+  - **Not settled:** the run did not establish whether WCAG 1.4.11 requires 3:1 on a dialog's edge. The brief does not claim it. The specific values (a lift of about 5 to 10 L, an edge near 3:1 against both the dialog and the dimmed page) are judgement from one single-agent scan, and nothing was rendered.
+
 ## 6. Accessibility
 
 A non-compliant dialog is among the most destructive a11y failures possible — it can permanently trap a keyboard/AT user or fail to announce that the context changed.
@@ -90,6 +98,7 @@ A non-compliant dialog is among the most destructive a11y failures possible — 
   - **Escape closes.**
   - **On close:** focus **returns to the invoker**; handle the **lost-invoker edge case** — when the invoker is unmounted while the dialog is open (e.g. a Menu item "Delete" that unmounts the Menu and opens an AlertDialog), focus must fall back to the nearest surviving logical trigger, not drop to `<body>` (React Aria keeps a `nodeToRestore` stack).
 - **Scroll-lock:** the background must not scroll behind a modal; compensate for scrollbar width to avoid a layout jump (§11).
+- **Forced colors and the dialog edge.** `box-shadow` computes to `none` in Windows forced-colors mode (CSS Color Adjustment Level 1), so an edge drawn only as a shadow ring disappears and the dialog collapses against the page. Carbon (3px transparent outline), Spectrum 2 (1px transparent outline), Fluent and Polaris (transparent border) and Material web (2px `WindowText` outline) handle it; Radix Themes, Primer and shadcn/ui nova draw the edge as a shadow ring and showed no fallback in the dialog CSS the run read (at risk, not tested in a browser). Draw the edge as a border or outline, or pair the ring with a transparent outline. (See 31-color-systems, the transparent-border trick; dark dialog surface run, 2026-12-22, single-agent.)
 - **WCAG SCs:** 2.4.3 (focus order — trap + return), 2.1.2 (no keyboard trap — the modal trap is intentional but must be *escapable* via Escape), 4.1.2 (name/role/value), 1.4.13 / 2.4.11 (focus not obscured), 2.4.7 (focus visible), 1.3.1, plus the footer Buttons' SCs.
 
 ## 7. Content guidelines
@@ -142,6 +151,7 @@ Entry is easy (opacity + `transform: scale(0.95→1)`, ~150–300ms, backdrop fa
 4. **The `closedby` attribute** is formalising light-dismiss at the platform level (emerging baseline).
 5. **The modal-overuse correction** — practice hardened against modals for non-critical info/feedback; toasts, inline messages, popovers, and drawers took the load.
 6. **Dialog became a base as well as a component** — most systems now split the edge surface into its own Drawer/Panel/Sheet (nine of fourteen tabled), several on the dialog underneath, while Primer and React Spectrum keep one Dialog and switch its container per breakpoint (`_research/_inbound/2026-10-28-overlay-modeling/`).
+7. **Dark elevation by lift alone turned out to be a cue, not a boundary.** The field raises the dark dialog a few L above the page, but against the dimmed page the result is 1.03:1 to 1.66:1, and a scrim barely helps on a near-black page. The edge, or a lighter page, has to carry the separation (see §5; dark dialog surface run, 2026-12-22, single-agent).
 
 ## 14. Sources cited
 
@@ -156,6 +166,7 @@ Entry is easy (opacity + `transform: scale(0.95→1)`, ~150–300ms, backdrop fa
 - **Shopify Polaris** `Modal`; **GitHub Primer** `Dialog`; **Atlassian** `Modal Dialog` (the close-button lint); **Microsoft Fluent** `Dialog` (v9); **Base Web (Uber)** `Modal`; **Google Material 3** Dialog (basic / full-screen) + bottom sheets; **Apple HIG** sheets / alerts / action sheets (2024–2026).
 - **Overlay-modeling field scan**, `_research/_inbound/2026-10-28-overlay-modeling/` (single-agent, 28 Oct 2026, no external half yet; several doc sites blocked fetching, so some cells rest on package source). Read on that date: **Primer** `Dialog` (`position`, responsive values, the `renderHeader`/`renderFooter` warning); **React Spectrum** `DialogTrigger` (`type`, `mobileType`) and **React Aria** `Modal`; **Radix** Dialog (`VisuallyHidden` title); **Fluent 2** `OverlayDrawer` source (wraps `Dialog`, `modalType`); **shadcn/ui** Sheet ("extends the Dialog component") and the Dialog-or-Drawer recipe; **Material Components for Android** sheet-dialog source (`AppCompatDialog`); **Atlassian** `@atlaskit/drawer` 12.0.6 types.
 - **Prism3 #3130** — the owner's one-Dialog decision for the Prism3 brand, as recorded in KB issue #42 (2026); the worked counterexample in drawer §5. Not re-read for this promotion.
+- **Dark dialog surface run**, `_research/_inbound/2026-12-22-dark-dialog-surface/` (single-agent, 22 Dec 2026, no second pass; read from npm `latest` package files and official pages, nothing run or rendered): the dark surface, scrim and edge values for ten packaged systems plus Apple's documented behavior, behind the §5 default and the §6 forced-colors note.
 - `react-remove-scroll` (the scroll-lock sidecar pattern). WCAG 2.2 (W3C Recommendation, Oct 2023) — 2.4.3, 2.1.2, 4.1.2, 1.4.13, 2.4.11, 2.4.7, 1.3.1.
 
 ## 15. Agent-consumable schema
@@ -218,6 +229,7 @@ accessibility:
   focus-trap: "focus moves IN (first focusable / initialFocus / container+tabindex=-1; NEVER a destructive button — alertdialog focuses Cancel); Tab/Shift+Tab cycle within (FocusScope); Escape closes; focus RETURNS to invoker"
   lost-invoker: "if invoker unmounted while open (Menu item -> AlertDialog), fall back to nearest surviving trigger, not <body> (nodeToRestore stack)"
   scroll-lock: "background must not scroll; compensate scrollbar width"
+  forced-colors: "box-shadow computes to none in forced colors: draw the dialog edge as a border/outline, or pair a shadow ring with a transparent outline (Carbon, Spectrum 2, Fluent, Polaris, Material web do; Radix Themes, Primer, shadcn/ui nova draw a shadow ring and showed no fallback — at risk, untested in a browser)"
 content:
   title: "clear noun/question ('Delete repository?'), mapped to the action; never 'Warning'/'Are you sure?' — it's the accessible name"
   body: "concise; state the consequence (what's lost, reversibility)"
@@ -241,6 +253,7 @@ implementation:
   - "initial focus override (never destructive); return to invoker w/ lost-invoker fallback"
   - "nested/stacked dialogs DISCOURAGED but native top layer auto-stacks (most-recent showModal on top; Escape dismisses topmost) — collapses z-index juggling"
   - "exit animation: @starting-style + allow-discrete + overlay (see motion)"
+  - "dark surface/scrim/edge (PRACTICE DEFAULT, held for the owner; dark dialog surface run 2026-12-22, single-agent): lift the dialog above the page (field: +3.6 to +9.9 L; dialog vs dimmed page only 1.03-1.66:1, never 3:1) but treat the lift as a cue, not a boundary; a black scrim moves the ratio ~0.35 at most on a near-black page, so never use it as the edge; draw a solid border/outline edge (transparent outline beside any shadow ring); or raise the page to L 20-28 (theme decision); in high contrast the edge is mandatory"
   - "don't hand-roll — Radix/React Aria(FocusScope)/Ariakit, increasingly on the native element"
 composition:
   stands-on: [button, icon]
@@ -254,6 +267,7 @@ notes:
     - "initial-focus placement"
     - "when to disable light-dismiss (data-loss)"
     - "footer button order (Windows vs macOS; practice default primary-right)"
+    - "dark surface, scrim and edge: practice default is a modest lift plus a solid edge (or a lighter page), held for the owner — see 09-gaps-and-open-questions §1.50; whether WCAG 1.4.11 requires 3:1 on a dialog edge is unsettled"
     - "modal vs non-modal"
     - "one Dialog with a placement/container switch (Primer, React Spectrum) vs a separate Drawer on a Dialog base (practice default; 9 of 14 systems in the 2026-10-28 overlay scan) — Prism3 chose one Dialog (prism3 #3130); see drawer §5 for when that fits"
     - "OPEN (API): the shape of responsive container switching — responsive value vs separate mobile prop vs two components swapped at the breakpoint"
@@ -271,6 +285,7 @@ notes:
     - "platform-state baselines (@starting-style/allow-discrete ~Chrome 117+/Safari 17.2+/Firefox 129+; closedby emerging) — cross-brief, shared with the overlay family"
     - "overlay-modeling run (single-agent, no external half): unverified cells not used as fact here — M3 guidance pages, SAP Fiori one-Dialog + View Settings Dialog tabs header, Base Web header/name, Polaris s-modal accessibilityLabel, Spectrum 2"
     - "prism3 #3130 relayed via KB issue #42, not re-read"
+    - "dark dialog surface run (2026-12-22): single-agent, nothing rendered; ratios computed from package values assuming plain sRGB alpha blending; Apple background values and dimming strength unpublished; Material guidance pages, Carbon v12 and shadcn/ui versions not read; which products use Material's 2025 color spec unchecked"
 ```
 
 ---
