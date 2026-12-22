@@ -77,12 +77,12 @@ The practice default exposes `Dialog.Header`/`Dialog.Body`/`Dialog.Footer` (comp
   - **When to disable light-dismiss:** if dismissing loses unsaved work, turn off backdrop-click (and consider confirm-on-Escape) so the user must choose.
 
 - **Surface, scrim and edge in dark: practice default, held for the owner.** In dark, the dialog sits on a page the scrim can barely darken, so the dialog's separation from the page has to come from the surface and an edge, not from dimming. The evidence (dark dialog surface run, 2026-12-22, single-agent; full numbers in 31-color-systems, "Dark-mode surface elevation"):
-  - **Lift the dialog above the page.** Eight of the ten packaged systems do, by 3.6 to 9.9 L. Even so, dialog against dimmed page measures only 1.03:1 to 1.66:1 in standard dark across the field, and none reaches 3:1. The lift is a cue, not a boundary.
-  - **Don't lean on the scrim.** On a near-black page a black scrim moves the ratio by about 0.35 at most, and on pure black not at all. Treat the scrim as focus and dimming, never as the dialog's edge.
+  - **Lift the dialog above the page.** Eight of the ten packaged systems do; seven of them by 3.6 to 9.9 L, and Ant Design by 23.9 from pure black. Even so, dialog against dimmed page measures only 1.03:1 to 1.66:1 in standard dark across the field, and none reaches 3:1. The lift is a cue, not a boundary.
+  - **Don't lean on the scrim.** Across the field a black scrim moved the ratio by about 0.35 at most, on one of the lightest dark pages; on pure black it moves nothing. Treat the scrim as focus and dimming, never as the dialog's edge.
   - **Draw a solid edge** as a border or outline, and when the dialog also carries a shadow ring, add a transparent outline beside it so the edge survives forced colors (§6). In the run, the systems with a step of about +5 L or less all draw a line.
-  - **Or raise the page.** A dark page at L 20 to 28 gives the scrim room to work (1.3:1 to 1.7:1 with a lift in Carbon, Atlassian and Polaris). It is the larger decision, since cards, fields and text move with it, so it belongs to the theme, not the dialog.
+  - **Or raise the page.** A dark page at L 20 to 28 gives the scrim room to work (1.28:1 to 1.7:1 with a lift in Carbon, Atlassian and Polaris). A lighter page does not replace the lift: Primer dimmed (page L 27.4, step +3.8) gets only 1.11:1. It is the larger decision, since cards, fields and text move with it, so it belongs to the theme, not the dialog.
   - **In high contrast, the edge is mandatory.** Page and dialog may share one color (Fluent and Primer both do), and then the line is the only separation. Material instead widens the step; the practice default is an edge, not a wider step alone.
-  - **Not settled:** the run did not establish whether WCAG 1.4.11 requires 3:1 on a dialog's edge. The brief does not claim it. The specific values (a lift of about 5 to 10 L, an edge near 3:1 against both the dialog and the dimmed page) are judgement from one single-agent scan, and nothing was rendered.
+  - **Not settled:** the run did not establish whether WCAG 1.4.11 requires 3:1 on a dialog's edge. The brief does not claim it. The specific values (a lift of about 5 to 10 L, an edge strength, which is held decision (2) in 09-gaps-and-open-questions §1.51: 3:1 against both, about #646464 on the run's example, or a quieter line with 3:1 only in high contrast) are judgement from one single-agent scan, and nothing was rendered.
 
 ## 6. Accessibility
 
@@ -151,7 +151,7 @@ Entry is easy (opacity + `transform: scale(0.95→1)`, ~150–300ms, backdrop fa
 4. **The `closedby` attribute** is formalising light-dismiss at the platform level (emerging baseline).
 5. **The modal-overuse correction** — practice hardened against modals for non-critical info/feedback; toasts, inline messages, popovers, and drawers took the load.
 6. **Dialog became a base as well as a component** — most systems now split the edge surface into its own Drawer/Panel/Sheet (nine of fourteen tabled), several on the dialog underneath, while Primer and React Spectrum keep one Dialog and switch its container per breakpoint (`_research/_inbound/2026-10-28-overlay-modeling/`).
-7. **Dark elevation by lift alone turned out to be a cue, not a boundary.** The field raises the dark dialog a few L above the page, but against the dimmed page the result is 1.03:1 to 1.66:1, and a scrim barely helps on a near-black page. The edge, or a lighter page, has to carry the separation (see §5; dark dialog surface run, 2026-12-22, single-agent).
+7. **Dark elevation by lift alone turned out to be a cue, not a boundary.** The field raises the dark dialog a few L above the page, but against the dimmed page the result is 1.03:1 to 1.66:1, and a scrim barely helps on a dark page. The edge, or a lighter page, has to carry the separation (see §5; dark dialog surface run, 2026-12-22, single-agent).
 
 ## 14. Sources cited
 
@@ -253,7 +253,7 @@ implementation:
   - "initial focus override (never destructive); return to invoker w/ lost-invoker fallback"
   - "nested/stacked dialogs DISCOURAGED but native top layer auto-stacks (most-recent showModal on top; Escape dismisses topmost) — collapses z-index juggling"
   - "exit animation: @starting-style + allow-discrete + overlay (see motion)"
-  - "dark surface/scrim/edge (PRACTICE DEFAULT, held for the owner; dark dialog surface run 2026-12-22, single-agent): lift the dialog above the page (field: +3.6 to +9.9 L; dialog vs dimmed page only 1.03-1.66:1, never 3:1) but treat the lift as a cue, not a boundary; a black scrim moves the ratio ~0.35 at most on a near-black page, so never use it as the edge; draw a solid border/outline edge (transparent outline beside any shadow ring); or raise the page to L 20-28 (theme decision); in high contrast the edge is mandatory"
+  - "dark surface/scrim/edge (PRACTICE DEFAULT, held for the owner; dark dialog surface run 2026-12-22, single-agent): lift the dialog above the page (field: +3.6 to +9.9 L; dialog vs dimmed page only 1.03-1.66:1, never 3:1) but treat the lift as a cue, not a boundary; a black scrim moves the ratio ~0.35 at most across the field, so never use it as the edge; draw a solid border/outline edge (transparent outline beside any shadow ring); or raise the page to L 20-28 (theme decision); in high contrast, where page and dialog may share a color (Fluent, Primer), the edge is mandatory"
   - "don't hand-roll — Radix/React Aria(FocusScope)/Ariakit, increasingly on the native element"
 composition:
   stands-on: [button, icon]
@@ -267,7 +267,10 @@ notes:
     - "initial-focus placement"
     - "when to disable light-dismiss (data-loss)"
     - "footer button order (Windows vs macOS; practice default primary-right)"
-    - "dark surface, scrim and edge: practice default is a modest lift plus a solid edge (or a lighter page), held for the owner — see 09-gaps-and-open-questions §1.51; whether WCAG 1.4.11 requires 3:1 on a dialog edge is unsettled"
+    - "dark page lightness (raise to L 20-28 so the scrim works?): held for the owner, 09 §1.51(1)"
+    - "dark dialog edge strength (quiet line + 3:1 in high contrast vs 3:1 everywhere): held, 09 §1.51(2)"
+    - "heavier dark shadow (four of ten strengthen it; practice stance is lift-first, reduced shadow): held, 09 §1.51(3)"
+    - "whether WCAG 1.4.11 requires 3:1 on a dialog edge is unsettled (09 §1.51)"
     - "modal vs non-modal"
     - "one Dialog with a placement/container switch (Primer, React Spectrum) vs a separate Drawer on a Dialog base (practice default; 9 of 14 systems in the 2026-10-28 overlay scan) — Prism3 chose one Dialog (prism3 #3130); see drawer §5 for when that fits"
     - "OPEN (API): the shape of responsive container switching — responsive value vs separate mobile prop vs two components swapped at the breakpoint"
