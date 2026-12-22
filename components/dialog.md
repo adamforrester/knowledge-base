@@ -267,7 +267,7 @@ notes:
     - "initial-focus placement"
     - "when to disable light-dismiss (data-loss)"
     - "footer button order (Windows vs macOS; practice default primary-right)"
-    - "dark surface, scrim and edge: practice default is a modest lift plus a solid edge (or a lighter page), held for the owner — see 09-gaps-and-open-questions §1.50; whether WCAG 1.4.11 requires 3:1 on a dialog edge is unsettled"
+    - "dark surface, scrim and edge: practice default is a modest lift plus a solid edge (or a lighter page), held for the owner — see 09-gaps-and-open-questions §1.51; whether WCAG 1.4.11 requires 3:1 on a dialog edge is unsettled"
     - "modal vs non-modal"
     - "one Dialog with a placement/container switch (Primer, React Spectrum) vs a separate Drawer on a Dialog base (practice default; 9 of 14 systems in the 2026-10-28 overlay scan) — Prism3 chose one Dialog (prism3 #3130); see drawer §5 for when that fits"
     - "OPEN (API): the shape of responsive container switching — responsive value vs separate mobile prop vs two components swapped at the breakpoint"

@@ -451,7 +451,7 @@ Inline cross-references added from 10's new sections to 03 / 04 / 13 / 17 / 24 /
 
 ---
 
-### 1.50 Dark dialog surface, scrim and edge — held for the owner
+### 1.51 Dark dialog surface, scrim and edge — held for the owner
 
 - **The gap (surfaced 2026-12-22 by the dark dialog surface run, issue #178).** The vault said dark elevation is carried by a lighter surface and did not say how small that step is. In the ten packaged systems the run read, a dark dialog against the dimmed page measures 1.03:1 to 1.66:1, none reaches 3:1, and a black scrim moves the ratio by about 0.35 at most on a near-black page. The practice had no position on what carries the dialog's separation in dark, high contrast and forced colors. *(Dark dialog surface run, 2026-12-22, single-agent.)*
 - **What is recorded, not decided.** 31-color-systems ("Dark-mode surface elevation") and components/dialog §5 now carry a **practice default, held for the owner**: lift the dialog modestly (about 5 to 10 L), draw a solid border or outline edge (with a transparent outline beside any shadow ring, so forced colors keeps it), or raise the page; in high contrast the edge is mandatory.
